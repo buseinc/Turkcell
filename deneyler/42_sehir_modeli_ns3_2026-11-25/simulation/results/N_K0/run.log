@@ -1,0 +1,14 @@
+{
+  "ns3_version": "3.44",
+  "seed": 42,
+  "run": 1,
+  "physical_sites": 24,
+  "synthetic_sectors": 72,
+  "ues": 1475,
+  "connected_ues": 1380,
+  "ues_receiving_dl": 1071,
+  "total_dl_bytes": 69182976,
+  "radio_samples": 52930,
+  "duration_s": 4,
+  "placement": "near-sites"
+}

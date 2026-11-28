@@ -1,0 +1,20 @@
+{
+ "kayip_yok": {
+  "sinr_abs": 4.57,
+  "rsrp_abs": 12.5,
+  "sinr_bias": 0.33,
+  "rsrp_bias": 7.19,
+  "no_service_share": 0.07,
+  "model_rsrp_median": -105.19,
+  "model_sinr_median": 11.67
+ },
+ "surekli_yayin_0": {
+  "sinr_abs": 7.15,
+  "rsrp_abs": 10.0,
+  "sinr_bias": -2.8,
+  "rsrp_bias": -3.82,
+  "no_service_share": 0.26,
+  "model_rsrp_median": -115.71,
+  "model_sinr_median": 6.52
+ }
+}

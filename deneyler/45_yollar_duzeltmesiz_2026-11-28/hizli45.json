@@ -1,0 +1,1162 @@
+{
+ "ana_model_42": {
+  "K0": {
+   "km_no_service": 61.7,
+   "by_class_km": {
+    "trunk": 2.95,
+    "primary": 3.5,
+    "secondary": 11.700000000000001,
+    "tertiary": 43.550000000000004
+   },
+   "route_A": {
+    "km_no_service": 4.55,
+    "longest_gap_km": 0.26,
+    "gaps": 148
+   },
+   "route_B": {
+    "km_no_service": 0.5700000000000001,
+    "longest_gap_km": 0.04,
+    "gaps": 42
+   }
+  },
+  "K1": {
+   "km_no_service": 63.650000000000006,
+   "by_class_km": {
+    "trunk": 2.95,
+    "primary": 3.8000000000000003,
+    "secondary": 11.75,
+    "tertiary": 45.150000000000006
+   },
+   "route_B": {
+    "km_no_service": 0.84,
+    "longest_gap_km": 0.1,
+    "gaps": 55
+   }
+  },
+  "K2": {
+   "km_no_service": 80.5,
+   "by_class_km": {
+    "trunk": 3.5,
+    "primary": 3.5,
+    "secondary": 19.05,
+    "tertiary": 54.45
+   },
+   "route_A": {
+    "km_no_service": 11.8,
+    "longest_gap_km": 0.71,
+    "gaps": 183
+   }
+  },
+  "K3": {
+   "km_no_service": 82.4,
+   "by_class_km": {
+    "trunk": 3.5,
+    "primary": 3.8000000000000003,
+    "secondary": 19.1,
+    "tertiary": 56.0
+   }
+  }
+ },
+ "ana_model_7": {
+  "K0": {
+   "km_no_service": 62.050000000000004,
+   "by_class_km": {
+    "trunk": 2.9000000000000004,
+    "primary": 2.95,
+    "secondary": 10.9,
+    "tertiary": 45.300000000000004
+   },
+   "route_A": {
+    "km_no_service": 4.13,
+    "longest_gap_km": 0.35,
+    "gaps": 125
+   },
+   "route_B": {
+    "km_no_service": 1.01,
+    "longest_gap_km": 0.09,
+    "gaps": 59
+   }
+  },
+  "K1": {
+   "km_no_service": 63.6,
+   "by_class_km": {
+    "trunk": 2.9000000000000004,
+    "primary": 3.5500000000000003,
+    "secondary": 10.950000000000001,
+    "tertiary": 46.2
+   },
+   "route_B": {
+    "km_no_service": 1.5,
+    "longest_gap_km": 0.06,
+    "gaps": 85
+   }
+  },
+  "K2": {
+   "km_no_service": 77.2,
+   "by_class_km": {
+    "trunk": 2.9000000000000004,
+    "primary": 3.0,
+    "secondary": 17.2,
+    "tertiary": 54.1
+   },
+   "route_A": {
+    "km_no_service": 10.6,
+    "longest_gap_km": 0.52,
+    "gaps": 185
+   }
+  },
+  "K3": {
+   "km_no_service": 78.75,
+   "by_class_km": {
+    "trunk": 2.9000000000000004,
+    "primary": 3.6,
+    "secondary": 17.3,
+    "tertiary": 54.95
+   }
+  }
+ },
+ "ana_model_99": {
+  "K0": {
+   "km_no_service": 58.050000000000004,
+   "by_class_km": {
+    "trunk": 2.6,
+    "primary": 3.0500000000000003,
+    "secondary": 8.75,
+    "tertiary": 43.650000000000006
+   },
+   "route_A": {
+    "km_no_service": 3.67,
+    "longest_gap_km": 0.22,
+    "gaps": 130
+   },
+   "route_B": {
+    "km_no_service": 0.6,
+    "longest_gap_km": 0.09,
+    "gaps": 24
+   }
+  },
+  "K1": {
+   "km_no_service": 60.2,
+   "by_class_km": {
+    "trunk": 2.6,
+    "primary": 3.9000000000000004,
+    "secondary": 8.8,
+    "tertiary": 44.900000000000006
+   },
+   "route_B": {
+    "km_no_service": 1.08,
+    "longest_gap_km": 0.1,
+    "gaps": 55
+   }
+  },
+  "K2": {
+   "km_no_service": 75.75,
+   "by_class_km": {
+    "trunk": 2.95,
+    "primary": 3.0500000000000003,
+    "secondary": 15.9,
+    "tertiary": 53.85
+   },
+   "route_A": {
+    "km_no_service": 10.23,
+    "longest_gap_km": 1.0,
+    "gaps": 195
+   }
+  },
+  "K3": {
+   "km_no_service": 78.0,
+   "by_class_km": {
+    "trunk": 2.95,
+    "primary": 3.9000000000000004,
+    "secondary": 15.950000000000001,
+    "tertiary": 55.2
+   }
+  }
+ },
+ "ana_model_1": {
+  "K0": {
+   "km_no_service": 55.6,
+   "by_class_km": {
+    "trunk": 3.0,
+    "primary": 3.1,
+    "secondary": 8.450000000000001,
+    "tertiary": 41.050000000000004
+   },
+   "route_A": {
+    "km_no_service": 3.85,
+    "longest_gap_km": 0.28,
+    "gaps": 113
+   },
+   "route_B": {
+    "km_no_service": 0.55,
+    "longest_gap_km": 0.05,
+    "gaps": 37
+   }
+  },
+  "K1": {
+   "km_no_service": 58.25,
+   "by_class_km": {
+    "trunk": 3.0,
+    "primary": 3.6500000000000004,
+    "secondary": 8.6,
+    "tertiary": 43.0
+   },
+   "route_B": {
+    "km_no_service": 0.91,
+    "longest_gap_km": 0.05,
+    "gaps": 54
+   }
+  },
+  "K2": {
+   "km_no_service": 69.9,
+   "by_class_km": {
+    "trunk": 3.75,
+    "primary": 3.1,
+    "secondary": 13.850000000000001,
+    "tertiary": 49.2
+   },
+   "route_A": {
+    "km_no_service": 9.450000000000001,
+    "longest_gap_km": 1.16,
+    "gaps": 162
+   }
+  },
+  "K3": {
+   "km_no_service": 72.5,
+   "by_class_km": {
+    "trunk": 3.75,
+    "primary": 3.6500000000000004,
+    "secondary": 13.950000000000001,
+    "tertiary": 51.150000000000006
+   }
+  }
+ },
+ "ana_model_2": {
+  "K0": {
+   "km_no_service": 57.7,
+   "by_class_km": {
+    "trunk": 2.3000000000000003,
+    "primary": 2.6,
+    "secondary": 9.3,
+    "tertiary": 43.5
+   },
+   "route_A": {
+    "km_no_service": 3.7800000000000002,
+    "longest_gap_km": 0.21,
+    "gaps": 142
+   },
+   "route_B": {
+    "km_no_service": 0.9,
+    "longest_gap_km": 0.09,
+    "gaps": 56
+   }
+  },
+  "K1": {
+   "km_no_service": 59.75,
+   "by_class_km": {
+    "trunk": 2.3000000000000003,
+    "primary": 3.45,
+    "secondary": 9.450000000000001,
+    "tertiary": 44.550000000000004
+   },
+   "route_B": {
+    "km_no_service": 1.51,
+    "longest_gap_km": 0.15,
+    "gaps": 80
+   }
+  },
+  "K2": {
+   "km_no_service": 76.35000000000001,
+   "by_class_km": {
+    "trunk": 2.95,
+    "primary": 2.6,
+    "secondary": 16.55,
+    "tertiary": 54.25
+   },
+   "route_A": {
+    "km_no_service": 10.81,
+    "longest_gap_km": 1.03,
+    "gaps": 171
+   }
+  },
+  "K3": {
+   "km_no_service": 78.60000000000001,
+   "by_class_km": {
+    "trunk": 2.95,
+    "primary": 3.45,
+    "secondary": 16.7,
+    "tertiary": 55.5
+   }
+  }
+ },
+ "ana_model_3": {
+  "K0": {
+   "km_no_service": 60.150000000000006,
+   "by_class_km": {
+    "trunk": 2.6500000000000004,
+    "primary": 3.3000000000000003,
+    "secondary": 11.5,
+    "tertiary": 42.7
+   },
+   "route_A": {
+    "km_no_service": 4.28,
+    "longest_gap_km": 0.38,
+    "gaps": 133
+   },
+   "route_B": {
+    "km_no_service": 0.49,
+    "longest_gap_km": 0.04,
+    "gaps": 38
+   }
+  },
+  "K1": {
+   "km_no_service": 62.400000000000006,
+   "by_class_km": {
+    "trunk": 2.6500000000000004,
+    "primary": 4.3500000000000005,
+    "secondary": 11.8,
+    "tertiary": 43.6
+   },
+   "route_B": {
+    "km_no_service": 1.1400000000000001,
+    "longest_gap_km": 0.08,
+    "gaps": 76
+   }
+  },
+  "K2": {
+   "km_no_service": 76.15,
+   "by_class_km": {
+    "trunk": 3.0,
+    "primary": 3.3000000000000003,
+    "secondary": 17.45,
+    "tertiary": 52.400000000000006
+   },
+   "route_A": {
+    "km_no_service": 10.11,
+    "longest_gap_km": 1.12,
+    "gaps": 176
+   }
+  },
+  "K3": {
+   "km_no_service": 78.65,
+   "by_class_km": {
+    "trunk": 3.0,
+    "primary": 4.3500000000000005,
+    "secondary": 17.900000000000002,
+    "tertiary": 53.400000000000006
+   }
+  }
+ },
+ "ana_model_4": {
+  "K0": {
+   "km_no_service": 57.300000000000004,
+   "by_class_km": {
+    "trunk": 2.8000000000000003,
+    "primary": 3.0,
+    "secondary": 7.25,
+    "tertiary": 44.25
+   },
+   "route_A": {
+    "km_no_service": 2.69,
+    "longest_gap_km": 0.17,
+    "gaps": 120
+   },
+   "route_B": {
+    "km_no_service": 1.19,
+    "longest_gap_km": 0.11,
+    "gaps": 63
+   }
+  },
+  "K1": {
+   "km_no_service": 58.900000000000006,
+   "by_class_km": {
+    "trunk": 2.8000000000000003,
+    "primary": 3.4000000000000004,
+    "secondary": 7.300000000000001,
+    "tertiary": 45.400000000000006
+   },
+   "route_B": {
+    "km_no_service": 1.68,
+    "longest_gap_km": 0.11,
+    "gaps": 78
+   }
+  },
+  "K2": {
+   "km_no_service": 74.45,
+   "by_class_km": {
+    "trunk": 3.0,
+    "primary": 3.0,
+    "secondary": 14.25,
+    "tertiary": 54.2
+   },
+   "route_A": {
+    "km_no_service": 9.56,
+    "longest_gap_km": 0.76,
+    "gaps": 176
+   }
+  },
+  "K3": {
+   "km_no_service": 76.10000000000001,
+   "by_class_km": {
+    "trunk": 3.0,
+    "primary": 3.4000000000000004,
+    "secondary": 14.350000000000001,
+    "tertiary": 55.35
+   }
+  }
+ },
+ "ana_model_5": {
+  "K0": {
+   "km_no_service": 59.6,
+   "by_class_km": {
+    "trunk": 3.6500000000000004,
+    "primary": 2.5500000000000003,
+    "secondary": 10.600000000000001,
+    "tertiary": 42.800000000000004
+   },
+   "route_A": {
+    "km_no_service": 3.31,
+    "longest_gap_km": 0.23,
+    "gaps": 118
+   },
+   "route_B": {
+    "km_no_service": 0.73,
+    "longest_gap_km": 0.1,
+    "gaps": 42
+   }
+  },
+  "K1": {
+   "km_no_service": 63.300000000000004,
+   "by_class_km": {
+    "trunk": 3.6500000000000004,
+    "primary": 4.0,
+    "secondary": 11.0,
+    "tertiary": 44.650000000000006
+   },
+   "route_B": {
+    "km_no_service": 1.68,
+    "longest_gap_km": 0.16,
+    "gaps": 75
+   }
+  },
+  "K2": {
+   "km_no_service": 75.05,
+   "by_class_km": {
+    "trunk": 3.6,
+    "primary": 2.5500000000000003,
+    "secondary": 18.25,
+    "tertiary": 50.650000000000006
+   },
+   "route_A": {
+    "km_no_service": 11.49,
+    "longest_gap_km": 1.1,
+    "gaps": 134
+   }
+  },
+  "K3": {
+   "km_no_service": 78.75,
+   "by_class_km": {
+    "trunk": 3.6,
+    "primary": 4.0,
+    "secondary": 18.650000000000002,
+    "tertiary": 52.5
+   }
+  }
+ },
+ "ana_model_6": {
+  "K0": {
+   "km_no_service": 55.75,
+   "by_class_km": {
+    "trunk": 2.85,
+    "primary": 2.2,
+    "secondary": 9.4,
+    "tertiary": 41.300000000000004
+   },
+   "route_A": {
+    "km_no_service": 3.69,
+    "longest_gap_km": 0.29,
+    "gaps": 129
+   },
+   "route_B": {
+    "km_no_service": 0.45,
+    "longest_gap_km": 0.1,
+    "gaps": 28
+   }
+  },
+  "K1": {
+   "km_no_service": 59.25,
+   "by_class_km": {
+    "trunk": 2.85,
+    "primary": 3.6500000000000004,
+    "secondary": 9.450000000000001,
+    "tertiary": 43.300000000000004
+   },
+   "route_B": {
+    "km_no_service": 1.27,
+    "longest_gap_km": 0.15,
+    "gaps": 71
+   }
+  },
+  "K2": {
+   "km_no_service": 73.10000000000001,
+   "by_class_km": {
+    "trunk": 3.1500000000000004,
+    "primary": 2.2,
+    "secondary": 15.3,
+    "tertiary": 52.45
+   },
+   "route_A": {
+    "km_no_service": 9.71,
+    "longest_gap_km": 0.52,
+    "gaps": 145
+   }
+  },
+  "K3": {
+   "km_no_service": 76.60000000000001,
+   "by_class_km": {
+    "trunk": 3.1500000000000004,
+    "primary": 3.6500000000000004,
+    "secondary": 15.350000000000001,
+    "tertiary": 54.45
+   }
+  }
+ },
+ "ana_model_8": {
+  "K0": {
+   "km_no_service": 63.900000000000006,
+   "by_class_km": {
+    "trunk": 3.4000000000000004,
+    "primary": 3.4000000000000004,
+    "secondary": 10.9,
+    "tertiary": 46.2
+   },
+   "route_A": {
+    "km_no_service": 3.69,
+    "longest_gap_km": 0.23,
+    "gaps": 127
+   },
+   "route_B": {
+    "km_no_service": 0.62,
+    "longest_gap_km": 0.1,
+    "gaps": 44
+   }
+  },
+  "K1": {
+   "km_no_service": 66.85000000000001,
+   "by_class_km": {
+    "trunk": 3.4000000000000004,
+    "primary": 4.0,
+    "secondary": 11.100000000000001,
+    "tertiary": 48.35
+   },
+   "route_B": {
+    "km_no_service": 0.8300000000000001,
+    "longest_gap_km": 0.1,
+    "gaps": 62
+   }
+  },
+  "K2": {
+   "km_no_service": 77.80000000000001,
+   "by_class_km": {
+    "trunk": 4.05,
+    "primary": 3.4000000000000004,
+    "secondary": 16.650000000000002,
+    "tertiary": 53.7
+   },
+   "route_A": {
+    "km_no_service": 9.36,
+    "longest_gap_km": 0.42,
+    "gaps": 211
+   }
+  },
+  "K3": {
+   "km_no_service": 80.80000000000001,
+   "by_class_km": {
+    "trunk": 4.05,
+    "primary": 4.0,
+    "secondary": 16.900000000000002,
+    "tertiary": 55.85
+   }
+  }
+ },
+ "kayip_yok_42": {
+  "K0": {
+   "km_no_service": 9.15,
+   "by_class_km": {
+    "trunk": 0.0,
+    "primary": 0.1,
+    "secondary": 2.45,
+    "tertiary": 6.6000000000000005
+   },
+   "route_A": {
+    "km_no_service": 0.65,
+    "longest_gap_km": 0.14,
+    "gaps": 9
+   },
+   "route_B": {
+    "km_no_service": 0.0,
+    "longest_gap_km": 0.0,
+    "gaps": 0
+   }
+  },
+  "K1": {
+   "km_no_service": 9.0,
+   "by_class_km": {
+    "trunk": 0.0,
+    "primary": 0.1,
+    "secondary": 2.3000000000000003,
+    "tertiary": 6.6000000000000005
+   },
+   "route_B": {
+    "km_no_service": 0.0,
+    "longest_gap_km": 0.0,
+    "gaps": 0
+   }
+  },
+  "K2": {
+   "km_no_service": 22.150000000000002,
+   "by_class_km": {
+    "trunk": 0.65,
+    "primary": 0.05,
+    "secondary": 7.0,
+    "tertiary": 14.450000000000001
+   },
+   "route_A": {
+    "km_no_service": 4.91,
+    "longest_gap_km": 0.37,
+    "gaps": 55
+   }
+  },
+  "K3": {
+   "km_no_service": 22.35,
+   "by_class_km": {
+    "trunk": 0.65,
+    "primary": 0.1,
+    "secondary": 6.8500000000000005,
+    "tertiary": 14.75
+   }
+  }
+ },
+ "kayip_yok_7": {
+  "K0": {
+   "km_no_service": 10.25,
+   "by_class_km": {
+    "trunk": 0.2,
+    "primary": 0.05,
+    "secondary": 2.6,
+    "tertiary": 7.4
+   },
+   "route_A": {
+    "km_no_service": 0.56,
+    "longest_gap_km": 0.15,
+    "gaps": 10
+   },
+   "route_B": {
+    "km_no_service": 0.05,
+    "longest_gap_km": 0.03,
+    "gaps": 3
+   }
+  },
+  "K1": {
+   "km_no_service": 9.950000000000001,
+   "by_class_km": {
+    "trunk": 0.2,
+    "primary": 0.05,
+    "secondary": 2.45,
+    "tertiary": 7.25
+   },
+   "route_B": {
+    "km_no_service": 0.01,
+    "longest_gap_km": 0.01,
+    "gaps": 1
+   }
+  },
+  "K2": {
+   "km_no_service": 20.1,
+   "by_class_km": {
+    "trunk": 0.30000000000000004,
+    "primary": 0.1,
+    "secondary": 5.9,
+    "tertiary": 13.8
+   },
+   "route_A": {
+    "km_no_service": 3.8000000000000003,
+    "longest_gap_km": 0.36,
+    "gaps": 44
+   }
+  },
+  "K3": {
+   "km_no_service": 19.75,
+   "by_class_km": {
+    "trunk": 0.30000000000000004,
+    "primary": 0.05,
+    "secondary": 5.75,
+    "tertiary": 13.65
+   }
+  }
+ },
+ "kayip_yok_99": {
+  "K0": {
+   "km_no_service": 7.45,
+   "by_class_km": {
+    "trunk": 0.6000000000000001,
+    "primary": 0.1,
+    "secondary": 0.8500000000000001,
+    "tertiary": 5.9
+   },
+   "route_A": {
+    "km_no_service": 0.21,
+    "longest_gap_km": 0.09,
+    "gaps": 6
+   },
+   "route_B": {
+    "km_no_service": 0.09,
+    "longest_gap_km": 0.03,
+    "gaps": 5
+   }
+  },
+  "K1": {
+   "km_no_service": 7.75,
+   "by_class_km": {
+    "trunk": 0.6000000000000001,
+    "primary": 0.2,
+    "secondary": 0.8500000000000001,
+    "tertiary": 6.1000000000000005
+   },
+   "route_B": {
+    "km_no_service": 0.04,
+    "longest_gap_km": 0.02,
+    "gaps": 2
+   }
+  },
+  "K2": {
+   "km_no_service": 17.900000000000002,
+   "by_class_km": {
+    "trunk": 0.55,
+    "primary": 0.1,
+    "secondary": 5.0,
+    "tertiary": 12.25
+   },
+   "route_A": {
+    "km_no_service": 4.17,
+    "longest_gap_km": 0.8,
+    "gaps": 38
+   }
+  },
+  "K3": {
+   "km_no_service": 18.1,
+   "by_class_km": {
+    "trunk": 0.55,
+    "primary": 0.2,
+    "secondary": 5.050000000000001,
+    "tertiary": 12.3
+   }
+  }
+ },
+ "kayip_yok_1": {
+  "K0": {
+   "km_no_service": 9.450000000000001,
+   "by_class_km": {
+    "trunk": 0.8,
+    "primary": 0.1,
+    "secondary": 1.6,
+    "tertiary": 6.95
+   },
+   "route_A": {
+    "km_no_service": 1.1,
+    "longest_gap_km": 0.21,
+    "gaps": 14
+   },
+   "route_B": {
+    "km_no_service": 0.0,
+    "longest_gap_km": 0.0,
+    "gaps": 0
+   }
+  },
+  "K1": {
+   "km_no_service": 10.0,
+   "by_class_km": {
+    "trunk": 0.8,
+    "primary": 0.0,
+    "secondary": 1.6500000000000001,
+    "tertiary": 7.550000000000001
+   },
+   "route_B": {
+    "km_no_service": 0.0,
+    "longest_gap_km": 0.0,
+    "gaps": 0
+   }
+  },
+  "K2": {
+   "km_no_service": 18.45,
+   "by_class_km": {
+    "trunk": 1.1,
+    "primary": 0.1,
+    "secondary": 4.0,
+    "tertiary": 13.25
+   },
+   "route_A": {
+    "km_no_service": 3.5500000000000003,
+    "longest_gap_km": 1.06,
+    "gaps": 42
+   }
+  },
+  "K3": {
+   "km_no_service": 18.900000000000002,
+   "by_class_km": {
+    "trunk": 1.05,
+    "primary": 0.0,
+    "secondary": 4.05,
+    "tertiary": 13.8
+   }
+  }
+ },
+ "kayip_yok_2": {
+  "K0": {
+   "km_no_service": 8.35,
+   "by_class_km": {
+    "trunk": 0.05,
+    "primary": 0.05,
+    "secondary": 2.0500000000000003,
+    "tertiary": 6.2
+   },
+   "route_A": {
+    "km_no_service": 0.58,
+    "longest_gap_km": 0.12,
+    "gaps": 12
+   },
+   "route_B": {
+    "km_no_service": 0.06,
+    "longest_gap_km": 0.05,
+    "gaps": 2
+   }
+  },
+  "K1": {
+   "km_no_service": 8.4,
+   "by_class_km": {
+    "trunk": 0.05,
+    "primary": 0.15000000000000002,
+    "secondary": 2.0,
+    "tertiary": 6.2
+   },
+   "route_B": {
+    "km_no_service": 0.12,
+    "longest_gap_km": 0.05,
+    "gaps": 6
+   }
+  },
+  "K2": {
+   "km_no_service": 22.35,
+   "by_class_km": {
+    "trunk": 0.35000000000000003,
+    "primary": 0.05,
+    "secondary": 5.8500000000000005,
+    "tertiary": 16.1
+   },
+   "route_A": {
+    "km_no_service": 4.51,
+    "longest_gap_km": 0.54,
+    "gaps": 41
+   }
+  },
+  "K3": {
+   "km_no_service": 22.6,
+   "by_class_km": {
+    "trunk": 0.35000000000000003,
+    "primary": 0.15000000000000002,
+    "secondary": 5.8500000000000005,
+    "tertiary": 16.25
+   }
+  }
+ },
+ "kayip_yok_3": {
+  "K0": {
+   "km_no_service": 9.850000000000001,
+   "by_class_km": {
+    "trunk": 0.2,
+    "primary": 0.1,
+    "secondary": 2.75,
+    "tertiary": 6.800000000000001
+   },
+   "route_A": {
+    "km_no_service": 0.96,
+    "longest_gap_km": 0.18,
+    "gaps": 12
+   },
+   "route_B": {
+    "km_no_service": 0.0,
+    "longest_gap_km": 0.0,
+    "gaps": 0
+   }
+  },
+  "K1": {
+   "km_no_service": 10.65,
+   "by_class_km": {
+    "trunk": 0.2,
+    "primary": 0.25,
+    "secondary": 2.95,
+    "tertiary": 7.25
+   },
+   "route_B": {
+    "km_no_service": 0.0,
+    "longest_gap_km": 0.0,
+    "gaps": 0
+   }
+  },
+  "K2": {
+   "km_no_service": 20.900000000000002,
+   "by_class_km": {
+    "trunk": 0.75,
+    "primary": 0.1,
+    "secondary": 5.9,
+    "tertiary": 14.15
+   },
+   "route_A": {
+    "km_no_service": 4.23,
+    "longest_gap_km": 0.56,
+    "gaps": 32
+   }
+  },
+  "K3": {
+   "km_no_service": 21.85,
+   "by_class_km": {
+    "trunk": 0.75,
+    "primary": 0.25,
+    "secondary": 6.3500000000000005,
+    "tertiary": 14.5
+   }
+  }
+ },
+ "kayip_yok_4": {
+  "K0": {
+   "km_no_service": 7.45,
+   "by_class_km": {
+    "trunk": 0.25,
+    "primary": 0.1,
+    "secondary": 0.5,
+    "tertiary": 6.6000000000000005
+   },
+   "route_A": {
+    "km_no_service": 0.11,
+    "longest_gap_km": 0.05,
+    "gaps": 7
+   },
+   "route_B": {
+    "km_no_service": 0.06,
+    "longest_gap_km": 0.05,
+    "gaps": 2
+   }
+  },
+  "K1": {
+   "km_no_service": 7.550000000000001,
+   "by_class_km": {
+    "trunk": 0.2,
+    "primary": 0.15000000000000002,
+    "secondary": 0.5,
+    "tertiary": 6.7
+   },
+   "route_B": {
+    "km_no_service": 0.08,
+    "longest_gap_km": 0.05,
+    "gaps": 3
+   }
+  },
+  "K2": {
+   "km_no_service": 18.85,
+   "by_class_km": {
+    "trunk": 0.5,
+    "primary": 0.1,
+    "secondary": 3.85,
+    "tertiary": 14.4
+   },
+   "route_A": {
+    "km_no_service": 3.3200000000000003,
+    "longest_gap_km": 0.31,
+    "gaps": 36
+   }
+  },
+  "K3": {
+   "km_no_service": 19.25,
+   "by_class_km": {
+    "trunk": 0.5,
+    "primary": 0.15000000000000002,
+    "secondary": 4.1000000000000005,
+    "tertiary": 14.5
+   }
+  }
+ },
+ "kayip_yok_5": {
+  "K0": {
+   "km_no_service": 10.55,
+   "by_class_km": {
+    "trunk": 1.25,
+    "primary": 0.05,
+    "secondary": 1.4500000000000002,
+    "tertiary": 7.800000000000001
+   },
+   "route_A": {
+    "km_no_service": 0.45,
+    "longest_gap_km": 0.13,
+    "gaps": 7
+   },
+   "route_B": {
+    "km_no_service": 0.02,
+    "longest_gap_km": 0.01,
+    "gaps": 2
+   }
+  },
+  "K1": {
+   "km_no_service": 10.700000000000001,
+   "by_class_km": {
+    "trunk": 1.25,
+    "primary": 0.2,
+    "secondary": 1.5,
+    "tertiary": 7.75
+   },
+   "route_B": {
+    "km_no_service": 0.17,
+    "longest_gap_km": 0.07,
+    "gaps": 4
+   }
+  },
+  "K2": {
+   "km_no_service": 22.700000000000003,
+   "by_class_km": {
+    "trunk": 1.1500000000000001,
+    "primary": 0.05,
+    "secondary": 6.8500000000000005,
+    "tertiary": 14.65
+   },
+   "route_A": {
+    "km_no_service": 5.69,
+    "longest_gap_km": 0.63,
+    "gaps": 40
+   }
+  },
+  "K3": {
+   "km_no_service": 22.6,
+   "by_class_km": {
+    "trunk": 1.1500000000000001,
+    "primary": 0.2,
+    "secondary": 6.8500000000000005,
+    "tertiary": 14.4
+   }
+  }
+ },
+ "kayip_yok_6": {
+  "K0": {
+   "km_no_service": 8.0,
+   "by_class_km": {
+    "trunk": 0.35000000000000003,
+    "primary": 0.0,
+    "secondary": 1.35,
+    "tertiary": 6.300000000000001
+   },
+   "route_A": {
+    "km_no_service": 0.61,
+    "longest_gap_km": 0.17,
+    "gaps": 13
+   },
+   "route_B": {
+    "km_no_service": 0.03,
+    "longest_gap_km": 0.02,
+    "gaps": 2
+   }
+  },
+  "K1": {
+   "km_no_service": 8.25,
+   "by_class_km": {
+    "trunk": 0.35000000000000003,
+    "primary": 0.1,
+    "secondary": 1.3,
+    "tertiary": 6.5
+   },
+   "route_B": {
+    "km_no_service": 0.11,
+    "longest_gap_km": 0.09,
+    "gaps": 3
+   }
+  },
+  "K2": {
+   "km_no_service": 19.35,
+   "by_class_km": {
+    "trunk": 0.75,
+    "primary": 0.0,
+    "secondary": 4.05,
+    "tertiary": 14.55
+   },
+   "route_A": {
+    "km_no_service": 3.43,
+    "longest_gap_km": 0.43,
+    "gaps": 42
+   }
+  },
+  "K3": {
+   "km_no_service": 19.55,
+   "by_class_km": {
+    "trunk": 0.75,
+    "primary": 0.1,
+    "secondary": 4.1000000000000005,
+    "tertiary": 14.600000000000001
+   }
+  }
+ },
+ "kayip_yok_8": {
+  "K0": {
+   "km_no_service": 10.55,
+   "by_class_km": {
+    "trunk": 1.25,
+    "primary": 0.0,
+    "secondary": 1.6500000000000001,
+    "tertiary": 7.65
+   },
+   "route_A": {
+    "km_no_service": 0.76,
+    "longest_gap_km": 0.14,
+    "gaps": 19
+   },
+   "route_B": {
+    "km_no_service": 0.01,
+    "longest_gap_km": 0.01,
+    "gaps": 1
+   }
+  },
+  "K1": {
+   "km_no_service": 11.200000000000001,
+   "by_class_km": {
+    "trunk": 1.25,
+    "primary": 0.1,
+    "secondary": 1.7000000000000002,
+    "tertiary": 8.15
+   },
+   "route_B": {
+    "km_no_service": 0.01,
+    "longest_gap_km": 0.01,
+    "gaps": 1
+   }
+  },
+  "K2": {
+   "km_no_service": 17.05,
+   "by_class_km": {
+    "trunk": 1.4500000000000002,
+    "primary": 0.0,
+    "secondary": 3.75,
+    "tertiary": 11.850000000000001
+   },
+   "route_A": {
+    "km_no_service": 3.2,
+    "longest_gap_km": 0.29,
+    "gaps": 41
+   }
+  },
+  "K3": {
+   "km_no_service": 17.8,
+   "by_class_km": {
+    "trunk": 1.4500000000000002,
+    "primary": 0.1,
+    "secondary": 3.8000000000000003,
+    "tertiary": 12.450000000000001
+   }
+  }
+ }
+}

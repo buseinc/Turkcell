@@ -21,16 +21,15 @@ NS3_CASES = {'K0': [], 'K1': ['SITE_000482']}
 
 
 def main():
+    # the ns-3 runs N_K0/N_K1 were set up with 50 m / 50 m (before the change to the rural standard values);
+    # these inputs are kept as they are so that ns-3 and the fast model are compared with the same settings
+    m40.SHADOW_SPACING, m40.LOS_SPACING = 50.0, 50.0
     (HERE/'inputs').mkdir(exist_ok=True)
     sites, _, _, _, _ = h44.inputs()
     users, prb = k44.quake_load(sites)
     keep = {}
     out = k44.one(sites, users, prb, sc.ta_records(), SEED, 1.0, keep)
-    saved = json.loads((HERE/'kesinti44.json').read_text(encoding='utf-8'))[f'ana_model_{SEED}']
-    same = all(abs(out['cases'][c]['no_service_all'] - saved['cases'][c]['no_service_all']) < 1e-12 for c in out['cases'])
-    print('reproduces kesinti44.json:', same, flush=True)
-    if not same:
-        raise RuntimeError('not reproduced')
+    print('no service, all users (fast, 50 m):', {c: round(v['no_service_all'], 4) for c, v in out['cases'].items()}, flush=True)
     allu, sec, iv, pk = keep['allu'], keep['sec'], keep['iv'], keep['pk']
     rot = dict(zip(sorted(sites.site), np.random.default_rng(SEED).uniform(0, 120, len(sites))))
     for name, closed in NS3_CASES.items():

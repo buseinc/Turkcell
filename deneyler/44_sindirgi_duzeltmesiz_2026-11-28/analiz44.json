@@ -1,0 +1,58 @@
+{
+ "K0": {
+  "users": 1473,
+  "not_connected": 95,
+  "no_service_all": {
+   "ns3": 0.23625254582484725,
+   "fast": 0.2484725050916497
+  },
+  "no_service_agree_share": 0.9877800407331976,
+  "no_service_affected_K1": {
+   "ns3": 0.021505376344086023,
+   "fast": 0.03225806451612903,
+   "users": 93
+  },
+  "sinr_median": {
+   "ns3": 7.794587196359258,
+   "fast": 6.046
+  },
+  "rsrp_diff_median_db": -1.739319998961264e-05,
+  "prb_mean": {
+   "ns3": 0.17715240740742874,
+   "fast": 0.23157906944444445,
+   "kpi_target": 0.23110420833333334
+  },
+  "prb_mean_abs_diff_ns3_fast": 0.0565051527777657,
+  "cells_full_ns3": 0,
+  "max_prb_ns3": 0.790586666667,
+  "core_cells": 69
+ },
+ "K1": {
+  "users": 1473,
+  "not_connected": 96,
+  "no_service_all": {
+   "ns3": 0.24711473183978275,
+   "fast": 0.25865580448065173
+  },
+  "no_service_agree_share": 0.988458927359131,
+  "no_service_affected_K1": {
+   "ns3": 0.20430107526881722,
+   "fast": 0.22580645161290322,
+   "users": 93
+  },
+  "sinr_median": {
+   "ns3": 6.455381119207043,
+   "fast": 4.521
+  },
+  "rsrp_diff_median_db": -2.716099999133803e-05,
+  "prb_mean": {
+   "ns3": 0.18843053140097243,
+   "fast": 0.24257360869565228,
+   "kpi_target": 0.23436452173913047
+  },
+  "prb_mean_abs_diff_ns3_fast": 0.05640855555554928,
+  "cells_full_ns3": 0,
+  "max_prb_ns3": 0.79392,
+  "core_cells": 66
+ }
+}

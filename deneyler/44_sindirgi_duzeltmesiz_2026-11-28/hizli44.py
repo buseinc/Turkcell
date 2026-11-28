@@ -19,6 +19,8 @@ import model40 as m40  # noqa: E402
 hm, sn = m40.hm, m40.sn
 
 H_BS = 35.0
+SPACING_M = (120.0, 60.0)        # shadow / LOS change distance, rural values of TR 38.901 (Tables 7.5-6, 7.6.3.1-2)
+m40.SHADOW_SPACING, m40.LOS_SPACING = SPACING_M
 SITES = DEN/'33_kesinti_ns3_2026-11-20/inputs/sites_K0.csv'
 EXPERIA = DEN/'13_hucre_imzasi_2026-11-15/experia_cells.csv.gz'
 KPI = DEN/'14_temel_s0_ve_cok_tasiyici_s2_2026-11-15/buffer_kpi_cells.csv.gz'

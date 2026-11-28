@@ -529,7 +529,7 @@ Deprem anında hücre başına yaklaşık 100 kişi bağlı. Yani ağ deprem yü
 \end{ek}
 
 \begin{son}
-\textbf{saha kesintisi ve yoldaki araçlar:} bu bölümde daha önce Sındırgı'da 130 ve 482 çökünce çevrenin \%15--19'unun servissiz kaldığını, 130 çökünce il yolunun 6,6~km'sinin koptuğunu yazmıştık. Bu sonuçlar mesafe düzeltmesiyle hesaplanmıştı ve düzeltme saha çökünce yanlış çalışıyordu: çöken sahanın dibindeki kullanıcıya, artık olmayan sahaya yakın olduğu için ceza veriyordu. Bu yüzden onları geri çektik. Sındırgı'nın düzeltmesiz kesinti sonuçları Bölüm~\ref{sec:son}'da; yollar düzeltmesiz yeniden yapılacak.
+\textbf{saha kesintisi ve yoldaki araçlar:} bu bölümde daha önce Sındırgı'da 130 ve 482 çökünce çevrenin \%15--19'unun servissiz kaldığını, 130 çökünce il yolunun 6,6~km'sinin koptuğunu yazmıştık. Bu sonuçlar mesafe düzeltmesiyle hesaplanmıştı ve düzeltme saha çökünce yanlış çalışıyordu: çöken sahanın dibindeki kullanıcıya, artık olmayan sahaya yakın olduğu için ceza veriyordu. Bu yüzden onları geri çektik. Sındırgı'nın ve yolların düzeltmesiz sonuçları Bölüm~\ref{sec:son}'da.
 
 Ayrıca 130'un kesintisi deprem sonrası bir çökme değil, operatörün yarım saatlik elle kapatmasıymış (Bölüm~\ref{sec:son}).
 
@@ -545,7 +545,7 @@ Sındırgı'daki kodu ve ayarları Edremit'e taşıdık 24 sahalık bölge ve ç
 \end{ek}
 
 \begin{son}
-Edremit'i de Sındırgı gibi düzeltmesiz yeniden yapacağız. Daha önce burada iki şeyi ölçüme bakarak seçmiştik ve ikisini de bıraktık:
+Edremit'i de Sındırgı gibi düzeltmesiz yeniden yaptık (sonuçlar Bölüm~\ref{sec:son}'da). Daha önce burada iki şeyi ölçüme bakarak seçmiştik ve ikisini de bıraktık:
 \begin{itemize}[nosep]
 \item kırsal yayılım formülünü ölçüme daha iyi uyduğu için seçmiştik. Artık bir sahanın şehir mi kırsal mı sayılacağını sahaların sıklığına bakan sabit bir kuralla belirliyoruz (Bölüm~\ref{sec:son}).
 \item komşu hücrenin gücünün \%3'ünü ``hep yayında'' saymıştık; bu oranı ölçümle ayarlamıştık. Yerine LTE'nin yapısından gelen değeri koyduk: boş bir hücre de referans sinyalini hep gönderir ve bu, kaynakların 168'de 8'i, yani \%4,8.
@@ -706,15 +706,15 @@ Kesinti & Saat & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra & Devra
 \textbf{ns-3'te gerçek kişi sayısı:} 15:30'da 6.200 kişiyle ns-3'te bir deneme yaptık. Yalnız telefonların ağa bağlanması 2 saat 25 dakika sürdü; trafik başladıktan sonra 1 saatte simülasyon 0,1 saniye bile ilerlemedi ve bellek doldu. Bu yüzden şehirde gerçek kişi sayısıyla ns-3 bu bilgisayarda yapılamıyor. Şehir sonuçlarını hızlı modelden veriyoruz; ns-3'te daha az kişiyle aynı yükü koşup hızlı modeli sınamak mümkün.
 
 \subsection*{8. Sındırgı'yı düzeltmesiz yeniden kurduk}
-Sındırgı'yı şehir modelindeki yöntemle yeniden kurduk (aynı 24 saha). Kuralı uygulayınca 24 sahanın hepsi kırsal çıktı (en yakın 3 sahaya ortalama 1,9--9,4~km). Kule yüksekliği 35~m: 3GPP'nin kırsal senaryosunun değeri (TR~38.901 Tablo~7.2-3; aynı tabloda \%50 bina içi, \%50 arabada). Eski Sındırgı deneyleri gibi saat ayrımı yok: her sahanın hücreleri KPI'daki günlük ortalama kadar dolu, Experia'nın bütün kayıtlarıyla karşılaştırılıyor.
+Sındırgı'yı şehir modelindeki yöntemle yeniden kurduk (aynı 24 saha). Kuralı uygulayınca 24 sahanın hepsi kırsal çıktı (en yakın 3 sahaya ortalama 1,9--9,4~km). Kırsal için 3GPP'nin değerlerini kullandık: kule 35~m, kullanıcıların \%50'si bina içinde, \%50'si arabada (TR~38.901 Tablo~7.2-3); gölgeleme 120~m, görüş hattı 60~m mesafede değişiyor. Eski Sındırgı deneyleri gibi saat ayrımı yok: her sahanın hücreleri KPI'daki günlük ortalama kadar dolu, Experia'nın bütün kayıtlarıyla karşılaştırılıyor.
 
 \textbf{Ölçümle karşılaştırma} (10 anten çekilişi):
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}\toprule
  & Ortanca sinyal gücü & Saha başına güç farkı & Saha başına kalite farkı & Normal günde servis yok \\\midrule
 Ölçüm (Experia) & $-104{,}7$~dBm & & & \\
-Düzeltmesiz model & $-115{,}7$~dBm & 10,0~dB & 6,5~dB & \%26 \\
-\quad aynı model, bina içi / araba kaybı olmadan & $-105{,}2$~dBm & 12,5~dB & 4,6~dB & \%7 \\\bottomrule
+Düzeltmesiz model & $-115{,}9$~dBm & 9,9~dB & 6,4~dB & \%25 \\
+\quad aynı model, bina içi / araba kaybı olmadan & $-105{,}6$~dBm & 12,5~dB & 4,4~dB & \%6 \\\bottomrule
 \end{tabular}
 \end{center}
 Model ölçüme uymuyor; farkın iki ayrı sebebi var:
@@ -724,16 +724,16 @@ Model ölçüme uymuyor; farkın iki ayrı sebebi var:
 \end{itemize}
 Kurala göre modeli ölçüme uydurmuyoruz; farkı açıkça yazıyoruz. Kesinti sonuçlarını bu yüzden iki hâlle veriyoruz: \textbf{ana model} (kötümser uç) ve \textbf{bina içi / araba kaybı olmadan} (iyimser uç).
 
-\textbf{Deprem anında kesinti} (27 Ekim deprem penceresinin KPI'sı: 1.473 kişi, hücreler ortalama \%23 dolu; 10 anten çekilişi; ``etkilenen'': kesinti yokken kapanan sahaya bağlı olanlar):
+\textbf{Deprem anında kesinti} (27 Ekim deprem penceresinin KPI'sı: 1.473 kişi, hücreler ortalama \%23 dolu; hızlı model, 10 anten çekilişi; ``etkilenen'': kesinti yokken kapanan sahaya bağlı olanlar):
 \begin{center}\small
 \begin{tabular}{@{}llccc@{}}\toprule
 Kesinti & Hâl & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra & Devralan hücrelerin doluluğu \\\midrule
-482 & ana model & 89 & \%5 $\rightarrow$ \%24 & \%22 $\rightarrow$ \%27 \\
- & kayıpsız & 89 & \%1 $\rightarrow$ \%2 & \%22 $\rightarrow$ \%26 \\
-130 & ana model & 45 & \%70 $\rightarrow$ \%95 & \%25 $\rightarrow$ \%26 \\
- & kayıpsız & 45 & \%25 $\rightarrow$ \%65 & \%24 $\rightarrow$ \%28 \\
-ikisi & ana model & 134 & \%27 $\rightarrow$ \%48 & \%24 $\rightarrow$ \%27 \\
- & kayıpsız & 134 & \%9 $\rightarrow$ \%23 & \%24 $\rightarrow$ \%28 \\\bottomrule
+482 & ana model & 88 & \%5 $\rightarrow$ \%24 & \%22 $\rightarrow$ \%27 \\
+ & kayıpsız & 88 & \%0 $\rightarrow$ \%1 & \%22 $\rightarrow$ \%26 \\
+130 & ana model & 44 & \%65 $\rightarrow$ \%92 & \%26 $\rightarrow$ \%27 \\
+ & kayıpsız & 44 & \%22 $\rightarrow$ \%62 & \%26 $\rightarrow$ \%29 \\
+ikisi & ana model & 132 & \%25 $\rightarrow$ \%47 & \%25 $\rightarrow$ \%28 \\
+ & kayıpsız & 132 & \%8 $\rightarrow$ \%22 & \%25 $\rightarrow$ \%29 \\\bottomrule
 \end{tabular}
 \end{center}
 \begin{itemize}[nosep]
@@ -741,24 +741,87 @@ ikisi & ana model & 134 & \%27 $\rightarrow$ \%48 & \%24 $\rightarrow$ \%27 \\
 \item \textbf{482:} sonuç iki hâl arasında çok değişiyor (servissiz kalanlar 19 puan ya da 1 puan artıyor). 482'nin kullanıcılarına komşuların sinyali tam sınırda ulaşıyor; birkaç dB sonucu belirliyor.
 \item \textbf{130:} iki hâlde de etki büyük. Ama 130'un kullanıcılarının çoğu, saha açıkken bile modelde zayıf: saha yalnız, en yakın komşular 9~km ötede ve kullanıcılar uzakta. Burada modelin uzak kullanıcıları olduğundan zayıf göstermesinin payı büyük.
 \end{itemize}
-Bu sonuçlar hızlı modelden. 482 kesintisini (kesintisiz hâl ve 482 kapalı, ana model) ns-3'te de koşuyoruz; sonucu buraya eklenecek.
 
-\subsection*{9. Düzeltmeli ve düzeltmesiz model, kısaca}
+\textbf{ns-3 ile kontrol:} kesintisiz hâli ve 482 kapalı hâli (ana model) ns-3'te de koştuk; aynı kullanıcılar, 4 saniye, koşu başına yaklaşık 2 saat.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+ & ns-3 & Hızlı model \\\midrule
+Bütün kullanıcılarda servis yok (kesinti yok) & \%23,6 & \%24,8 \\
+482'nin kullanıcılarında servis yok: kesinti yok $\rightarrow$ 482 kapalı & \%2 $\rightarrow$ \%20 & \%3 $\rightarrow$ \%23 \\
+Kullanıcı başına ``servis var / yok'' kararı aynı & \multicolumn{2}{c}{\%99} \\
+Hücre doluluğu (KPI hedefi \%23) & \%18 & \%23 \\\bottomrule
+\end{tabular}
+\end{center}
+ns-3 hızlı modeli doğruluyor. ns-3'te hücreler hedeften biraz boş (eski Sındırgı koşularında da öyleydi); bu yüzden ns-3'te servis yok payı 1--3 puan düşük.
+
+\subsection*{9. Yollarda araçlar, düzeltmesiz}
+Eski yol hesabını (aynı OpenStreetMap yolları, aynı iki rota) Sındırgı'nın düzeltmesiz modeliyle tekrarladık. Araçtaki telefona standarttaki araba kaybını verdik (ortalama 9~dB); iyimser hâlde bu kayıp yok. Ana sahaların 6~km çevresinde 301~km ana yol; hızlı model, 10 anten çekilişi.
+\begin{center}\small
+\begin{tabular}{@{}llcccc@{}}\toprule
+Servissiz yol (km) & Hâl & Kesinti yok & 482 kapalı & 130 kapalı & İkisi kapalı \\\midrule
+Bütün yollar (301~km) & ana model & 59 & 62 & 76 & 78 \\
+ & kayıpsız & 9 & 9 & 20 & 20 \\
+İl yolu, 130'un yanı (16,7~km) & ana model & 3,8 & -- & 10,3 & -- \\
+ & kayıpsız & 0,6 & -- & 4,1 & -- \\
+D240, 482'nin yanı (10,9~km) & ana model & 0,7 & 1,2 & -- & -- \\
+ & kayıpsız & 0,0 & 0,1 & -- & -- \\\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[nosep]
+\item 130 kapanınca il yolunun 3,5--6,5~km'si daha servissiz kalıyor; en uzun tek kopukluk 0,5--0,8~km.
+\item 482 kapanınca D240 neredeyse etkilenmiyor.
+\item devlet yolları her durumda büyük ölçüde sağlam. Servissiz yolların çoğu köy ve bağlantı yolları; ana modelde kesinti yokken bile yolların \%20'si servissiz (kayıpsızda \%3). Bu, modelin uzak yerleri zayıf göstermesinden.
+\item eski düzeltmeli hesapta 130 kapanınca il yolunun 6,8~km'si kopuyordu; düzeltmesiz sonuç bu aralığın içinde.
+\end{itemize}
+\textbf{ns-3'te hareketli araçlar} (ana model; araçlar 90~km/s, rota A'da 34, rota B'de 22 araç; arka plandaki deprem yükü her hücrede bir yük kullanıcısıyla):
+\begin{center}
+\includegraphics[width=\linewidth]{figures/yol45.png}
+\end{center}
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & İl yolu, kesinti yok & İl yolu, 130 kapalı & D240, kesinti yok & D240, 482 kapalı \\\midrule
+Servissiz yol, ns-3 & 4,5~km & 11,6~km & 0,15~km & 0,57~km \\
+Servissiz yol, hızlı model (aynı anten çekilişi) & 4,6~km & 11,8~km & 0,57~km & 0,84~km \\
+En uzun kopukluk, ns-3 & 0,7~km & 1,35~km & 0,13~km & 0,19~km \\
+Bağlantısı en az bir kez kopan araç & 10 / 34 & 26 / 34 & 1 / 22 & 1 / 22 \\\bottomrule
+\end{tabular}
+\end{center}
+ns-3 hızlı modeli doğruluyor. 130 kapanınca il yolunun 7~km'si daha servissiz kalıyor; en uzun kopukluk 1,35~km (90~km/s ile yaklaşık 1 dakika) ve 34 aracın 26'sının bağlantısı en az bir kez kopuyor. 482 kapanınca D240 neredeyse etkilenmiyor.
+
+\subsection*{10. Edremit, düzeltmesiz}
+Edremit kıyısını da aynı yöntemle yeniden kurduk (aynı 48 saha). Şehir/kırsal kuralıyla 27 saha şehir, 21 saha kırsal; ana 8 sahanın 7'si şehir. Eskiden bütün bölge kırsal sayılmıştı (ölçüme daha iyi uyduğu için); artık sabit kural. Kule 25~m (şehir modeli gibi karışık bölge).
+
+\textbf{Ölçümle karşılaştırma} (10 anten çekilişi): ortanca sinyal gücü modelde $-107{,}1$~dBm, ölçümde $-97{,}9$~dBm; saha başına güç farkı 11,0~dB, kalite farkı 4,0~dB; normal günde \%11 servis yok. Sındırgı'daki gibi model ölçümden zayıf; 8 sahanın 6'sında model zayıf, en merkezdeki 370'te 23~dB güçlü.
+
+\textbf{Deprem anında kesinti} (27 Ekim: iç 24 sahada 655 kişi, hücreler ortalama \%18 dolu):
+\begin{center}\small
+\begin{tabular}{@{}llccc@{}}\toprule
+Kesinti & Hâl & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra & Devralan hücrelerin doluluğu \\\midrule
+529 & ana model & 55 & \%15 $\rightarrow$ \%26 & \%20 $\rightarrow$ \%27 \\
+ & kayıpsız & 55 & \%1 $\rightarrow$ \%4 & \%20 $\rightarrow$ \%27 \\
+105 & ana model & 28 & \%23 $\rightarrow$ \%44 & \%18 $\rightarrow$ \%26 \\
+ & kayıpsız & 28 & \%4 $\rightarrow$ \%5 & \%18 $\rightarrow$ \%27 \\\bottomrule
+\end{tabular}
+\end{center}
+Kayıpsız hâlde kesinti etkisi küçük (+1--3 puan): sık sahalı kıyıda komşular boşluğu dolduruyor. Ana modelde etki daha büyük (+11 ve +21 puan). Hiçbir hücre dolmuyor.
+
+\subsection*{11. Düzeltmeli ve düzeltmesiz model, kısaca}
 \begin{center}\small
 \begin{tabular}{@{}p{0.38\linewidth}p{0.26\linewidth}p{0.28\linewidth}@{}}\toprule
 Sındırgı & Düzeltmeli (eski) & Düzeltmesiz (şimdi) \\\midrule
-Saha başına sinyal gücü farkı & 4,8~dB (test sahaları) & 10,0~dB \\
-Saha başına sinyal kalitesi farkı & 2,6~dB (test sahaları) & 6,5~dB \\
-Ortanca sinyal gücü (ölçüm $-104$~dBm) & $-104{,}2$~dBm & $-115{,}7$~dBm \\
+Saha başına sinyal gücü farkı & 4,8~dB (test sahaları) & 9,9~dB \\
+Saha başına sinyal kalitesi farkı & 2,6~dB (test sahaları) & 6,4~dB \\
+Ortanca sinyal gücü (ölçüm $-104$~dBm) & $-104{,}2$~dBm & $-115{,}9$~dBm \\
 Sayılar ölçüme bakılarak mı seçildi & evet (düzeltme ve \%3) & hayır \\
-482 çökünce kullanıcılarında servis yok & \%0 $\rightarrow$ \%18 (ns-3) & \%5 $\rightarrow$ \%24 (kayıpsız: \%1 $\rightarrow$ \%2) \\
-130 kapanınca kullanıcılarında servis yok & \%0 $\rightarrow$ \%15 (ns-3) & \%70 $\rightarrow$ \%95 (kayıpsız: \%25 $\rightarrow$ \%65) \\
+482 çökünce kullanıcılarında servis yok & \%0 $\rightarrow$ \%18 (ns-3) & \%2 $\rightarrow$ \%20 (ns-3); kayıpsız \%0 $\rightarrow$ \%1 \\
+130 kapanınca kullanıcılarında servis yok & \%0 $\rightarrow$ \%15 (ns-3) & \%65 $\rightarrow$ \%92; kayıpsız \%22 $\rightarrow$ \%62 \\
+130 kapanınca il yolunda servissiz & 0,1 $\rightarrow$ 6,6~km (ns-3) & 4,5 $\rightarrow$ 11,6~km (ns-3); kayıpsız 0,6 $\rightarrow$ 4,1~km \\
 Saha çökünce davranış & çöken sahanın dibindekilere ceza; uygulama biçimine göre sonuç \%1 ile \%28 arası & standart; sorun yok \\\bottomrule
 \end{tabular}
 \end{center}
 Düzeltmeli model ölçüme daha yakındı. Ama bu yakınlık ölçüme göre seçilmiş sayılardan geliyordu ve saha çökünce yanlış çalışıyordu. Düzeltmesiz model ölçüme daha uzak ama her sayısının kaynağı belli. (İki karşılaştırmanın yöntemi biraz farklı: eskisinde 3 anten çekilişi ve yalnız test sahaları vardı.)
 
-\subsection*{10. Elimizdeki kalıcı sınırlar}
+\subsection*{12. Elimizdeki kalıcı sınırlar}
 Bu bilgiler veride yok ve gelmeyecek:
 \begin{itemize}[nosep]
 \item hücrelerin frekans bandı ve gücü: tek frekanslı model kullanıyoruz.
@@ -769,11 +832,9 @@ Bu bilgiler veride yok ve gelmeyecek:
 \item arazi düz kabul ediliyor.
 \end{itemize}
 
-\subsection*{11. Sırada}
+\subsection*{13. Sırada}
 \begin{itemize}[nosep]
-\item Sındırgı'da 482 kesintisinin ns-3 sonucu (koşuyor).
 \item İHA: önce havadan yere sinyal modelini kaynaklarıyla seçmek; sonra kırsalda tek saha ve şehirde birden çok saha için İHA'nın yeri, yüksekliği ve sayısı.
-\item yollardaki araçları ve Edremit'i düzeltmesiz yeniden yapmak.
 \end{itemize}
 \end{son}
 

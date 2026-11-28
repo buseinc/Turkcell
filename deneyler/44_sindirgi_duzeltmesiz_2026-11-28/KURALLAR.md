@@ -15,7 +15,7 @@ Deney 33'teki 24 saha: 8 ana saha (440, 441, 130, 296, 443, 554, 482, 444) ve 16
 | Ayar | Öneri | Kaynak | Eski Sındırgı (deney 33) |
 |---|---|---|---|
 | Yayılım | RMa, görüş hattı olasılığı RMa formülünden, konuma bağlı | TR 38.901 | RMa |
-| Gölgeleme | görüş hattında 4 dB, engelde 8 dB, konuma bağlı (50 m aralık) | TR 38.901 Tablo 7.4.1-1 | 8 dB, her bağlantıya ayrı |
+| Gölgeleme | görüş hattında 4 dB, engelde 8 dB, konuma bağlı; gölgeleme 120 m, görüş hattı 60 m mesafede değişiyor | TR 38.901 Tablo 7.4.1-1, 7.5-6, 7.6.3.1-2 (kırsal değerleri; ilk hesapta yanlışlıkla şehir modelinin 50 m'si kullanılmıştı, 28 Kasım'da kullanıcıyla düzeltildi. ns-3 koşuları N_K0/N_K1 50 m ile kuruldu; hızlı modelle karşılaştırmaları aynı ayarla yapılıyor) | 8 dB, her bağlantıya ayrı |
 | Kullanıcının kaybı | %50 bina içi (düşük kayıplı bina, iç mesafe min(U(0,10), U(0,10)) m, dalgalanma 4,4 dB), %50 arabada N(9, 5) dB | TR 38.901 Tablo 7.2-3, 7.4.3 | yoktu |
 | Mesafe düzeltmesi | yok | hocanın kararı | vardı |
 | Kule yüksekliği | **35 m** | TR 38.901 kırsal senaryo (Tablo 7.2-3, V17.0.0 metninden kontrol edildi; aynı tabloda %50 içeride, %50 arabada). Şehirde 25 m UMa'nın varsayımıydı; burada bütün sahalar kırsal | 30 m |

@@ -107,9 +107,10 @@ private:
         auto ue = ae ? b : a;
         double loss = m_measured.count(ns3::PeekPointer(ue)) ? m_indoor : 0.0;
         // Experiment 22: data-derived per-UE distance correction, same on every link of that UE.
+        // Experiment 45: a moving UE also keeps its own extra_loss_db (in-car loss). Experiment 34 wrote 0 for
+        // every moving UE, so its runs are unchanged.
         if (m_moving.count(ns3::PeekPointer(ue)))
             loss += MovingCorrection(ue->GetPosition());                // experiment 34
-        else
         {
             auto extra = m_ueExtra.find(ns3::PeekPointer(ue));
             if (extra != m_ueExtra.end()) loss += extra->second;
