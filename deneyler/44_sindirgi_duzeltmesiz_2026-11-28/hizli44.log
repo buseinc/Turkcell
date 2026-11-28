@@ -1,0 +1,12 @@
+env {'RMa': 24} | PRB from KPI 23 of 24 | mean PRB 0.191
+42 1 s {'unmatched_share': 0.1, 'sinr_abs': 6.26, 'rsrp_abs': 11.15, 'sinr_bias': -4.57, 'rsrp_bias': -4.33, 'no_service_share': 0.25, 'model_sinr_median': 5.85, 'model_rsrp_median': -116.16}
+7 1 s {'unmatched_share': 0.1, 'sinr_abs': 6.27, 'rsrp_abs': 9.04, 'sinr_bias': -4.86, 'rsrp_bias': -4.37, 'no_service_share': 0.26, 'model_sinr_median': 6.31, 'model_rsrp_median': -114.89}
+99 1 s {'unmatched_share': 0.08, 'sinr_abs': 7.01, 'rsrp_abs': 10.69, 'sinr_bias': -4.44, 'rsrp_bias': -3.05, 'no_service_share': 0.26, 'model_sinr_median': 5.62, 'model_rsrp_median': -116.08}
+1 1 s {'unmatched_share': 0.07, 'sinr_abs': 6.46, 'rsrp_abs': 10.42, 'sinr_bias': -4.6, 'rsrp_bias': -4.43, 'no_service_share': 0.25, 'model_sinr_median': 5.68, 'model_rsrp_median': -115.89}
+2 1 s {'unmatched_share': 0.1, 'sinr_abs': 6.32, 'rsrp_abs': 9.75, 'sinr_bias': -5.06, 'rsrp_bias': -4.49, 'no_service_share': 0.26, 'model_sinr_median': 6.53, 'model_rsrp_median': -115.52}
+3 1 s {'unmatched_share': 0.08, 'sinr_abs': 7.22, 'rsrp_abs': 10.37, 'sinr_bias': -4.72, 'rsrp_bias': -3.47, 'no_service_share': 0.26, 'model_sinr_median': 5.84, 'model_rsrp_median': -115.7}
+4 1 s {'unmatched_share': 0.1, 'sinr_abs': 6.28, 'rsrp_abs': 9.67, 'sinr_bias': -4.83, 'rsrp_bias': -3.82, 'no_service_share': 0.26, 'model_sinr_median': 6.2, 'model_rsrp_median': -115.74}
+5 1 s {'unmatched_share': 0.11, 'sinr_abs': 6.06, 'rsrp_abs': 9.9, 'sinr_bias': -4.25, 'rsrp_bias': -2.74, 'no_service_share': 0.27, 'model_sinr_median': 5.82, 'model_rsrp_median': -115.85}
+6 1 s {'unmatched_share': 0.1, 'sinr_abs': 6.55, 'rsrp_abs': 9.46, 'sinr_bias': -4.31, 'rsrp_bias': -3.24, 'no_service_share': 0.27, 'model_sinr_median': 5.71, 'model_rsrp_median': -115.74}
+8 1 s {'unmatched_share': 0.11, 'sinr_abs': 6.92, 'rsrp_abs': 9.52, 'sinr_bias': -4.96, 'rsrp_bias': -4.3, 'no_service_share': 0.24, 'model_sinr_median': 6.0, 'model_rsrp_median': -115.59}
+{"sinr_abs": 6.54, "rsrp_abs": 10.0, "sinr_bias": -4.66, "rsrp_bias": -3.82, "no_service_share": 0.26, "unmatched_share": 0.1, "model_sinr_median": 5.96, "model_rsrp_median": -115.71, "experia_rsrp_median": -104.68, "experia_sinr_median": 11.88}

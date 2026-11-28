@@ -49,6 +49,16 @@ Hiçbir durumda bölgede yeni dolu hücre çıkmıyor.
 - **116'nın kısmi kesintisi** en hafif durum: az kişi etkileniyor, sahanın açık kalan yönü ve komşular kapatıyor.
 - **Sındırgı ile fark:** Kırsalda sorun sinyalin ulaşmamasıydı. Şehirde sinyal büyük ölçüde ulaşıyor ve kapasite de yetiyor.
 
+## ns-3: gerçek kullanıcı sayısıyla süre denemesi
+
+15:30, kesinti yok, 6.244 kullanıcı + 8 yük kullanıcısı (`run43.py`, `N_C0`). Durduruldu:
+- Telefonların bağlanması (ilk 0,3 s) 2 saat 25 dakika sürdü.
+- Trafik başladıktan sonra 1 saatten uzun sürede simülasyon 0,1 s ilerlemedi.
+- Bellek 6,8 GB'ın 5,9 GB'ına çıktı.
+- Ayrıca koşu 1 s kurulmuştu; ns-3 hücre doluluğunu ilk 1 s'den sonra saydığı için bu koşu doluluğu ölçmeyecekti.
+
+Bu bilgisayarda gerçek kullanıcı sayısıyla ns-3 koşusu yapılamıyor.
+
 ## Sınırlar
 
 - **Yük ayarı bazı hücrelerde tutmadı.** Ortalama doluluk KPI'daki hedefe eşit (yukarıdaki ilk tablo). Ama bazı çekilişlerde tek tek hücrelerde hedeften fark 0,2–0,7'ye çıkıyor (deney 42'de en çok 0,09'du). 15:30, çekiliş 42 incelendi (`hazirla43.py`, `inputs/cells_43.csv`): 282 hücreden 11'i hedeften 0,01'den fazla sapıyor, 10'unda sapma en çok 0,035. Asıl sapan tek hücre: 134'ün 0 numaralı hücresi, 4 kullanıcısı var, hedef %52, modelde %75 (yani olduğundan dolu, kötümser yönde). 087 + 108'i devralan 42 hücreden 4'ü sapanlar arasında.

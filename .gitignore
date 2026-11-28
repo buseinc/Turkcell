@@ -30,3 +30,6 @@ deneyler/39_trafik_trendleri_2026-11-24/_parca_*/
 deneyler/40_sehir_modeli_2026-11-24/*.csv.gz
 deneyler/41_kesinti_turu_2026-11-24/*.csv.gz
 deneyler/41_kesinti_turu_2026-11-24/_parca/
+
+# Model kullanıcı dosyaları (TA kayıtlarından üretilir; yalnız yerelde)
+deneyler/44_sindirgi_duzeltmesiz_2026-11-28/*.csv.gz
