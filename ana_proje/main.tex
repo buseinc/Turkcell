@@ -7,14 +7,11 @@
 \newcommand{\red}[1]{\textcolor{red}{#1}}
 \newcommand{\blue}[1]{\textcolor{blue}{#1}}
 \newcommand{\green}[1]{\textcolor{green}{#1}}
-% Mavi paragraflar: ilk aşamada yaptıklarımız ve ana bulgular (Kasım 2026).
-\newenvironment{progress}{\par\smallskip\color{blue}}{\par\smallskip}
-% Turkuaz paragraflar: gerçek değerlerle kurulan yeni model, yeni eklenenler (19 Kasım 2026).
-\newenvironment{yeni}{\par\smallskip\color{teal}}{\par\smallskip}
-% Turuncu paragraflar: stres testi, saha kesintisi, yollarda hareket ve başka bölgeler (22 Kasım 2026).
-\newenvironment{ek}{\par\smallskip\color{orange}}{\par\smallskip}
-% Mor paragraflar: 24 Kasım görüşmesinden sonra yaptıklarımız (24--28 Kasım 2026).
-\newenvironment{son}{\par\smallskip\color{violet}}{\par\smallskip}
+% Mavi paragraflar: bizim yazdıklarımız (yaptıklarımız, sonuçlar, kararlar). Siyah: hocanın metni; kırmızı: hocanın notları.
+\newenvironment{biz}{\par\smallskip\color{blue}}{\par\smallskip}
+% Bilgi için yazılan, artık kullanmadığımız şeyler / şu an kullandıklarımız
+\newcommand{\eski}{\fbox{\textbf{Artık kullanmıyoruz, bilgi için}}\ }
+\newcommand{\simdi}{\fbox{\textbf{Şu an kullanıyoruz}}\ }
 
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
 \lstdefinestyle{cpp}{language=C++,basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible,showstringspaces=false}
@@ -26,27 +23,17 @@
 This document specifies a reproducible procedure to construct a \emph{representative}, geographically anchored LTE network in ns-3 using Turkcell cell identifiers, shared site coordinates, and non-contemporaneous cell-level radio and traffic measurements. The objective is not to replay the operator network exactly. Unknown radio configurations and user locations are represented by explicit assumptions and scenario ensembles. The resulting simulator will support later studies of coverage, load, service deficits, controlled outages, and aerial network restoration.
 \end{abstract}
 
-\begin{son}
-\textbf{24 Kasım görüşmesinden sonra (mor yazılar, Bölüm~\ref{sec:son}):}
+\begin{biz}
+\textbf{Bu belgede bizim yazdıklarımız mavi.} Siyah metin ve kırmızı notlar sizin. Bölümlerin içinde yalnız kırmızı notlarınıza kısa cevaplar var. Yaptığımız her şey, ne denediğimiz, ne çıktığı ve neye neden karar verdiğimiz Bölüm~\ref{sec:biz}'de sırasıyla anlatılıyor; sonunda denenen bütün yolların bir tablosu var (Bölüm~\ref{sec:denenenler}).
+
+\textbf{Kısaca bugünkü durum:}
 \begin{itemize}[nosep]
-\item \textbf{mesafe düzeltmesini kaldırdık.} Artık her ayar ya veriden, ya 3GPP standardından, ya da açıkça yazdığımız bir varsayımdan geliyor; hiçbir sayı ölçüme uysun diye seçilmiyor. Düzeltmeyle hesaplanan eski kesinti ve yol sonuçlarını (turuncu bölümler) bu yüzden geri çektik; düzeltmesiz yeniden yapıyoruz.
-\item \textbf{günlük trafik:} KPI'dan gün içi yükü çıkardık. en çok kişinin bağlı olduğu saat 15:30, hücrelerin en dolu olduğu saat 21:15.
-\item \textbf{kesintiler gerçek mi:} 482 gerçek bir arıza; 130 ise çökme değil, operatörün yarım saatlik elle kapatması.
-\item \textbf{şehir:} Balıkesir merkezi (94 saha) kurduk ve ns-3'e taşıdık. Şehirde bir ya da iki saha çökünce komşular yükü kaldırıyor, hiçbir hücre dolmuyor.
-\item \textbf{Sındırgı düzeltmesiz:} model ölçüme daha kötü uyuyor (uzak kullanıcılarda sinyal zayıf); bunu açıkça yazıyoruz.
+\item model artık yalnız veri, 3GPP standardı ve açıkça yazdığımız varsayımlarla kuruluyor; ölçüme uysun diye seçilmiş sayı yok. Bu yüzden ölçüme eskisinden biraz daha uzak, ama her sayının kaynağı belli.
+\item üç bölge var: Sındırgı (kırsal, deprem bölgesi), Balıkesir merkez (şehir) ve Edremit (kıyı).
+\item deprem anında \textbf{kapasite sorunu yok}: hiçbir yerde hücreler dolmuyor. Sorun, bir saha çökünce \textbf{komşuların sinyalinin uzaktaki kullanıcılara ulaşmaması}. Bu seyrek kırsalda büyük (482 çökünce kullanıcılarının \%20'si, 130 kapanınca il yolunun 7~km'si), sık şehirde ve kıyıda küçük.
+\item sırada İHA var.
 \end{itemize}
-\end{son}
-
-\begin{yeni}
-\textbf{Yeni eklentilerimiz (turkuaz yazılar):}  modeli, bütün değerleri gerçek kaynaklardan (3GPP standartları, CellMapper ve Turkcell'in bölgedeki kendi ölçümleri) alarak yeniden kurduk (Bölüm~\ref{sec:sourced}). Test sahalarında SINR 2,6~dB, RSRP 4,8~dB farkla tutuyor.
-\end{yeni}
-\begin{son}
-Bu sayılar mesafe düzeltmesiyle elde edilmişti. düzeltmesiz sonuçlar Bölüm~\ref{sec:son}'da.
-\end{son}
-
-\begin{ek}
-\textbf{Son eklentilerimiz (turuncu yazılar):} modeli kurduktan sonra deprem anında bu ağa ne oluyor ona baktık (Bölüm~\ref{sec:stres} ve \ref{sec:bolgeler}). deprem yükü ağı tıkamıyor: ağ, deprem anındaki yükün yaklaşık 3 katını kaldırabiliyor.
-\end{ek}
+\end{biz}
 
 \section{Scope and key methodological constraints}
 The available data include (i) cell identifiers and coordinates (several cells share each physical site coordinate), (ii) aggregate radio-quality indicators such as RSRP, RSRQ, SINR, and mean timing advance (TAAVG), and (iii) a separate LTE KPI dataset with traffic, users, PRB utilization, CQI, throughput, and potentially availability, drops, and handover counters. The radio and traffic observation periods \textbf{do not coincide}, although cell IDs and site coordinates match. Thus, these datasets may be joined by cell identity for metadata and long-run characterization, \emph{not} treated as simultaneous observations. Actual carrier frequencies, bandwidths, antenna azimuths, transmit powers, schedulers, and user coordinates are unavailable.
@@ -62,16 +49,16 @@ Prepare two normalized tables and a site index:
 \end{itemize}
 \textbf{Checklist:} (1) verify one-to-one cell-ID linkage across sources; (2) count cells per unique coordinate; (3) check coordinate precision and accidental near-duplicates; (4) check whether cell IDs encode sector or carrier information; (5) inspect missingness and KPI units; (6) determine whether TAAVG is in LTE TA commands, meters, or vendor-specific units; (7) identify whether throughput is aggregate or per-user; (8) distinguish carried traffic from offered demand. If the number of cells per site exceeds three, do not automatically create that many antenna directions: some cells may be co-sector carriers.
 
-\begin{progress}
-Experia ve KPI verileri cell ID üzerinden birbirine bağlanabiliyor. KPI'daki saha adı sütunu her satırda aynı olduğu için bu iş için kullanılamıyor. İki veri farklı dönemlere ait (Experia 2026, KPI 2025). Bu yüzden onları aynı anın ölçümü gibi birleştirmedik. TAAVG, throughput ve trafik hacminin birimleri belli olmadığı için bunları hesaplarda kullanmadık. Ağın yükünü bunun yerine birimsiz olan kapasite kullanım oranıyla (PRB) tanımladık.
-\end{progress}
+\begin{biz}
+Experia ve KPI cell ID üzerinden bağlanabiliyor (KPI'daki saha adı sütunu her satırda aynı, kullanılamıyor). İki veri farklı dönemlerden (Experia Haziran 2026, KPI 2025); aynı anın ölçümü gibi birleştirmedik. Throughput ve trafik hacminin birimleri belli olmadığı için yükü birimsiz kapasite kullanım oranıyla (PRB) tanımladık. KPI ayrıca bir hücrenin kapalı kaldığı süreyi ``arıza'' ve ``elle kapatma'' diye ayırıyor; bunu kesintilerin gerçek olup olmadığını anlamak için kullandık.
+\end{biz}
 
 \section{Geographical topology generation}
 \red{ben asagiya bir region sectim. deprem merkezine yakin, AIya koordinatlari girdim ona gore sitelari buldu ama kontrol edin}
 
-\begin{progress}
-Seçtiğiniz 16 sahanın konumlarını kontrol ettik hepsi doğru. Sınır etkisini görmek için ana 8 sahayı sabit tutup komşu saha sayısını artırdık (toplam 16, 24, 32 ve 48 saha). 24 sahadan sonra ana sahalardaki sonuçlar neredeyse hiç değişmiyor. Bu yüzden ağı sizin 16 sahanız ve en yakın 8 sahayla toplam 24 sahada sabitledik.
-\end{progress}
+\begin{biz}
+Seçtiğiniz 16 sahanın konumları doğru. Sınır etkisi için ana 8 sahayı sabit tutup toplam 16, 24, 32 ve 48 sahayla denedik; 24'ten sonra ana sahalardaki sonuçlar neredeyse değişmiyor. Sındırgı'da 24 sahada kaldık. Sonra Edremit'i 48 sahayla, Balıkesir merkezi 94 sahayla kurduk (Bölüm~\ref{sec:biz}).
+\end{biz}
 \subsection{Choose a bounded test region}
 Select a contiguous cluster of approximately 10--20 physical sites, with surrounding sites included as an interference/association buffer where possible. Report the region boundary, number of physical sites, number of logical cells, inter-site distance distribution, and the fraction of sites near the simulation boundary. Avoid interpreting edge artifacts as network vulnerabilities.
 
@@ -82,18 +69,18 @@ Use a local projected coordinate system (e.g., UTM appropriate to the region, or
 \red{bir cok siteda birden fazla cell var hepsinin konumu ayni gorunuyor. her cell farkli sector mu frekans mi bilmiyoruz, paylasmadilar. site basina cell sayisi az olan bir yer secmeye calistim. farkli combolar deneyebilirsiniz. ns3 deki LTE config setup ina bakarak. ornegin tek carrier ve her cell birer sector; veya multi carrier ve celler secotr ve carrierlara paylastirilmis vb. asagidaki ornekte sabitledim cell sayisina bakmadan 3 sectore boldum ama bakilmasi lazim}
 A physical site may host multiple sectors and/or multiple LTE carriers. Build an explicit mapping \texttt{site $\rightarrow$ sector $\rightarrow$ carrier/cell}. If metadata cannot distinguish these layers, document the ambiguity and use two alternative scenarios: (A) one logical cell per observed cell ID, and (B) a capped number of physical sectors with co-sector carriers. \textbf{The classic ns-3 LTE helper does not automatically provide a faithful multi-carrier operator deployment simply because several eNB devices share a coordinate}; model carrier layers only if supported by the chosen ns-3 stack and configuration.
 
-\begin{progress}
-Hücrelerin sektör mü frekans mı olduğunu doğrudan bilmediğimiz için KPI'daki frekanslar arası handover kayıtlarına baktık. Bir hücre kullanıcılarını başka bir frekansa aktarıyorsa, sahada veya yakınında başka bir frekans var demektir. Buna göre 8 ana sahanın 5'i (130, 296, 440, 441, 443) birden fazla frekans kullanıyor; 444 ve 554 ise tek frekanslı görünüyor. 554'ün iki hücresinden biri çok yakın, diğeri çok uzak kullanıcılara hizmet veriyor; bunlar büyük olasılıkla iki farklı yöne bakan iki sektör. Hangi hücrenin hangi banda ait olduğunu ise bu veriden kesin söyleyemiyoruz.
-\end{progress}
+\begin{biz}
+KPI'daki frekanslar arası handover kayıtlarına göre 8 ana sahanın 5'i (130, 296, 440, 441, 443) birden fazla frekans kullanıyor; 444 ve 554 tek frekanslı görünüyor. Üç seçeneği denedik (S0: her sahada 3 sektör, tek frekans; S1: 2 hücreli sahalarda daha az sektör; S2: bazı sahalara 800~MHz katmanı). S1 iyileştirmedi, S2 saha ortalamalarını kötüleştirdi (ayrıntı Bölüm~\ref{sec:biz}). Hangi hücrenin hangi bantta olduğu veride yok ve gelmeyecek; bu yüzden \textbf{tek frekans, sahada 3 sektör} ile devam ediyoruz ve bunu kalıcı bir sınır olarak yazıyoruz. Etkisi: gerçek ağdaki 800~MHz katmanı daha uzağa ulaşır, bu yüzden saha çökünce açılan boşluk modelde biraz büyük görünebilir.
+\end{biz}
 
 
 \section{First case study: S\i nd\i rg\i{} earthquake-area configuration}
 \label{sec:sindirgi}
 \red{istedigim regiona gore farkli dosyalardan veri cektirdim verify edin.}
 
-\begin{progress}
-Tablodaki değerleri ham Experia dosyasından tekrar hesapladık. Hücre sayılarının hepsi aynı, saha RSRP ortalamaları en fazla 0,5~dB farklı. Tek fark kayıt sayısında: seçim dosyası tam dönemden biraz daha az kayıt içeriyor, muhtemelen daha kısa bir dönemden üretilmiş. Bu sonuçları değiştirmiyor.
-\end{progress}
+\begin{biz}
+Tablodaki değerleri ham Experia dosyasından tekrar hesapladık: hücre sayılarının hepsi aynı, saha RSRP ortalamaları en fazla 0,5~dB farklı. Tek fark kayıt sayısında (seçim dosyası biraz daha kısa bir dönemden); sonucu değiştirmiyor.
+\end{biz}
 \subsection{Geographical scope and measured inventory}
 Our initial case study uses eight \emph{evaluation} sites and eight \emph{interference-buffer} sites selected from the coordinate inventory near the 10 August 2025 S\i nd\i rg\i{} earthquake epicenter (39.2461$^\circ$N, 28.0697$^\circ$E). The selection was based on proximity to the mainshock and the presence of Experia observations; it is \emph{not yet} an aftershock-footprint optimization. The epicentral coordinate is a geographical reference, not evidence of site damage. Future region selection may use an independently obtained aftershock catalog, including event coordinates, dates, and magnitudes.
 
@@ -127,9 +114,9 @@ Configuration S0 is a deliberately simplified, reproducible \emph{single-carrier
 \item Run a low-load radio baseline first; generate spatial maps of strongest serving-cell RSRP, SINR, serving sector, and unserved locations. Compare distributions in the interior, not just at the boundary.
 \end{enumerate}
 
-\begin{progress}
-S0'ı bu adımlarla kurduk. Bilinmeyen ayarları denemeyle bulduk: güç, anten genişliği, yayılım modeli, gölgeleme ve kullanıcı yerleşimi için 49 farklı kombinasyonu ns-3'te çalıştırdık. Seçimi yalnızca 5 eğitim sahasına bakarak yaptık, kalan 3 sahayı kontrol için ayırdık. Ölçümlere en yakın ve tekrarlarda en tutarlı sonucu sektör başına 49~dBm güç, 120$^\circ$ anten genişliği ve gölgelemesiz yayılım verdi. Ayrıca 64 sanal kullanıcının yetersiz olduğunu gördük. Bazı sahalara yalnızca 1--2 kullanıcı düşüyordu ve sonuçlar kullanıcıların nereye düştüğüne göre değişiyordu. Bu yüzden 256 kullanıcıya çıkardık.
-\end{progress}
+\begin{biz}
+S0'ı bu adımlarla kurduk; bilinmeyen ayarları 49 kombinasyonla ns-3'te deneyerek seçtik. Sonuçları ve sonra neden standart değerlere geçtiğimiz Bölüm~\ref{sec:biz}, A ve B'de.
+\end{biz}
 
 \paragraph{Scale and feasibility.} A first test can use 16 sites, 48 sectors, and approximately 100--200 stationary UEs; these UE counts are \emph{computational test settings}, not inferred user populations. Run a smaller 2--3-site topology first to verify antenna orientation and interference behavior, then scale to all 16 sites. A 48-sector network may be expensive with full traffic; adjust UE count and simulation duration based on measured runtime.
 
@@ -138,23 +125,11 @@ For each Turkcell cell ID, compute a time-series signature containing RSRP, SINR
 
 We propose three explicit alternatives: \textbf{S0}, three synthetic single-carrier sectors at every site; \textbf{S1}, site-specific sector counts (e.g., one or two at the observed 2-cell sites, three elsewhere), selected as assumptions; and \textbf{S2}, selected sites represented by multiple carrier layers when the cell-ID inventory and radio signatures make this plausible. S2 requires correct inter-frequency modeling and should not be treated as equivalent to adding colocated cochannel sectors. Compare simulated interior RSRP/SINR distributions and service-area geometry under S0/S1/S2. Report whether conclusions persist across hypotheses; do not label an inferred configuration as confirmed.
 
-\begin{progress}
-Üç senaryoyu da denedik. İki hücreli sahalarda sektör sayısını azaltmak (S1) bir iyileşme sağlamadı. Çok frekanslı senaryoda (S2) handover kayıtlarına göre çok frekanslı görünen sahalara 1800~MHz'e ek olarak bir 800~MHz katmanı ekledik. S2 hücrelerin sinyal düzeyini ve CQI'yı gerçeğe yaklaştırdı, ama saha ortalamalarındaki hatayı artırdı (kontrol sahalarında RSRP farkı 1,7'den 3,0~dB'ye çıktı). Bunun nedeni, 800~MHz katmanının gücünü ve kullanıcıların frekanslara nasıl dağıldığını bilmememiz. Bu yüzden şimdilik tek frekanslı S0'ı temel senaryo olarak kullanıyoruz.
-\end{progress}
-
-\begin{ek}
-yük ve kesinti deneylerini sonunda yalnız tek frekansla runladık. hangi hücrenin hangi bantta olduğu elimizdeki veride yok ve gelmeyecek; S2'yi tahmine dayandırmak yerine bunu kalıcı bir sınır olarak yazıyoruz. Bunun sonuca etkisi şu: gerçek ağdaki 800~MHz katmanı daha uzağa ulaşır, bu yüzden saha çökünce açılan boşluk modelde gerçekte olduğundan biraz büyük görünebilir.
-\end{ek}
-
 \paragraph{Experia timing-advance caveat.} \red{bunu Turkcell le netlestirmeye calisiyoruz. bazi degerler anlamsiz}The supplied vendor description defines 12 cell-range usage categories: 0--9\%, 10--19\%, \ldots, 100--109\%, and 110--200\%. However, the exported \texttt{AVG(TAAVG)} column contains values far outside the 0--11 category-index range. Therefore, neither $\mathrm{TAAVG}\times 1.5$ km nor a standard LTE timing-advance-command conversion is justified for the raw export. Preserve raw values and exclude TAAVG from distance-based calibration until its aggregation, scaling, and units are verified. Even with a valid conversion, the metric describes weighted usage distance, not maximum cell radius or UE coordinates.
 
-\begin{progress}
-TAAVG'yi birimi belli olmadığı için mesafeye çevirmedik. Yine de göreli olarak anlamlı görünüyor: aynı sahada TAAVG'si büyük olan hücrelerin sinyali genelde daha zayıf ve KPI'daki RACH TA da aynı yönü gösteriyor. Birim netleşirse mesafe kontrolüne eklenebilir.
-\end{progress}
-
-\begin{yeni}
-yeni modelde (Bölüm~\ref{sec:sourced}) TAAVG'yi bir varsayımla kullandık: bir birimin 4,88~m olduğunu (LTE'nin en küçük zaman adımı) kabul edip her hücrenin kullanıcılarını bu mesafeye yerleştirdik.
-\end{yeni}
+\begin{biz}
+Birim netleşmeyecek. Göreli olarak anlamlı görünüyor (aynı sahada TAAVG'si büyük hücrelerin sinyali genelde daha zayıf, KPI'daki RACH TA da aynı yönü gösteriyor). Bu yüzden bir varsayımla kullanıyoruz: bir birim 4,88~m (LTE'nin en küçük zaman adımı); kullanıcıları her hücrenin TA kayıtlarındaki uzaklığa koyuyoruz. Kullanıcı uzaklıkları bu varsayıma bağlı; sonuçlarda bunu sınır olarak yazıyoruz.
+\end{biz}
 
 \subsection{Staged calibration and acceptance tests}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
@@ -166,16 +141,12 @@ yeni modelde (Bölüm~\ref{sec:sourced}) TAAVG'yi bir varsayımla kullandık: bi
 \item \textbf{Traffic stage:} only after radio plausibility checks, introduce synthetic applications and calibrate broad throughput/PRB distributions against the separate, non-contemporaneous traffic dataset.
 \end{enumerate}
 
-\begin{progress}
-Bu adımların hepsini yaptık. Ayarları 5 eğitim sahasıyla seçip 3 kontrol sahasında test ettik. komşu sayısı testi de geçti. Simülasyon, hangi sahanın güçlü hangisinin zayıf olduğunu doğru sıralıyor. Ancak hücre düzeyinde bakınca, gerçek ağdaki çok güçlü hücreler simülasyonda yok ve simülasyondaki hücreler birbirine fazla benziyor. Bunun nedeni büyük olasılıkla gerçek ağın çok frekanslı olması ve gerçek kullanıcıların sahalara bizim varsaydığımızdan daha yakın olması.
-\end{progress}
-
 \subsection{Portable region-generation interface}
 The same code should accept \texttt{region.yaml} (geographic polygon or epicenter/aftershock selection, evaluation sites, guard-ring rule, assumed carrier/sector policy, UE spatial model, random seeds) plus \texttt{sites.csv} and \texttt{cell\_radio.csv}. The S\i nd\i rg\i{} case is the first configuration; coastal and city-center scenarios should reuse the exact generator with different geographic subsets and environment assumptions. This separates geographical input, uncertain radio configuration, and experimental demand/failure scenarios.
 
-\begin{ek}
-Edremit kıyısını ve Balıkesir merkezini aynı kodla kurduk değişen yalnızca ilçe listesi (Bölüm~\ref{sec:bolgeler}). Sahaları, ölçümleri ve kullanıcı mesafelerini o ilçenin verisinden kendisi çekiyor. kıyıda kullanıcıların denize düşmemesi için OpenStreetMap'ten kıyı çizgisini de ekledik.
-\end{ek}
+\begin{biz}
+Edremit kıyısını ve Balıkesir merkezini aynı kodla kurduk; değişen ilçe listesi. Sahaları, ölçümleri ve kullanıcı uzaklıklarını o ilçenin verisinden kendisi çekiyor. Kıyıda kullanıcılar denize düşmesin diye OpenStreetMap'ten kıyı çizgisini ekledik.
+\end{biz}
 
 \section{Baseline radio configuration}
 \red{Turkcell radio ve frekans verisi paylasmadi. o yuzden nes3 default degerleri ile basliyoruz. handover vs de tanimli ama en bast astatic UE yapabiliriz}
@@ -202,25 +173,9 @@ Handover & A3 RSRP-based & Appropriate for mobile/failure experiments; not load-
 EPC / backhaul & non-bottleneck baseline & Keep transport effects separate from radio effects \\
 \bottomrule\end{tabularx}\end{table}
 
-\begin{progress}
-ns-3.44'ün klasik LTE modülünü kullandık. tablodaki değerlerle başladık, sonra ölçümlere göre değiştirdik. seçtiğimiz değerler taslaktakilerden biraz farklı:
-\begin{center}\small
-\begin{tabular}{@{}lll@{}}\toprule
- & Taslak & Kullandığımız \\\midrule
-Güç & 46~dBm & 49~dBm \\
-Anten genişliği & 65$^\circ$ & 120$^\circ$ \\
-Yayılım & urban macro & log-distance (üs 3) \\
-Gölgeleme & 8~dB & yok \\
-Sanal kullanıcı & 100--200 & 256 \\
-Yük & --- & KPI'daki ortalama kullanım \\\bottomrule
-\end{tabular}
-\end{center}
-Bunlar denediklerimiz arasında ölçümlere en yakın ve tekrarlarda en tutarlı sonucu verenler. kullanıcılar sabit olduğu için handover kullanmadık.
-\end{progress}
-
-\begin{yeni}
-yukarıdaki tabloyu sonuca bakarak seçmiştik. yeni modelde (Bölüm~\ref{sec:sourced}) standart değerlere döndük. 65$^\circ$ anten, 8~dB gölgeleme, 6$^\circ$ eğim ve kırsal alan için yapılmış 3GPP yayılım modeli. Güç 49~dBm kaldı, çünkü 3GPP'nin 20~MHz için önerdiği değer de buydu.
-\end{yeni}
+\begin{biz}
+ns-3.44'ün klasik LTE modülünü kullanıyoruz. Bu tablodan başladık; önce ayarları ölçüme bakarak seçtik, sonra standart değerlere döndük. Bugün kullandığımız ayarların tam listesi ve kaynakları Bölüm~\ref{sec:biz}, E.5 ve E.8'de. Hareketli araçlar için A3 handover'ı da kurduk (Bölüm~\ref{sec:biz}, C).
+\end{biz}
 
 \subsection{Azimuth uncertainty}
 For site $i$ with three sectors, define $\theta_{i,s}=\phi_i+120^\circ s$, $s=0,1,2$, and sample $\phi_i\sim\mathrm{Uniform}(0^\circ,120^\circ)$ independently across sites. For two sectors use a separate assumption (e.g., 180$^\circ$ separation). Keep random seeds and azimuth realizations fixed when comparing algorithms. Sector patterns and association boundaries are outputs of the radio simulation, not predetermined circular coverage polygons.
@@ -237,50 +192,16 @@ SINR further depends on neighboring transmissions and interference, so matching 
 
 \paragraph{Radio plausibility checks.} Generate a grid of candidate UE positions, calculate strongest-cell association and RSRP/SINR maps, and compare distributions of simulated serving-cell RSRP, SINR, and TA-derived distances with radio observations. Since observations and traffic are from different periods, treat these as distributional plausibility checks, not time-aligned validation. RSRQ additionally depends on load and interference and should not be forced to match a traffic period that differs from its measurement period.
 
-\begin{progress}
-Bölgenin 100 metre çözünürlükte kapsama haritalarını çıkardık: hangi sahanın nereye hizmet verdiği, sinyal gücü ve sinyal kalitesi. Haritaların ns-3 ile birebir aynı sonucu verdiğini kontrol ettik. Değerlendirme alanının \%99,8'inde sinyal yeterli; yani bölgede kapsama boşluğu yok. Tek frekans varsayımında ağın asıl sorunu sinyal zayıflığı değil, komşu sahaların girişimi: bütün komşular aynı anda yayın yaptığında alanın yarısından fazlasında sinyal kalitesi düşüyor.
-
-ns-3'ün raporladığı SINR değerlerinin çoğu, ns-3'ün hesaplama biçimi nedeniyle girişimi içermiyor. Ayrıca ns-3 RSRQ'yu yükten bağımsız hesaplıyor. (Bu yüzden SINR karşılaştırmalarını temkinli yorumluyoruz, RSRQ'yu ise karşılaştırmada kullanmıyoruz.)
-\end{progress}
-
 \section{Synthetic UEs and initial association}
 Generate a configurable number of UEs in the selected region. Compare (U1) uniform spatial placement, (U2) clustered hotspots, and (U3) radial placement constrained by cell-level TA statistics when meaningful. A spatial UE density is a scenario assumption, not observed ground truth. Start with stationary UEs to isolate coverage and interference; add mobility later.
 
 In the classic LTE helper, \texttt{Attach(ueDevices)} can perform automatic initial cell selection based on radio measurements, whereas \texttt{Attach(ueDevice,enbDevice)} forces a chosen eNB. Verify the exact overload and handover behavior in the installed version. Configure X2 interfaces and an A3 RSRP handover algorithm for mobility studies; neither RSRP-based handover nor initial attachment automatically implements load balancing. For site outages or UAV eNB introduction, explicit recovery/reselection logic may be needed.
-
-\begin{progress}
-kullanıcıları hem bölgeye düzgün dağıtarak hem de sahaların çevresinde kümeler halinde denedik. en tutarlı sonuç sahaların 2--6~km çevresindeki kümelerle çıktı. kullanıcılar şimdilik sabit ve handover henüz kurulmadı.
-\end{progress}
-
-\begin{ek}
-artık kullanıcılar sabit değil araçlar OpenStreetMap'teki gerçek yollarda 90~km/sa hızla gidiyor. araç ilerledikçe telefon da bağlı olduğu hücreyi değiştiriyor. Yeni hücre 256~ms boyunca mevcut hücreden 3~dB güçlü kalırsa geçiş yapıyor.
-
-Hareket için modelde iki şeyi değiştirdik:
-\begin{itemize}[nosep]
-\item Binaların ve arazinin sinyali zayıflatma etkisi  önceden her kullanıcıda sabitti. Şimdi konuma göre değişiyor: yakın noktalar benzer, yaklaşık 120~m uzaklaşınca değer değişiyor (3GPP TR~38.901, kırsal alan).
-\item Aracın kuleyi doğrudan görüp görmemesi  de artık konuma bağlı ve yaklaşık 60~m'de bir değişebiliyor. Bu yüzden sinyal bazı yerlerde birden sıçrıyor. Modelde gerçek tepeler yok bu değişim 3GPP'nin istatistiksel kuralından geliyor.
-\end{itemize}
-\end{ek}
 
 \section{Traffic model and calibration}
 \label{sec:traffic}
 For KPI interval duration $\Delta t$, convert carried traffic volume $V_{i,t}$ into measured mean throughput $\bar S_{i,t}=8V_{i,t}/\Delta t$ (with unit conversion). This is \emph{served traffic}, not necessarily offered demand. Begin with synthetic downlink/uplink UDP sources, calibrated so uncongested simulations produce similar per-cell carried traffic and broad PRB utilization patterns. The exact application types, packet sizes, arrival bursts, and per-UE allocations remain experimental choices. Use active-user counts as constraints on synthetic UE populations if their KPI definitions are suitable.
 
 \paragraph{Avoid circular validation.} Reserve some observables (e.g., CQI or per-user throughput distributions) and some cells/times for out-of-sample checks rather than tuning all parameters to every KPI. Because actual bandwidth and scheduler are unknown, matching PRB utilization may require a scenario-specific demand scaling and cannot uniquely recover capacity. Reproduce both distributions and spatial variation; report errors by cell and across cells.
-
-\begin{progress}
-bu bölümden üç önemli şey bulduk.
-
-\textbf{simülasyondaki ağ çok boş.} KPI'ya göre gerçek ağda kapasitenin normal günde \%23'ü, akşam yoğun saatinde \%36'sı kullanılıyor. İlk simülasyonumuzda bu oran yalnızca \%3'tü; yani ağı gerçeğinden 7--10 kat boş çalıştırıyorduk. Her hücreye trafik üreten bir kullanıcı ekleyerek gerçekçi yükü verdik. Sonuç olarak daha önce olduğundan iyi görünen SINR ölçümlere yaklaştı.
-
-\textbf{deprem anı KPI'da açıkça görülüyor} 10 Ağustos ve 27 Ekim depremleri KPI verisinde depremin olduğu 15 dakikalık dilimde fark ediliyor. Depremden sonraki ilk yarım saatte aynı anda bağlı kullanıcı sayısı yaklaşık iki katına çıkıyor, indirilen veri miktarı ise yaklaşık üçte bir azalıyor ve bağlantı kopmaları artıyor. Yani deprem yükü daha çok veridense aynı anda çok daha fazla kişi. stres testini yalnızca trafik miktarını artırarak değil aynı anda bağlı kişi sayısını artırarak da kurarız.
-
-\textbf{bağımsız kontrol olarak CQI kullanabiliriz} Yükü ayarlarken CQI'yı hiç kullanmadık, sonra bağımsız bir kontrol olarak karşılaştırdık. KPI'da CQI ve yük aynı kayıttan geldiği için bu aynı dönemin verisiyle yapılan bir karşılaştırma. Simülasyonun CQI'sı gerçek ağa yakın ama ortalamada yaklaşık 1 puan düşük bu da simülasyonda girişimin biraz fazla olduğunu yani tek frekans varsayımının girişimi abarttığını gösteriyor.
-\end{progress}
-
-\begin{ek}
-deprem yükünü sonra daha dikkatli ölçtük. deprem penceresinde bağlı kullanıcı sayısı normal güne göre 1,6--1,85 kat artıyor. Sahadan sahaya 1,1 ile 2,3 kat arasında değişiyor. Kullanılan kapasite artmıyor hatta biraz düşüyor insanlar arıyor ve mesajlaşıyor, büyük veri indirmiyor. En yoğun anda hücre başına yaklaşık 100 kişi bağlı.
-\end{ek}
 
 \section{Implementation sequence in ns-3}
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
@@ -329,12 +250,27 @@ Out-of-sample & Hold out sites and/or intervals where available & Tests limited 
 \bottomrule\end{tabularx}\end{table}
 Do not specify numerical acceptance thresholds before auditing KPI units, spatial variability, and model capability. Use distributional error (e.g., quantile differences), site-level errors, and stability of spatial rankings; avoid relying on one aggregate mean. A simulated network can be useful for controlled counterfactual experiments without being validated as a faithful reconstruction of Turkcell's real deployment.
 
-\begin{progress}
-\textbf{Kurulan ağ.} Aşağıdaki şekil simülasyondaki ağı gösteriyor: seçtiğiniz 8 ana saha (kırmızı), komşu sahalar, her sahada üç anten yönü ve ana sahaların 2--6~km çevresine yerleştirilen sanal kullanıcılar. Gerçek anten yönleri bilinmediği için yönler rastgele seçildi ve her şey üç farklı yönle tekrarlandı.
+%=====================================================================
+\section{Yaptıklarımız: ne denedik, ne çıktı, neye karar verdik}
+\label{sec:biz}
+\begin{biz}
+Bu bölüm 14--28 Kasım arasında yaptığımız her şeyi sırasıyla anlatıyor. Denediğimiz ama sonra bıraktığımız şeyleri de sonuçlarıyla birlikte yazdık, çünkü bazıları ölçüme bugünkü modelden daha iyi uyuyordu ve belki tercih edersiniz. Karışmasın diye iki etiket kullanıyoruz:
+\begin{itemize}[nosep]
+\item \eski: eskiden denedik, sonucunu yazıyoruz, ama bugün kullanmıyoruz. Yanına yerine ne geldiğini yazdık.
+\item \simdi: bugünkü modelin parçası, sonuçlar bununla.
+\end{itemize}
+A--D bölümleri çoğunlukla eski denemeler, E bugünkü hâl. Her deneyin değerlendirme ölçütünü koşudan önce yazdık.
+
+\textbf{Ortak tanımlar.} \emph{Servis yok}: telefon ağa bağlanamıyor ya da sinyal kalitesi (SINR) en düşük CQI'nin bile altında, $-6{,}7$~dB. \emph{Zayıf sinyal}: sinyal gücü (RSRP) $-121{,}8$~dBm'in altında. \emph{Dolu hücre}: kapasitenin (PRB) en az \%95'i kullanılıyor. \emph{Hızlı model}: ns-3'ün yaptığı hesabın Python'da sadeleştirilmiş hâli; çok şey denemek için. Ana sonuçlar ns-3'ten; hızlı modelin ns-3 ile aynı sonucu verdiğini her yeni adımda kontrol ettik.
+
+%---------------------------------------------------------------------
+\subsection*{A. İlk model (S0): ayarları ölçüme bakarak seçmiştik (14--18 Kasım)}
+\eski Yerine önce B'deki kaynaklı model, sonra E'deki düzeltmesiz model geldi.
+
+\textbf{Ne yapmıştık.} En başta bilmediğimiz ayarları deneme yanılmayla bulmuştuk: 49 farklı kombinasyonu ns-3'te çalıştırıp ölçüme en yakın olanı seçtik. Seçerken 8 ana sahanın 5'ine baktık, kalan 3'ünü (440, 441, 443) sonradan kontrol için ayırdık.
 \begin{center}
 \includegraphics[width=0.78\linewidth]{figures/yerlesim.png}
 \end{center}
-
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}\toprule
 Ayar & Denenen değerler & Seçilen \\\midrule
@@ -345,343 +281,199 @@ Gölgeleme & 0, 4, 8~dB & yok \\
 Alıcı gürültü faktörü & 6, 9, 12~dB & 9~dB \\
 Kullanıcı yerleşimi & düzgün; sahalara 0,5--2 / 1--4 / 2--6~km & 2--6~km \\
 Taşıyıcı & 900, 1800, 2100~MHz & 1800~MHz \\
-Sanal kullanıcı sayısı & 64, 128, 256 & 256 \\
+Sanal kullanıcı sayısı & 64, 128, 256 & 256 (64 ile sonuçlar oynuyordu) \\
 Ağ yükü & boş; KPI günlük ortalama ve yoğun saat & KPI günlük ortalama \\\bottomrule
 \end{tabular}
 \end{center}
-
- Taslaktaki holdout önerisine uygun olarak ayarları 8 ana sahanın 5'ine  bakarak seçtik. Kalan 3 sahayı seçimden sonra ayarın görmediği sahalarda da tutup tutmadığını görmek için kullandık. 49 aday arasından seçim yapınca bazı adaylar sırf şans eseri iyi uyabilir. ayrılan sahalar bunu yakalamak için.
+\textbf{Ne elde etmiştik.}
 \begin{center}
 \includegraphics[width=\linewidth]{figures/saha_karsilastirma.png}
 \end{center}
 \begin{center}\small
 \begin{tabular}{@{}lccc@{}}\toprule
-Ortalama fark (dB, üç tekrar) & RSRP & SINR & RSRQ \\\midrule
+Ortalama fark (dB, üç anten yönü) & RSRP & SINR & RSRQ \\\midrule
 Ayarda kullanılmayan sahalar (440, 441, 443) & 1,7 $\pm$ 0,5 & 2,2 $\pm$ 1,1 & 4,3 $\pm$ 0,4 \\
 Ayarda kullanılan sahalar (130, 296, 444, 482, 554) & 3,6 $\pm$ 0,6 & 2,6 $\pm$ 0,6 & 2,5 $\pm$ 0,3 \\\bottomrule
 \end{tabular}
 \end{center}
-Ayarda kullanılmayan sahalardaki fark, kullanılanlardakinden büyük değil; yani seçilen ayar şansa değil gerçek bir uyuma dayanıyor. Simülasyon sahaların güçlü/zayıf sıralamasını da doğru veriyor (Spearman 0,79--0,95).
-
-\textbf{Neden yeterince yakın?} Saha ortalamasındaki 1,7~dB'lik RSRP farkı, konumdan konuma doğal sinyal dalgalanmasından (tipik olarak 6--8~dB) ve sahalar arasındaki farktan (bizim 8 sahada yaklaşık 16~dB) çok küçük. Bu yüzden simülasyon hangi sahanın güçlü, hangisinin zayıf olduğunu doğru gösteriyor. Sınırlar: 482 ve 554'te RSRP farkı 5~dB civarında (ikisinde de yalnız 2 hücre var ve yapıları belirsiz); Experia'nın SINR tanımını bilmediğimiz için SINR'de ``yakın'' diyebiliyoruz ama ``aynı şeyi ölçüyoruz'' diyemiyoruz; RSRQ ise ns-3'ün farklı tanımı nedeniyle karşılaştırılamıyor.
-
-\textbf{Bağımsız kontrol: CQI.} Ayarlarken hiç kullanmadığımız KPI CQI değerleriyle de karşılaştırdık. KPI'da CQI ve yük aynı kayıttan geldiği için bu, aynı dönemin verisiyle yapılan bir karşılaştırma. Simülasyon ortalamada 1,1 puan düşük; girişim biraz fazla, tek frekans varsayımıyla uyumlu.
+\begin{itemize}[nosep]
+\item ölçüme en yakın model buydu: kontrol sahalarında sinyal gücü farkı 1,7~dB. Sahaların güçlü/zayıf sıralaması da doğru (Spearman 0,79--0,95).
+\item bağımsız kontrol: ayarlarken hiç kullanmadığımız KPI CQI'si ile karşılaştırınca model ortalamada 1,1 puan düşük (girişim biraz fazla; tek frekansla uyumlu).
+\item kapsama haritaları (100~m çözünürlük) ns-3 ile birebir aynı; bölgenin \%99,8'inde sinyal yeterli. Asıl sınır komşu sahaların girişimi.
+\item ilk simülasyonda ağ çok boştu (kapasitenin \%3'ü; KPI'ya göre normal günde \%23, akşam \%36). Her hücreye trafik üreten bir kullanıcı ekleyip yükü KPI'ya getirdik.
+\item hücre düzeyinde bakınca gerçek ağdaki çok güçlü hücreler modelde yok; model hücreleri birbirine fazla benziyor.
+\item sektör/frekans seçenekleri: S1 (2 hücreli sahalarda daha az sektör) iyileştirmedi. S2 (çok frekanslı görünen sahalara 800~MHz katmanı) hücre düzeyinde sinyali ve CQI'yi gerçeğe yaklaştırdı ama kontrol sahalarında sinyal gücü farkını 1,7'den 3,0~dB'ye çıkardı.
+\end{itemize}
 \begin{center}
 \includegraphics[width=0.85\linewidth]{figures/cqi.png}
 \end{center}
+\textbf{Neden artık kullanmıyoruz.} Ölçüme çok iyi uyuyordu ama ayarların bir kaynağı yoktu: 120$^\circ$ anten, gölgelemesiz yayılım ve log-distance üs 3, gerçek ağı anlattıkları için değil ölçüme en iyi uydukları için seçilmişti. Bu modelle kesinti ya da İHA sonucu verseydik ``bu ayarlar neden böyle'' sorusuna cevabımız olmazdı.
 
+\textbf{Bu kısımdan bugün hâlâ kullandıklarımız:} 49~dBm güç, 1800~MHz, sahada 3 sektör ve tek frekans, 9~dB alıcı gürültüsü, hücre doluluğunu KPI'ya göre vermek, anten yönlerini rastgele çekip tekrarlamak.
+
+%---------------------------------------------------------------------
+\subsection*{B. Kaynaklı model: her ayarı bir kaynaktan almaya başladık (17--19 Kasım)}
+A'daki ayarların kaynağı olmadığı için hepsini tek tek gerçek kaynaklı değerlerle değiştirmeye başladık (3GPP standartları, CellMapper, Turkcell'in bölgedeki ölçümleri). Bazı parçalar tuttu ve bugün de modelde; bazılarını bıraktık. Son sütun bugünkü durumu gösteriyor.
 \begin{center}\small
-\begin{tabular}{@{}p{0.36\linewidth}p{0.58\linewidth}@{}}\toprule
-Kontrol & Sonuç \\\midrule
-Saha konumları ve hücre--saha eşleşmesi & 16 saha doğru; seçilen 96 hücrenin 96'sı doğru sahada \\
-Taslaktaki Sındırgı tablosu & Hücre sayıları aynı; saha RSRP ortalamaları en fazla 0,55~dB farklı \\
-Yeterli komşu saha & 16, 24, 32, 48 saha karşılaştırıldı; 24'ten sonra sonuçlar değişmiyor \\
-Yeterli sanal kullanıcı & 64 yetersiz (sonuçlar oynuyor); 256 ile sabit \\
-Ayarın görmediği sahalarda tutması & 5 sahayla seçildi, seçimde kullanılmayan 3 sahada sınandı \\
-Ağ yükü & Simülasyondaki kapasite kullanımı KPI hedefinin \%10'u içinde \\
-Kapsama haritaları & Harita hesabı ns-3 ile birebir aynı; bölgenin \%99,8'inde sinyal yeterli \\\bottomrule
+\begin{tabular}{@{}p{0.31\linewidth}p{0.34\linewidth}p{0.27\linewidth}@{}}\toprule
+Ne denedik & Ne çıktı & Bugün \\\midrule
+COST-231 Hata yayılımı (şehir formülü), 65$^\circ$ anten, 6$^\circ$ eğim, 8~dB gölgeleme, 1850~MHz & sinyal ölçümden 12--17~dB zayıf & COST-231'i kullanmıyoruz; anten, eğim ve frekans kaldı \\
+3GPP kırsal yayılım (RMa) & ortanca tuttu ($-101{,}5$'e karşı $-104{,}2$~dBm); ama yakın sahalar 11--18~dB güçlü, uzaklar 6--7~dB zayıf & \textbf{kullanıyoruz} (kırsalda; şehirde UMa) \\
+Elle seçilen bina kaybı (0--18~dB) ve dikey anten deseni & seçilen sahalarda iyileşti, kontrol sahalarında bozdu & kullanmıyoruz; yerine 3GPP'nin bina içi / araba kaybı geldi (E) \\
+\textbf{Veriden mesafe düzeltmesi}: bölgedeki 5.812 Turkcell hücresinden ``uzaklığa göre sinyal'' eğrisi çıkarıp her kullanıcıya uyguladık (300~m'de 32~dB kayıp, 2~km'de 0, 10~km'de 18~dB kazanç) & sinyal gücü dağılımı tuttu; kalite 8~dB fazla iyi kaldı & \textbf{kullanmıyoruz}: 24 Kasım'da kaldırdık (D) \\
+3GPP anten deseni (TR 36.814) & sahaların sıralaması tuttu; kalite düşmedi & \textbf{kullanıyoruz} \\
+Hücre doluluğunu KPI'ya göre vermek & kalite yalnız 0,3~dB değişti & \textbf{kullanıyoruz} \\
+Verici kusuru, EVM \%8 (TS 36.104) & kalite farkı 9~dB'den 2,6~dB'ye indi & \textbf{kullanıyoruz} \\\bottomrule
 \end{tabular}
 \end{center}
-
-\end{progress}
-
-\section{Updated radio model (real-world values)}
-\label{sec:sourced}
-\begin{yeni}
-modeli baştan kurduk. değerleri gerçek bir kaynaktan aldık (3GPP standartları, CellMapper ve Turkcell'in bölgedeki kendi ölçümleri).
-
-\textbf{aldığımız sonuçlar}
-\begin{itemize}[nosep]
-\item \textbf{SINR tutuyor:} test sahalarında (440, 441, 443) ortalama fark 2,6~dB çıktı
-\item \textbf{bölgenin genel sinyal gücü  gerçek ağla aynı:} bütün hücrelerin ortancası modelde de, ölçümde de $-104{,}2$~dBm.
-\item \textbf{Tek tek sahalarda sinyal gücü farkı ortalama 4,8~dB.} bunun büyük kısmı antenlerin hangi yöne baktığını bilmememizden geliyormuş galina(aşağıda).
-\end{itemize}
-
-\begin{table}[htbp]
-\centering
-\caption{Simülasyonda kullanılan parametreler ve veri kaynakları}
-\label{tab:simulation_parameters}
-
-\small
-\renewcommand{\arraystretch}{1.35}
-\setlength{\tabcolsep}{7pt}
-
-\begin{tabularx}{\linewidth}{
-    @{}
-    >{\raggedright\arraybackslash}p{0.27\linewidth}
-    >{\raggedright\arraybackslash}p{0.20\linewidth}
-    >{\raggedright\arraybackslash}X
-    @{}
-}
-\toprule
-\textbf{Parametre} &
-\textbf{Değer} &
-\textbf{Kaynak / Açıklama} \\
-\midrule
-
-Taşıyıcı frekans &
-1800 MHz &
-CellMapper (Balıkesir, Turkcell) \\
-
-Kanal bant genişliği &
-20 MHz &
-CellMapper \\
-
-Verici gücü &
-49 dBm &
-3GPP referans değeri \\
-
-Anten açıklık açısı &
-$65^\circ$ &
-3GPP makro anten modeli \\
-
-Anten kazancı &
-15 dBi &
-3GPP makro anten modeli \\
-
-Arka/yan lob zayıflaması &
-25 dB &
-3GPP anten modeli \\
-
-Anten eğimi (downtilt) &
-$6^\circ$ &
-Başlangıç taslağı \\
-
-Yol kaybı modeli &
-Kırsal alan &
-3GPP modeli \textcolor{violet}{(mesafe düzeltmesi 24 Kasım'da kaldırıldı)} \\
-
-Verici kusuru &
-\%8 &
-3GPP varsayımı \\
-
-Gölgeleme ve gürültü &
-8 dB / 9 dB &
-3GPP model parametreleri \\
-
-Kullanıcı mesafesi &
-TA tabanlı &
-Experia; 1 TA birimi $\approx 4.88$ m \\
-
-Ağ yükü (PRB) &
-\%23 &
-KPI veri seti \\
-
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\textbf{Gerçek ağla karşılaştırma} (üç farklı anten yönüyle tekrarlanıp ortalaması alındı).
-\begin{center}\small
-\begin{tabular}{@{}lc@{}}\toprule
-Model ile gerçek ağ arasındaki ortalama fark & Fark \\\midrule
-Sinyal kalitesi, test sahaları & 2,6~dB \\
-Sinyal gücü, test sahaları & 4,8~dB \\
-CQI, KPI'ya göre & 0,9 puan \\\bottomrule
-\end{tabular}
-
-\medskip
-\begin{tabular}{@{}lcc@{}}\toprule
-Bütün hücreler & Model & Gerçek ağ \\\midrule
-Ortanca sinyal gücü & $-104{,}2$~dBm & $-104{,}2$~dBm \\
-Sinyal gücü farklılığı (IQR) & 9,9~dB & 10,9~dB \\
-Sinyal kalitesi farklılığı (IQR) & 7,3~dB & 6,9~dB \\\bottomrule
-\end{tabular}
-\end{center}
-
-Aşağıdaki grafikte her nokta bir saha. gri bant $\pm$3~dB'yi gösteriyor. turuncu noktalar test sahaları yani modeli kurarken bunlara hiç bakmadık.
-\begin{center}
-\includegraphics[width=0.95\linewidth]{figures/kaynakli_model.png}
-\end{center}
-
-\textbf{Sonucu belirleyen şeyler}
-1-sinyal, gerçek ağda mesafeyle sanıldığından çok daha yavaş zayıflıyor. bölgedeki Turkcell hücrelerinde kullanıcı kuleden 10 kat uzaklaşınca sinyal 10,6~dB zayıflıyor. kırsal alan için yapılmış standart modelde bu düşüş 43~dB. bunu düzeltmek için bölgedeki 5.812 Turkcell cellinin ortalama sinyal gücü ile kullanıcıların kuleye ortalama uzaklığı arasındaki ilişkiyi çıkardık ve modeldeki her kullanıcının sinyalini, kuleye uzaklığına göre bu ilişkiye uyacak şekilde düzelttik (örneğin 300~m'deki kullanıcıya 32~dB kayıp ekledik, 2~km'dekine dokunmadık, 10~km'dekine 18~dB kazanç verdik). Bu fark muhtemelen bilmediğimiz şeylerden geliyor: yakın kullanıcıların çoğunun bina içinde olması ve antenlerin uzak köyleri görecek şekilde ayarlanmış olması gibi.
-
-\begin{son}
-bu düzeltmeyi 24 Kasım'da kaldırdık: sayıları ölçüme bakılarak seçilmişti ve saha çökünce saçma sonuç veriyordu (Bölüm~\ref{sec:son}). yukarıdaki karşılaştırma sayıları düzeltmeli modele ait.
-\end{son}
-
- 2-verici kusur u: sinyal kalitesinin bir üst sınırı var. gerçek bir baz istasyonu sinyali kusursuz göndermezmiş gönderdiği sinyalin içinde her zaman biraz bozulma olurmuş. 3GPP standardı bu bozulmanın sinyalin en fazla \%8'i kadar olmasına izin veriyor (teknik adı EVM). bu yüzden telefon kuleye ne kadar yakın olursa olsun sinyal kalitesi yaklaşık 22~dB'yi geçemez.
-
-ilk halinde modelde bu kusur yoktu. Kuleye yakın kullanıcılar gerçekte imkânsız derecede temiz sinyal (40~dB'ye kadar) görüyordu ve model sinyal kalitesini ortalama 9~dB fazla iyi gösteriyordu. Aşağıdaki grafik bunu gösteriyor:
-\begin{itemize}[nosep]
-\item Soldaki gri bölgede sinyal zayıf. Kaliteyi arka plandaki gürültü belirliyor ve bütün eğriler birlikte yükseliyor.
-\item Sağa doğru sinyal güçlendikçe gerçek ağda (mavi) kalite 20~dB civarında duruyor. Kusursuz verici varsayan model (turuncu) ise yükselmeye devam ediyor.
-\item \%8 verici kusurunu modele (ns-3'e) ekleyince (yeşil) model de gerçek ağ gibi duruyor. Bununla sinyal kalitesindeki fark 9~dB'den 2,6~dB'ye indi.
-\end{itemize}
+Verici kusuru en önemli adımdı: gerçek bir baz istasyonu sinyali kusursuz göndermez; standart en fazla \%8 bozulmaya izin veriyor. Bu yüzden telefon kuleye ne kadar yakın olursa olsun sinyal kalitesi yaklaşık 22~dB'yi geçemiyor. Modelde bu yoktu ve kuleye yakın kullanıcılar imkânsız derecede temiz sinyal (40~dB'ye kadar) görüyordu.
 \begin{center}
 \includegraphics[width=0.85\linewidth]{figures/sinr_tavani.png}
 \end{center}
+\eski Aşağıdaki sonuçlar mesafe düzeltmeli hâle ait; düzeltmeyi kaldırınca bu sayılar geçerliliğini yitirdi. Bugünkü karşılaştırma E.4 ve E.6'da.
 
-antenlerin hangi yöne baktığını bilmiyoruz; CellMapper'da da bu sahalar için bilgi yok. bu yüzden yönleri rastgele seçip her şeyi üç farklı yönle tekrarlıyoruz. 440'ta sonuç tamamen yöne bağlı. bir denemede fark 0,1~dB, diğerlerinde 9,5 ve 12,6~dB. Yani 440'ın gerçek anten yönünü bilsek büyük olasılıkla tutacak. 296 ve 444 ise yön ne olursa olsun 8--10~dB fazla güçlü çıkıyor.
+\textbf{O zaman elde ettiğimiz} (mesafe düzeltmesiyle birlikte, üç anten yönü):
+\begin{center}\small
+\begin{tabular}{@{}lc@{\hspace{2em}}lcc@{}}\toprule
+Model ile ölçüm arasındaki fark & & Bütün hücreler & Model & Ölçüm \\\midrule
+Sinyal kalitesi, kontrol sahaları & 2,6~dB & Ortanca sinyal gücü & $-104{,}2$~dBm & $-104{,}2$~dBm \\
+Sinyal gücü, kontrol sahaları & 4,8~dB & Sinyal gücü yayılımı (IQR) & 9,9~dB & 10,9~dB \\
+CQI, KPI'ya göre & 0,9 puan & Sinyal kalitesi yayılımı (IQR) & 7,3~dB & 6,9~dB \\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=0.95\linewidth]{figures/kaynakli_model.png}
+\end{center}
+Saha saha farkın büyük kısmı anten yönlerinden: 440'ta bir yön çekilişinde fark 0,1~dB, diğerlerinde 9,5 ve 12,6~dB. 296 ve 444 ise yön ne olursa olsun 8--10~dB güçlü.
 
-\end{yeni}
+\textbf{O zaman ne karar vermiştik.} Bu modeli 24 Kasım'a kadar kullandık. Ölçüme bakılarak ayarlanan tek parça mesafe düzeltmesiydi; onu ``bilmediğimiz şeylerin (bina içi, anten eğimleri) toplu etkisi'' diye kabul etmiştik. Sonra bu kabulün kesintide sorun çıkardığını gördük (D) ve düzeltmeyi kaldırdık.
 
-\section{Stress test, site outages and mobility}
-\label{sec:stres}
-\begin{ek}
+%---------------------------------------------------------------------
+\subsection*{C. Deprem anı, saha kesintisi, yollar ve Edremit (19--23 Kasım; mesafe düzeltmesiyle)}
+Bu kısımda bazı sonuçlar bugün de geçerli, bazıları düzeltmeye bağlı olduğu için artık geçerli değil. Her paragrafın başında hangisi olduğu yazıyor.
 
-Her deneyin değerlendirme ölçütünü runlamadan önce yazdık. Servis yok dediğimiz durum telefon ağa bağlanamıyor ya da sinyal kalitesi en düşük CQI'nin bile altında ($-6{,}7$~dB) yani hiç veri alamadığı durum.
+\simdi \textbf{Deprem yükü.} 10 Ağustos ve 27 Ekim depremleri KPI'da depremin olduğu 15 dakikalık dilimde görülüyor. Deprem penceresinde bağlı kullanıcı sayısı normal güne göre 1,6--1,85 kat (sahadan sahaya 1,1--2,3 kat); kullanılan kapasite artmıyor, hatta biraz düşüyor. İnsanlar arıyor ve mesajlaşıyor, büyük veri indirmiyor. En yoğun anda hücre başına yaklaşık 100 kişi bağlı.
 
-Bir hücrenin kaç görüşme kaldırdığına baktık. Hücreye ses benzeri küçük paketler (512 bayt) gönderen kullanıcılar ekledik. ns-3'ün varsayılan zamanlayıcısı küçük bir ses paketine bile bütün kanalı ayırıyor; bu gerçekçi olmadığı için onu kaynağı ihtiyaca göre veren hale getirdik. Bu ayarla hücre başına 200 eşzamanlı görüşmede bile tıkanma olmadı, gecikme 14~ms civarında kaldı. Hızlı modelle sınıra kadar gidince hücre başına en az 250--300 görüşme çıkıyor.
+\simdi \textbf{Kapasite (stres testi).} ns-3'ün varsayılan zamanlayıcısı küçük bir ses paketine bile bütün kanalı ayırıyordu; bunu kaynağı ihtiyaca göre veren hale getirdik. Hücre başına 200 eşzamanlı görüşmede bile tıkanma olmadı (gecikme 14~ms); hızlı modelle sınır hücre başına 250--300 görüşme. Yani ağ deprem yükünün yaklaşık 3 katını kaldırıyor. \textbf{Bu sonuç mesafe düzeltmesine bağlı değil ve geçerli.}
 
-Deprem anında hücre başına yaklaşık 100 kişi bağlı. Yani ağ deprem yükünün yaklaşık 3 katını kaldırıyor. Deprem yükü tek başına ağı tıkamıyor.
-\end{ek}
+\eski Yerine E.6'daki düzeltmesiz sonuçlar geldi.
 
-\begin{son}
-\textbf{saha kesintisi ve yoldaki araçlar:} bu bölümde daha önce Sındırgı'da 130 ve 482 çökünce çevrenin \%15--19'unun servissiz kaldığını, 130 çökünce il yolunun 6,6~km'sinin koptuğunu yazmıştık. Bu sonuçlar mesafe düzeltmesiyle hesaplanmıştı ve düzeltme saha çökünce yanlış çalışıyordu: çöken sahanın dibindeki kullanıcıya, artık olmayan sahaya yakın olduğu için ceza veriyordu. Bu yüzden onları geri çektik. Sındırgı'nın ve yolların düzeltmesiz sonuçları Bölüm~\ref{sec:son}'da.
+\textbf{Saha kesintisi (ns-3, 27 Ekim deprem yükü, 1.473 kişi).} 130 ve 482'yi kapatmıştık; o zaman şunu bulmuştuk:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Çöken sahanın kullanıcılarında servis yok & Bütün bölgede servis yok & Dolu hücre \\\midrule
+Kesinti yok & \%0 & \%0,1 & 0 \\
+130 kapalı & \%15 (40 kişiden 6) & \%0,5 & 0 \\
+482 kapalı & \%19 (81 kişiden 15) & \%1,1 & 0 \\
+İkisi birden & \%17 (121 kişiden 21) & \%1,6 & 0 \\\bottomrule
+\end{tabular}
+\end{center}
+\simdi \textbf{Yollarda araçlar: kurulum.} OpenStreetMap'ten ana yolları aldık; araçlar 90~km/s gidiyor, telefon hücre değiştiriyor (A3 handover, 3~dB, 256~ms). Hareket için gölgelemeyi ve görüş hattını konuma bağlı hale getirdik (yaklaşık 120~m ve 60~m'de değişiyor, TR~38.901 kırsal). Bu kurulumu bugün de kullanıyoruz. Araçlar km başına 2,5--4,5 kez hücre değiştiriyor (ns-3'ün varsayılan ayarlarıyla gerçekte olduğundan sık).
 
-Ayrıca 130'un kesintisi deprem sonrası bir çökme değil, operatörün yarım saatlik elle kapatmasıymış (Bölüm~\ref{sec:son}).
+\eski \textbf{Yollarda araçlar: o zamanki sonuç.} 130 çökünce il yolunun 6,6~km'si servissiz, en uzun kopukluk 2,8~km, 34 aracın 15'i bağlantıyı kaybediyordu; 482 çökünce D240 neredeyse etkilenmiyordu. Yerine E.7'deki düzeltmesiz sonuçlar geldi.
 
-Açık kalan bir sorun: normal günde bile simülasyondaki ses kullanıcılarının \%15--20'sinde paket kaybı ya da gecikme çıkıyor ve sebebini bulamadık. Bu yüzden sonuçları paket teslimine göre değil, sinyal ölçütüne göre değerlendiriyoruz.
-\end{son}
-
-\section{Other regions: Edremit coast}
-\label{sec:bolgeler}
-\begin{ek}
-Hocam sahil bölgelerinin daha yoğun olabileceğini söylemiştiniz. Elimizdeki Experia verisi ilin 20 ilçesini kapsıyor. Bunlardan en çok saha ve ölçüm olan sahil ilçesini, Edremit kıyısını (Akçay çevresi) seçtik.
-
-Sındırgı'daki kodu ve ayarları Edremit'e taşıdık 24 sahalık bölge ve çevresinde 24 saha daha. CellMapper'a baktık; Edremit'te Turkcell 1, 3, 7 ve 20 numaralı bantları kullanıyor. Kullanıcıları bantlara dağıtmak sonucu tek başına pek değiştirmedi.
-\end{ek}
-
-\begin{son}
-Edremit'i de Sındırgı gibi düzeltmesiz yeniden yaptık (sonuçlar Bölüm~\ref{sec:son}'da). Daha önce burada iki şeyi ölçüme bakarak seçmiştik ve ikisini de bıraktık:
+\eski \textbf{Edremit kıyısı.} Yerine E.8'deki düzeltmesiz Edremit geldi. Bölge bugün de aynı: ölçümü en çok olan sahil ilçesi (Akçay çevresi), 48 saha. CellMapper'a göre Turkcell burada 1, 3, 7 ve 20 numaralı bantları kullanıyor; kullanıcıları bantlara dağıtmak sonucu pek değiştirmedi. O zaman iki şeyi ölçüme bakarak seçmiştik, ikisini de artık kullanmıyoruz:
 \begin{itemize}[nosep]
-\item kırsal yayılım formülünü ölçüme daha iyi uyduğu için seçmiştik. Artık bir sahanın şehir mi kırsal mı sayılacağını sahaların sıklığına bakan sabit bir kuralla belirliyoruz (Bölüm~\ref{sec:son}).
-\item komşu hücrenin gücünün \%3'ünü ``hep yayında'' saymıştık; bu oranı ölçümle ayarlamıştık. Yerine LTE'nin yapısından gelen değeri koyduk: boş bir hücre de referans sinyalini hep gönderir ve bu, kaynakların 168'de 8'i, yani \%4,8.
+\item kırsal formülü seçmiştik, çünkü sinyal gücü testini o geçti (3,9~dB), şehir formülü geçmedi (5,7~dB). Yerine şimdi sahaların sıklığına bakan sabit bir şehir/kırsal kuralı var (E.4).
+\item sinyal kalitesi sık bölgelerde hep fazla iyi çıkıyordu; ``komşunun gücünün \%3'ü hep yayında'' diye bir katsayı ekleyip oranı eğitim sahalarına bakarak ayarlamıştık. Yerine şimdi LTE'nin yapısından gelen \%4,8 var (E.1). O zamanki etkisi:
 \end{itemize}
-Edremit'in eski kesinti sonuçlarını (\%0--7) da düzeltmeyle hesapladığımız için geri çektik.
-\end{son}
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Sinyal kalitesi farkı, kontrol sahaları & Katsayısız & \%3 ile \\\midrule
+Edremit & 3,8~dB & 0,7~dB \\
+Balıkesir merkez & 5,4~dB & 1,4~dB \\
+Sındırgı & 2,5~dB & 2,0~dB \\\bottomrule
+\end{tabular}
+\end{center}
+Edremit'te 529 çökünce çevresindeki 64 kişinin hepsi servis almaya devam etti; 105 çökünce 39 kişiden 2'si alamadı. O zamanki yorumumuz: ``seyrek kırsalda (Sındırgı \%15--19) komşular boşluğu dolduramıyor, sık kıyıda (Edremit \%0--5) dolduruyor''.
 
-\section{24 Kasım görüşmesinden sonra yaptıklarımız}
-\label{sec:son}
-\begin{son}
-Bu bölüm 24--28 Kasım arasında yaptığımız her şeyi sırasıyla anlatıyor. Önceki bölümlerdeki mor notlar da buraya yönlendiriyor.
+%---------------------------------------------------------------------
+\subsection*{D. Mantık denetimi: mesafe düzeltmesi kesintide yanlış çalışıyordu (23 Kasım)}
+\eski Burada anlatılan üç seçeneğin (A, S, C) hiçbirini kullanmıyoruz; düzeltmeyi tamamen kaldırdık. Neden kaldırdığımızı göstermek için yazıyoruz.
 
-\subsection*{Görüşmede ne kararlaştırmıştık}
-\begin{enumerate}[nosep]
-\item modele ölçüme bakarak eklediğimiz ``mesafe düzeltmesini'' kaldırmak,
-\item KPI'dan gün içindeki trafik değişimini çıkarmak,
-\item önce şehirden başlamak (daha çok saha, daha çok ölçüm, daha çok kullanıcı),
-\item kapattığımız sahaların gerçekten çöküp çökmediğini öğrenmek,
-\item sonra İHA (kırsalda tek saha, şehirde birden çok saha; İHA'nın yüksekliği).
-\end{enumerate}
-İlk dördünü yaptık; İHA sırada.
+\textbf{Ne bulmuştuk.} Düzeltme her kullanıcıya kendi sahasına uzaklığına göre bir kez veriliyordu ve kullanıcının bütün bağlantılarına ekleniyordu. Saha çökünce kullanıcı komşuya geçiyor ama çöken sahaya yakınlıktan gelen kayıp komşu bağlantısında da kalıyordu (482'ye 300~m uzaktaki kullanıcıya yaklaşık 41~dB). Yani kullanıcı, artık var olmayan sahaya yakın olduğu için cezalandırılıyordu. ns-3'te 482 çökünce servis kaybedenlerin \%93'ü çöken sahaya 1~km'den yakındı.
 
-\subsection*{1. Mesafe düzeltmesini kaldırdık}
-\textbf{Neydi:} model, kuleye yakın kullanıcıları ölçümden daha güçlü, uzaktakileri daha zayıf gösteriyordu. Bunu kapatmak için her kullanıcıya kuleye uzaklığına göre bir kayıp ya da kazanç ekliyorduk (örneğin 300~m'deki kullanıcıya 32~dB kayıp, 10~km'dekine 18~dB kazanç). Bu sayıları ölçüme uysun diye seçmiştik.
+\textbf{Ne denedik.} Düzeltmeyi üç biçimde uyguladık: A = kullanıcının kendi sahasına göre (o ana kadarki), S = bağlandığı hücreye göre, C = her bağlantıya kendi mesafesiyle.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & A & S & C \\\midrule
+Ölçüme uyum: Sındırgı kontrol, sinyal kalitesi / gücü (dB) & 1,95 / 4,17 & \textbf{1,18 / 2,27} & 1,92 / 6,55 \\
+Sındırgı 482: servis yok, açık $\rightarrow$ kapalı & \%0 $\rightarrow$ \%28 & \%0 $\rightarrow$ \%0 & \%1 $\rightarrow$ \%3 \\
+Sındırgı 130 & \%10 $\rightarrow$ \%23 & \%5 $\rightarrow$ \%3 & \%0 $\rightarrow$ \%0 \\
+İl yolu servissiz, 130 kapalı & 6,8~km & 0,1~km & 0,2~km \\\bottomrule
+\end{tabular}
+\end{center}
+S ölçüme en iyi uyan modeldi (Sındırgı kontrol sahalarında sinyal gücü farkı 2,3~dB; bugüne kadarki en iyi uyum). Ama kesinti sonucu seçime göre \%0 ile \%28 arasında değişiyordu ve hangisinin doğru olduğunu veri söylemiyordu. Gerçek bir kesintiyle (Sındırgı komşusu 200, 27 Ekim, 5 saat) kontrol ettik: eksilen kullanıcıların yaklaşık üçte ikisi (\%67 $\pm$ 12) en yakın 6 sahada görünüyor; modelde A ve S \%88, C \%65 veriyordu. Bu olay A ile S'yi ayıramadı.
 
-\textbf{Neden kaldırdık:}
-\begin{itemize}[nosep]
-\item sayılar ölçüme uydurulmuştu; nereden geldiklerini gösteremiyorduk.
-\item saha çökünce yanlış çalışıyordu. Düzeltme kullanıcının kendi sahasına olan uzaklığına göre veriliyordu ve kullanıcı komşu sahaya geçince de aynen kalıyordu. Yani çöken sahanın dibindeki kullanıcı, artık var olmayan sahaya yakın olduğu için cezalandırılıyordu. Sındırgı'da 482 çökünce servis kaybedenlerin \%93'ü çöken sahaya 1~km'den yakındı.
-\item düzeltmeyi farklı biçimde uygulayınca sonuç tamamen değişiyordu: 482 çökünce çevresinde servis alamayanlar \%28 ya da \%1; 130 çökünce il yolunda kopuk kısım 6,8~km ya da 0,16~km. Hangisinin doğru olduğunu veri söylemiyordu.
-\end{itemize}
+\textbf{Karar (24 Kasım görüşmesi).} Kesinti sonucunu fiziği değil düzeltmenin nasıl takıldığı belirliyordu. Düzeltmeyi tamamen kaldırdık. C'deki bütün kesinti ve yol sonuçlarını (Sındırgı \%15--19, il yolu 6,6~km, Edremit \%0--7) bu yüzden geri çektik ve düzeltmesiz yeniden yaptık (E).
 
-\textbf{Şimdi:} her ayar ya veriden, ya 3GPP standardından, ya da açıkça yazdığımız bir varsayımdan geliyor. Hiçbir sayıyı ölçüme uysun diye seçmiyoruz. Ölçümü iki ayrı işte kullanıyoruz: kaç kişi var, ne kadar uzaktalar, hücreler ne kadar dolu gibi bilgileri modele \emph{girdi} olarak veriyoruz; Experia'daki sinyal gücü ve kalitesini ise yalnız modeli \emph{sınamak} için kullanıyoruz.
+%---------------------------------------------------------------------
+\subsection*{E. 24 Kasım görüşmesinden sonra (24--28 Kasım)}
+\simdi Bu kısmın tamamı bugünkü model ve bugünkü sonuçlar.
 
-Aynı gerekçeyle Edremit için ölçümle ayarladığımız ``komşunun gücünün \%3'ü hep yayında'' katsayısını da bıraktık. Yerine LTE'nin yapısından gelen değeri koyduk: boş bir hücre de referans sinyalini hep gönderir; bu, kaynakların 168'de 8'i, yani \%4,8.
+Görüşmedeki kararlar: (1) mesafe düzeltmesini kaldırmak, (2) KPI'dan gün içi trafiği çıkarmak, (3) önce şehir, (4) kesintilerin gerçek olup olmadığını öğrenmek, (5) sonra İHA. İlk dördünü yaptık.
 
-Bunun sonucunda düzeltmeyle hesapladığımız eski kesinti ve yol sonuçlarını (Sındırgı'da \%15--19, il yolunda 6,6~km, Edremit'te \%0--7) geri çektik.
+\subsubsection*{E.1 Düzeltmesiz model: kurallar}
+Her ayar ya veriden, ya 3GPP standardından, ya da açıkça yazdığımız bir varsayımdan geliyor; hiçbir sayı ölçüme uysun diye seçilmiyor. Ölçümü iki işte kullanıyoruz: kişi sayısı, uzaklık ve hücre doluluğu gibi bilgileri \emph{girdi} olarak veriyoruz; Experia'daki sinyal gücü ve kalitesini yalnız modeli \emph{sınamak} için kullanıyoruz. Aynı gerekçeyle ölçümle ayarladığımız \%3 katsayısını da bıraktık; yerine LTE'nin yapısından gelen değeri koyduk: boş bir hücre de referans sinyalini hep gönderir, bu kaynakların 168'de 8'i, yani \%4,8.
 
-\subsection*{2. Gün içinde trafik}
-\textbf{Ne yaptık:} Balıkesir merkez ve Bandırma'nın KPI verisinden hücre başına bağlı kullanıcı sayısını ve hücrelerin ne kadar dolu olduğunu her 15 dakika için çıkardık. Hafta içi için üç pazartesinin ortalamasını aldık; hafta sonu, yaz ve deprem günlerini ayrı gösterdik. Burada model yok; şekil tamamen veri.
+\subsubsection*{E.2 Gün içinde trafik}
+Balıkesir merkez ve Bandırma'nın KPI'sından hücre başına bağlı kişi ve hücre doluluğunu 15 dakikada bir çıkardık (hafta içi: üç pazartesinin ortalaması). Model yok; şekil tamamen veri.
 \begin{center}
 \includegraphics[width=\linewidth]{figures/trend_sehir.png}
 \end{center}
-\textbf{Ne çıktı:}
 \begin{itemize}[nosep]
-\item gece en sakin saatler 03:00--05:00 (hücre başına 7--9 kişi).
-\item sabah 06:30'dan sonra hızlı bir artış var: işe ve okula gidiş. Hafta sonu bu artış daha küçük ve daha geç.
-\item \textbf{en çok kişinin bağlı olduğu saat 15:30} (hücre başına 23--24 kişi). iki şehirde de aynı.
-\item akşam bağlı kişi sayısı azalıyor ama kişi başına daha çok veri kullanılıyor. Bu yüzden \textbf{hücreler en dolu 21:15'te}.
-\item haritada şehrin ortasındaki sahalar akşam kalabalık (konut), çevresindeki halka gündüz kalabalık (iş, okul, sanayi). İnsanlar gün içinde ikisi arasında gidip geliyor.
-\item normal bir pazartesi bile en yoğun hücre \%94--97 dolu.
-\item yaz ve okul dönemi hafta sonları şehirde neredeyse aynı.
-\item 10 Ağustos depreminin olduğu 20:00 diliminde bağlı kişi sayısında ani bir sıçrama görülüyor.
+\item gece en sakin 03:00--05:00; sabah 06:30'dan sonra hızlı artış (işe, okula gidiş).
+\item \textbf{en çok kişinin bağlı olduğu saat 15:30}, iki şehirde de.
+\item akşam bağlı kişi azalıyor ama kişi başına daha çok veri kullanılıyor: \textbf{hücreler en dolu 21:15'te}.
+\item şehrin ortası akşam kalabalık (konut), çevresindeki halka gündüz kalabalık (iş, okul, sanayi).
+\item normal bir pazartesi bile en yoğun hücre \%94--97 dolu. Yaz ve okul dönemi hafta sonları neredeyse aynı.
 \end{itemize}
-\textbf{Nasıl kullandık:} şehirde her şeyi üç saatte deniyoruz: 08:45 (sabah gidiş), 15:30 (en kalabalık) ve 21:15 (en dolu).
+Şehirde her şeyi bu üç saatte deniyoruz: 08:45, 15:30, 21:15. Sınırlar: hafta içi yalnız pazartesi var; yaz hafta içi yok; KPI bağlı telefonu sayıyor.
 
-\textbf{Sınırlar:} hafta içi yalnız pazartesi var (salı--cuma farklı olabilir); yazın hafta içi günü yok; KPI bağlı telefonu sayıyor, konuşan ya da veri kullanan kişiyi değil; 15:30 sıçramasının ve akşam veri artışının sebebi tahmin.
-
-\subsection*{3. Kesintiler gerçek çökme mi?}
-\textbf{Ne yaptık:} KPI, bir hücrenin kapalı kaldığı süreyi ikiye ayırıyor: ``otomatik'' (sistemin kendi fark ettiği arıza) ve ``elle'' (operatörün kapatması). Kapattığımız sahalara ve çevrelerindeki 47 sahaya 10 gün boyunca bu gözle baktık.
-
-\textbf{Ne çıktı:}
-\begin{center}\small
-\begin{tabular}{@{}p{0.08\linewidth}p{0.3\linewidth}p{0.36\linewidth}p{0.16\linewidth}@{}}\toprule
-Saha & Ne zaman & Ne oldu & Tür \\\midrule
-482 & 27 Ekim depreminden 2,5--6,5 saat sonra & iki hücresi defalarca kapanıp açıldı, bağlı kişi 46'dan 12--20'ye düştü; sonra bir hücre 19 saat kilitli kaldı & önce arıza, sonra elle \\
-130 & 10 Ağustos depreminden 1,6 saat sonra & sahanın açık 6 hücresinin 6'sı yarım saat kapalı; arıza kaydı yok & elle \\\bottomrule
-\end{tabular}
-\end{center}
+\subsubsection*{E.3 Kesintiler gerçek çökme mi?}
+KPI kapalı süreyi ``arıza'' (sistemin fark ettiği) ve ``elle'' (operatörün kapatması) diye ayırıyor.
 \begin{itemize}[nosep]
-\item 482 gerçek bir arıza. Kırsal kesinti senaryosu için en sağlam örnek. (Gerçekte iki hücreden biri uzun süre kapalı kaldı; modelde bütün sahayı kapatıyoruz, yani daha ağır durumu alıyoruz.)
-\item 130 ise ``çökme'' değil, deprem sonrası yarım saatlik bir kapatma. Senaryoda öyle anlatıyoruz.
-\item 48 sahada 10 günde 38 kapanma var; 33'ü elle, 5'i arıza. Elle kapatma deprem olmayan günlerde de sık.
-\item şehirde depremden sonra başlayan bir arıza yok. Şehir kesintileri için KPI'daki gerçek (depremle ilgisiz) arızaları kullandık.
+\item \textbf{482}: 27 Ekim depreminden 2,5--6,5 saat sonra iki hücresi defalarca kapanıp açıldı (bağlı kişi 46'dan 12--20'ye), sonra bir hücre 19 saat elle kilitlendi. \textbf{Gerçek arıza.} Modelde bütün sahayı kapatıyoruz (daha ağır durum).
+\item \textbf{130}: 10 Ağustos depreminden 1,6 saat sonra sahanın 6 hücresi yarım saat kapalı; arıza kaydı yok. \textbf{Çökme değil, elle kapatma.} Senaryoda ``kısa kapatma'' diye anlatıyoruz.
+\item 48 sahada 10 günde 38 kapanma; 33'ü elle, 5'i arıza. Şehirde depremden sonra başlayan arıza yok; şehir için KPI'daki gerçek (depremle ilgisiz) arızaları kullandık.
 \end{itemize}
 
-\subsection*{4. Neden Balıkesir merkez}
-Experia ve KPI verisi tek bir ile ait: Balıkesir. İlin 20 ilçesine baktık. Balıkesir merkez (Altıeylül ve Karesi) ilin en kalabalık yeri: günde ortalama yaklaşık 17.700 bağlı kişi; Edremit'te yaklaşık 9.700, Sındırgı'da yaklaşık 1.200. Ayrıca sıradan bir şehir: ortada konut, çevresinde iş ve okul. Edremit'te sahalar daha sık ama orası turistik ve yaza göre değişiyor (Edremit'i zaten ayrıca denemiştik).
+\subsubsection*{E.4 Şehir: Balıkesir merkez}
+İlin en kalabalık yeri (günde yaklaşık 17.700 bağlı kişi; Edremit 9.700, Sındırgı 1.200) ve sıradan bir şehir. Bölge: şehrin ortasından 8~km içindeki 83 saha (merkezdeki 15:30 kullanıcılarının \%84'ü) ve kenarda 11 komşu saha; toplam 94 saha.
 
-\textbf{Bölge:} şehrin ortasından (15:30'daki kullanıcılara göre ağırlıklı merkez) 8~km içindeki bütün sahalar: 83 saha. Merkezdeki 15:30 kullanıcılarının \%84'ü bu alanda; akşam kalabalık 23 sahanın 23'ü, gündüz kalabalık 35 sahanın 29'u da içinde. Kenarda sinyal kalitesi yapay olarak iyi görünmesin diye 8--12~km arasındaki 11 saha da yayın yapıyor; sonuçlar bu komşu sahalarda değerlendirilmiyor. Toplam 94 saha, sahada 3 hücreyle 282 hücre.
-
-\subsection*{5. Şehir modeli}
-\textbf{Şehir mi kırsal mı:} 8~km'lik bölgenin kenarı kırsala geçiyor. Bu yüzden her sahaya kendi ortamının standardını uyguluyoruz. Sahanın en yakın 3 sahaya ortalama uzaklığı 931~m'den kısaysa ``şehir'', uzunsa ``kırsal''. 931~m, 3GPP'nin şehir senaryosundaki saha aralığı (500~m) ile kırsal senaryodaki (1.732~m) arasının ortası; ölçüme bakılarak seçilmedi. Sonuç: 56 şehir, 38 kırsal saha. Bir kullanıcının sinyalini, bulunduğu yerin ortamına ait formül hesaplıyor (sinyal hangi kuleden gelirse gelsin).
-
+\textbf{Şehir mi kırsal mı.} Sahanın en yakın 3 sahaya ortalama uzaklığı 931~m'den kısaysa şehir (3GPP'nin şehir ve kırsal senaryolarındaki saha aralıklarının, 500 ve 1.732~m, ortası). Kullanıcının sinyalini bulunduğu yerin ortamına ait formül hesaplıyor. Bu kurala varana kadar başka yolları da denedik; tabloda kalın satır bugünkü model, diğerleri artık kullanmadığımız denemeler (bilgi için):
 \begin{center}\small
-\begin{tabular}{@{}p{0.28\linewidth}p{0.32\linewidth}p{0.32\linewidth}@{}}\toprule
- & Şehirde & Kırsalda \\\midrule
-Yayılım formülü & UMa (3GPP TR~38.901) & RMa (3GPP TR~38.901) \\
-Gölgeleme (açık / engelli) & 7 / 7~dB & 4 / 8~dB \\
-Kullanıcının bulunduğu yer & \%80 bina içi (20~dB + içeride her metre için 0,5~dB) & \%50 bina içi (hafif bina), \%50 arabada (ortalama 9~dB) \\\bottomrule
+\begin{tabular}{@{}p{0.55\linewidth}cc@{}}\toprule
+Denenen (hızlı model) & Kalite farkı & Güç farkı \\\midrule
+Bütün bölge şehir formülü & 5,7 & 8,6 \\
+Saha başına şehir/kırsal, formül kulenin yerine göre & 2,1 & 9,2 \\
+Formül kullanıcının yerine göre & 2,6 & 7,7 \\
+Kullanıcı kendi sahasının en iyi olduğu yöne & 3,0 & 7,5 \\
+Standarda uygun bina içi / araba kaybı (\textbf{bugünkü model}) & 3,0 & 7,1 \\\midrule
+Yan denemeler: bina kaybı yok & 1,9 & 19,5 \\
+\quad bütün bölge kırsal & 2,5 & 21,9 \\
+\quad anten eğimi 10$^\circ$ & 5,0 & 6,4 \\
+\quad hep-yayın \%9,5 & 4,6 & 6,0 \\\bottomrule
 \end{tabular}
 \end{center}
-\textbf{Diğer ayarlar:} 1800~MHz, 20~MHz, sahada 3 hücre, tek frekans; 49~dBm; 3GPP anten deseni, 65$^\circ$, 6$^\circ$ eğim; anten yönleri bilinmediği için 10 farklı rastgele çekiliş; verici kusuru \%8; boş hücrenin hep gönderdiği sinyal \%4,8; kule 25~m (şehir formülünün varsayımı).
+(Sınırlar: kalite 3~dB, güç 5~dB. Son satırlar eski karşılaştırma yöntemiyle; ilk satırlar Experia gibi hücre ortancasıyla.)
 
-\textbf{Kullanıcılar:} her ana sahaya 100 ölçüm noktası. Kuleye uzaklık Experia'daki o sahanın aynı saatteki TA kayıtlarından (bir birim 4,88~m varsayımıyla). TA telefonun bağlı olduğu kuleye uzaklık olduğu için her nokta, kendi sahasının en iyi sinyal verdiği bir yöne konuyor (12 rastgele yön deneniyor). Hücrelerin doluluğu o saatin KPI değeri.
-
-\textbf{Ölçümle karşılaştırma:} Experia her hücre için ortanca değer veriyor; modelde de her hücrenin kullanıcılarının ortancasını aldık, sonra saha ortalaması. Sınırlar baştan konmuştu: sinyal kalitesi farkı en çok 3~dB, sinyal gücü farkı en çok 5~dB.
+\textbf{Bugünkü şehir modeli.} Şehirde UMa, \%80 bina içi (20~dB + içeride her metre için 0,5~dB), gölgeleme 7~dB; kırsalda RMa, \%50 bina içi, \%50 arabada (ortalama 9~dB), gölgeleme 4/8~dB; kule 25~m. Kullanıcılar Experia TA uzaklığında, kendi sahasının en iyi olduğu yönde; 10 anten yönü çekilişi.
 \begin{center}
 \includegraphics[width=\linewidth]{figures/sehir_modeli.png}
 \end{center}
 \begin{center}\small
 \begin{tabular}{@{}lccc@{}}\toprule
-Saat & Sinyal kalitesi farkı (sınır 3~dB) & Sinyal gücü farkı (sınır 5~dB) & Normal günde servis yok \\\midrule
+Saat & Kalite farkı (sınır 3~dB) & Güç farkı (sınır 5~dB) & Normal günde servis yok \\\midrule
 08:45 & 2,5 & 7,1 & \%5 \\
 15:30 & 3,0 & 7,3 & \%4 \\
 21:15 & 3,4 & 7,0 & \%5 \\\bottomrule
 \end{tabular}
 \end{center}
-\begin{itemize}[nosep]
-\item \textbf{sinyal gücü şehrin ortalamasında tutuyor:} model ile ölçüm arasındaki ortalama fark 1~dB'den az (15:30'da ortancalar ikisinde de $-99{,}6$~dBm).
-\item \textbf{saha saha bakınca 7~dB fark var:} bazı sahalarda model sürekli güçlü, bazılarında sürekli zayıf. Kuleye çok yakında (100--200~m) model 7,7~dB güçlü, çok uzakta (5--15~km) 9,7~dB zayıf (şekilde ortada). Bu, düzeltmenin kapattığı farkın kendisi; artık açıkça görünüyor.
-\item \textbf{sinyal kalitesi modelde 2--3~dB kötü.} Muhtemel sebep tek frekans: gerçekte trafik birden çok frekansa dağılıyor, modelde bütün komşular aynı frekansta. Bu yüzden kesinti sonuçları bu yönden biraz kötümser.
-\item kullanıcıların \%33--37'si için, ölçümdeki uzaklıkta denenen 12 yönün hiçbirinde kendi sahası en iyi saha olmuyor. Yani gerçek hücreler modeldekinden daha uzağa hizmet veriyor (tepedeki sahalar, uzağa giden 800~MHz katmanı ya da gerçek anten eğimleri olabilir; veri ayırmıyor).
-\end{itemize}
+Sinyal gücü şehir ortalamasında tutuyor (fark 1~dB'den az). Saha saha 7~dB fark var: kuleye çok yakında model 7,7~dB güçlü, çok uzakta 9,7~dB zayıf. Bu, düzeltmenin kapattığı farkın kendisi. Kullanıcıların üçte biri için ölçümdeki uzaklıkta kendi sahası hiçbir yönde en iyi olmuyor; gerçek hücreler modeldekinden daha uzağa hizmet veriyor. Modeli ns-3'e taşıdık; aynı kullanıcılarda ns-3 ve hızlı model aynı sinyal gücünü veriyor (fark 0,001~dB). Eski bir koşuyu yeni programla tekrarladık; çıktılar birebir aynı.
 
-Ayarların sonucu nasıl değiştirdiğini görmek için yan denemeler de yaptık (bütün bölge şehir, bütün bölge kırsal, bina içi kayıp yok, farklı bina tipi, eğim 10$^\circ$, hep-yayın \%0 ve \%9,5). Hiçbiri iki sınırı birden geçmedi; ana modelin yerine geçmiyorlar.
-
-\subsection*{6. Şehir modeli ns-3'te}
-Şehir modelini ns-3'e taşıdık. ns-3'ün kendi UMa ve RMa sınıflarını kullandık; her kullanıcı için doğru olanı seçen küçük bir sınıf ekledik. Yüklü ns-3'e dokunmadık; yeni kod yalnız bizim senaryo dosyamızda.
-\begin{itemize}[nosep]
-\item eski bir Sındırgı koşusunu yeni programla tekrarladık; 9 çıktı dosyasının hepsi birebir aynı. Yani yeni kod eski hesabı bozmuyor.
-\item aynı kullanıcılarda ns-3 ile hızlı model aynı sinyal gücünü veriyor: kullanıcı başına ortalama fark 0,001~dB, en çok 0,006~dB.
-\end{itemize}
-
-\subsection*{7. Şehirde saha çökünce}
-\textbf{Hangi kesintiler:} KPI'daki üç gerçek şehir arızası.
-\begin{itemize}[nosep]
-\item \textbf{195:} bütün saha (3 Kasım, 13 hücrenin 13'ü, 2,5 saat).
-\item \textbf{087 ve 108:} 536~m aralıklı iki saha aynı anda (10 Ağustos, 1,8 saat).
-\item \textbf{116:} 3 yönünden 2'si (10 Ağustos, 11 hücreden 8'i, 4,8 saat). Hangi yönlerin kapandığı bilinmediği için üç seçeneğin üçünü de hesapladık.
-\end{itemize}
-Kesintiler gerçekte başka saatlerde oldu; ``aynı kesinti 08:45, 15:30 ya da 21:15'te olsaydı'' diye baktık.
-
-\textbf{Kullanıcılar ve yük:} gerçek sayıda. Her model hücresine, sahanın gerçek hücrelerinin KPI'daki ortalama kullanıcı sayısı kadar kişi: 15:30'da toplam yaklaşık 6.200, 08:45'te 4.300, 21:15'te 4.700. (Gerçek sahada ortalama 11 hücre ve birden çok frekans var, modelde 3 hücre ve tek frekans; bu yüzden bu sayı bir katmanın kullanıcıları.) Her kullanıcı küçük paketler (512 bayt) alıyor. Her hücrenin paket sıklığını, kesinti yokken hücre KPI'daki kadar dolu olacak şekilde ayarladık. Kesintide aynı kişiler aynı yerde, aynı sıklıkla veri istiyor; kapanan sahanın kullanıcıları ya komşulara geçiyor ya da servis alamıyor.
-
-\textbf{Ne çıktı} (hızlı model, 10 anten çekilişi; ``etkilenen'': kesinti yokken kapanan hücrelere bağlı olanlar):
+\subsubsection*{E.5 Şehirde saha çökünce}
+KPI'daki üç gerçek şehir arızası: 195 (bütün saha), 087 ve 108 (536~m aralıklı iki saha birlikte), 116'nın 3 yönünden 2'si. Gerçek kişi sayısıyla (15:30'da yaklaşık 6.200); her hücrenin trafiği kesinti yokken KPI doluluğuna eşit; hızlı model, 10 çekiliş.
 \begin{center}\small
 \begin{tabular}{@{}llccc@{}}\toprule
 Kesinti & Saat & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra & Devralan hücrelerin doluluğu \\\midrule
@@ -694,21 +486,10 @@ Kesinti & Saat & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra & Devra
 116'nın 2 yönü & üç saat & 14--31 & \%1--7 $\rightarrow$ \%2--9 & 1--2 puan artış \\\bottomrule
 \end{tabular}
 \end{center}
-\begin{itemize}[nosep]
-\item \textbf{şehirde komşular yükü kaldırıyor.} Kapanan sahanın kullanıcıları 18--36 komşu hücreye dağılıyor; her birinin doluluğu yalnız 2--5 puan artıyor. Hiçbir saatte, hiçbir hücre dolmuyor (en dolu devralan hücre \%84).
-\item \textbf{kayıp küçük ama sıfır değil:} etkilenenlerin \%6--10'u servis alamıyor; bunlar komşu sahaya uzak duranlar. Aldıkları veri ortalama \%3--7 düşüyor.
-\item \textbf{komşuların kendi kullanıcıları etkilenmiyor.}
-\item etkilenen kişi en çok 15:30'da; komşular en çok 21:15'te zorlanıyor.
-\item 116'nın kısmi kesintisi en hafif durum.
-\end{itemize}
-\textbf{Sınır:} bazı hücrelerde paket sıklığı ayarı hedefi tam tutturamadı. Ortalama doluluk KPI ile aynı (\%18 / \%28 / \%35), ama tek tek hücrelerde fark çoğunlukla 0,04'ün altında, bir hücrede 0,22 (o hücre olduğundan dolu, yani kötümser yönde).
+Şehirde komşular yükü kaldırıyor: hiçbir hücre dolmuyor, komşuların kendi kullanıcıları etkilenmiyor; etkilenenlerin \%6--10'u (komşuya uzak duranlar) servis kaybediyor. ns-3'te gerçek kişi sayısıyla deneme yaptık: yalnız bağlanma 2,5 saat sürdü ve bellek doldu; şehir sonuçları bu yüzden hızlı modelden.
 
-\textbf{ns-3'te gerçek kişi sayısı:} 15:30'da 6.200 kişiyle ns-3'te bir deneme yaptık. Yalnız telefonların ağa bağlanması 2 saat 25 dakika sürdü; trafik başladıktan sonra 1 saatte simülasyon 0,1 saniye bile ilerlemedi ve bellek doldu. Bu yüzden şehirde gerçek kişi sayısıyla ns-3 bu bilgisayarda yapılamıyor. Şehir sonuçlarını hızlı modelden veriyoruz; ns-3'te daha az kişiyle aynı yükü koşup hızlı modeli sınamak mümkün.
-
-\subsection*{8. Sındırgı'yı düzeltmesiz yeniden kurduk}
-Sındırgı'yı şehir modelindeki yöntemle yeniden kurduk (aynı 24 saha). Kuralı uygulayınca 24 sahanın hepsi kırsal çıktı (en yakın 3 sahaya ortalama 1,9--9,4~km). Kırsal için 3GPP'nin değerlerini kullandık: kule 35~m, kullanıcıların \%50'si bina içinde, \%50'si arabada (TR~38.901 Tablo~7.2-3); gölgeleme 120~m, görüş hattı 60~m mesafede değişiyor. Eski Sındırgı deneyleri gibi saat ayrımı yok: her sahanın hücreleri KPI'daki günlük ortalama kadar dolu, Experia'nın bütün kayıtlarıyla karşılaştırılıyor.
-
-\textbf{Ölçümle karşılaştırma} (10 anten çekilişi):
+\subsubsection*{E.6 Sındırgı düzeltmesiz}
+Aynı yöntem; 24 sahanın hepsi kırsal. Kırsal için 3GPP değerleri: kule 35~m, \%50 bina içi, \%50 arabada (TR~38.901 Tablo 7.2-3), gölgeleme 120~m, görüş hattı 60~m mesafede değişiyor.
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}\toprule
  & Ortanca sinyal gücü & Saha başına güç farkı & Saha başına kalite farkı & Normal günde servis yok \\\midrule
@@ -717,126 +498,82 @@ Düzeltmesiz model & $-115{,}9$~dBm & 9,9~dB & 6,4~dB & \%25 \\
 \quad aynı model, bina içi / araba kaybı olmadan & $-105{,}6$~dBm & 12,5~dB & 4,4~dB & \%6 \\\bottomrule
 \end{tabular}
 \end{center}
-Model ölçüme uymuyor; farkın iki ayrı sebebi var:
-\begin{itemize}[nosep]
-\item \textbf{bütün sahalarda birlikte yaklaşık 10~dB zayıflık:} standarttaki bina içi ve araba kaybından geliyor (kullanıcı başına ortalama 11~dB). Bu kayıp kaldırılınca ortancalar ölçümle neredeyse aynı.
-\item \textbf{sahalar arasındaki fark} (yakın sahalar güçlü, uzaklar çok zayıf): kayıpla ilgisi yok, kayıp kaldırılınca da 12,5~dB. Modelde sinyal uzaklıkla ölçümdekinden çok daha hızlı düşüyor. Sındırgı'da TA'ya göre kullanıcıların \%37'si kuleden 4~km'den uzakta; modelde bunların yarıdan fazlası servis alamıyor. En kötü sahalar 440 ve 130 ($-21$~dB): kullanıcıları uzakta ve en yakın komşuları 8--9~km ötede.
-\end{itemize}
-Kurala göre modeli ölçüme uydurmuyoruz; farkı açıkça yazıyoruz. Kesinti sonuçlarını bu yüzden iki hâlle veriyoruz: \textbf{ana model} (kötümser uç) ve \textbf{bina içi / araba kaybı olmadan} (iyimser uç).
-
-\textbf{Deprem anında kesinti} (27 Ekim deprem penceresinin KPI'sı: 1.473 kişi, hücreler ortalama \%23 dolu; hızlı model, 10 anten çekilişi; ``etkilenen'': kesinti yokken kapanan sahaya bağlı olanlar):
+Model ölçümden zayıf. Bütün sahalarda birlikte görülen yaklaşık 10~dB zayıflık standarttaki bina içi ve araba kaybından geliyor (kayıp kaldırılınca ortancalar ölçümle aynı). Sahalar arasındaki fark ise (yakın sahalar güçlü, uzaklar zayıf) modelde sinyalin uzaklıkla ölçümdekinden hızlı düşmesinden; TA'ya göre kullanıcıların \%37'si kuleden 4~km'den uzakta ve modelde bunların yarıdan fazlası servis alamıyor. Kurala göre modeli ölçüme uydurmuyoruz; kesinti sonuçlarını iki hâlle veriyoruz: \textbf{ana model} (kötümser uç) ve \textbf{bina içi / araba kaybı olmadan} (iyimser uç).
 \begin{center}\small
-\begin{tabular}{@{}llccc@{}}\toprule
-Kesinti & Hâl & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra & Devralan hücrelerin doluluğu \\\midrule
-482 & ana model & 88 & \%5 $\rightarrow$ \%24 & \%22 $\rightarrow$ \%27 \\
- & kayıpsız & 88 & \%0 $\rightarrow$ \%1 & \%22 $\rightarrow$ \%26 \\
-130 & ana model & 44 & \%65 $\rightarrow$ \%92 & \%26 $\rightarrow$ \%27 \\
- & kayıpsız & 44 & \%22 $\rightarrow$ \%62 & \%26 $\rightarrow$ \%29 \\
-ikisi & ana model & 132 & \%25 $\rightarrow$ \%47 & \%25 $\rightarrow$ \%28 \\
- & kayıpsız & 132 & \%8 $\rightarrow$ \%22 & \%25 $\rightarrow$ \%29 \\\bottomrule
+\begin{tabular}{@{}llcc@{}}\toprule
+Kesinti (27 Ekim, 1.473 kişi) & Hâl & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra \\\midrule
+482 & ana model & 88 & \%5 $\rightarrow$ \%24 \\
+ & kayıpsız & 88 & \%0 $\rightarrow$ \%1 \\
+ & \textbf{ns-3}, ana model & 93 & \%2 $\rightarrow$ \%20 \\
+130 & ana model & 44 & \%65 $\rightarrow$ \%92 \\
+ & kayıpsız & 44 & \%22 $\rightarrow$ \%62 \\\bottomrule
 \end{tabular}
 \end{center}
-\begin{itemize}[nosep]
-\item \textbf{hiçbir hücre dolmuyor:} sorun kapasite değil, sinyalin ulaşması. Şehirle aynı.
-\item \textbf{482:} sonuç iki hâl arasında çok değişiyor (servissiz kalanlar 19 puan ya da 1 puan artıyor). 482'nin kullanıcılarına komşuların sinyali tam sınırda ulaşıyor; birkaç dB sonucu belirliyor.
-\item \textbf{130:} iki hâlde de etki büyük. Ama 130'un kullanıcılarının çoğu, saha açıkken bile modelde zayıf: saha yalnız, en yakın komşular 9~km ötede ve kullanıcılar uzakta. Burada modelin uzak kullanıcıları olduğundan zayıf göstermesinin payı büyük.
-\end{itemize}
+Hiçbir hücre dolmuyor. ns-3 hızlı modeli doğruluyor (kişi kişi \%99 aynı karar). 482'de sonuç iki hâl arasında çok değişiyor: kullanıcılarına komşuların sinyali tam sınırda ulaşıyor. 130'un kullanıcılarının çoğu saha açıkken bile modelde zayıf (saha yalnız, komşular 9~km ötede).
 
-\textbf{ns-3 ile kontrol:} kesintisiz hâli ve 482 kapalı hâli (ana model) ns-3'te de koştuk; aynı kullanıcılar, 4 saniye, koşu başına yaklaşık 2 saat.
-\begin{center}\small
-\begin{tabular}{@{}lcc@{}}\toprule
- & ns-3 & Hızlı model \\\midrule
-Bütün kullanıcılarda servis yok (kesinti yok) & \%23,6 & \%24,8 \\
-482'nin kullanıcılarında servis yok: kesinti yok $\rightarrow$ 482 kapalı & \%2 $\rightarrow$ \%20 & \%3 $\rightarrow$ \%23 \\
-Kullanıcı başına ``servis var / yok'' kararı aynı & \multicolumn{2}{c}{\%99} \\
-Hücre doluluğu (KPI hedefi \%23) & \%18 & \%23 \\\bottomrule
-\end{tabular}
-\end{center}
-ns-3 hızlı modeli doğruluyor. ns-3'te hücreler hedeften biraz boş (eski Sındırgı koşularında da öyleydi); bu yüzden ns-3'te servis yok payı 1--3 puan düşük.
-
-\subsection*{9. Yollarda araçlar, düzeltmesiz}
-Eski yol hesabını (aynı OpenStreetMap yolları, aynı iki rota) Sındırgı'nın düzeltmesiz modeliyle tekrarladık. Araçtaki telefona standarttaki araba kaybını verdik (ortalama 9~dB); iyimser hâlde bu kayıp yok. Ana sahaların 6~km çevresinde 301~km ana yol; hızlı model, 10 anten çekilişi.
-\begin{center}\small
-\begin{tabular}{@{}llcccc@{}}\toprule
-Servissiz yol (km) & Hâl & Kesinti yok & 482 kapalı & 130 kapalı & İkisi kapalı \\\midrule
-Bütün yollar (301~km) & ana model & 59 & 62 & 76 & 78 \\
- & kayıpsız & 9 & 9 & 20 & 20 \\
-İl yolu, 130'un yanı (16,7~km) & ana model & 3,8 & -- & 10,3 & -- \\
- & kayıpsız & 0,6 & -- & 4,1 & -- \\
-D240, 482'nin yanı (10,9~km) & ana model & 0,7 & 1,2 & -- & -- \\
- & kayıpsız & 0,0 & 0,1 & -- & -- \\\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}[nosep]
-\item 130 kapanınca il yolunun 3,5--6,5~km'si daha servissiz kalıyor; en uzun tek kopukluk 0,5--0,8~km.
-\item 482 kapanınca D240 neredeyse etkilenmiyor.
-\item devlet yolları her durumda büyük ölçüde sağlam. Servissiz yolların çoğu köy ve bağlantı yolları; ana modelde kesinti yokken bile yolların \%20'si servissiz (kayıpsızda \%3). Bu, modelin uzak yerleri zayıf göstermesinden.
-\item eski düzeltmeli hesapta 130 kapanınca il yolunun 6,8~km'si kopuyordu; düzeltmesiz sonuç bu aralığın içinde.
-\end{itemize}
-\textbf{ns-3'te hareketli araçlar} (ana model; araçlar 90~km/s, rota A'da 34, rota B'de 22 araç; arka plandaki deprem yükü her hücrede bir yük kullanıcısıyla):
+\subsubsection*{E.7 Yollar, düzeltmesiz}
+Aynı yollar ve rotalar; araçtaki telefona standarttaki araba kaybı (ortalama 9~dB). Hızlı modelde 301~km yol, ns-3'te hareketli araçlar (rota A'da 34, rota B'de 22 araç).
 \begin{center}
 \includegraphics[width=\linewidth]{figures/yol45.png}
 \end{center}
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}\toprule
- & İl yolu, kesinti yok & İl yolu, 130 kapalı & D240, kesinti yok & D240, 482 kapalı \\\midrule
-Servissiz yol, ns-3 & 4,5~km & 11,6~km & 0,15~km & 0,57~km \\
-Servissiz yol, hızlı model (aynı anten çekilişi) & 4,6~km & 11,8~km & 0,57~km & 0,84~km \\
-En uzun kopukluk, ns-3 & 0,7~km & 1,35~km & 0,13~km & 0,19~km \\
-Bağlantısı en az bir kez kopan araç & 10 / 34 & 26 / 34 & 1 / 22 & 1 / 22 \\\bottomrule
+Servissiz yol & İl yolu, kesinti yok & İl yolu, 130 kapalı & D240, kesinti yok & D240, 482 kapalı \\\midrule
+ns-3 (ana model) & 4,5~km & 11,6~km & 0,15~km & 0,57~km \\
+Hızlı model, ana model & 3,8~km & 10,3~km & 0,7~km & 1,2~km \\
+Hızlı model, kayıpsız & 0,6~km & 4,1~km & 0,0~km & 0,1~km \\
+En uzun kopukluk (ns-3) & 0,7~km & 1,35~km & 0,13~km & 0,19~km \\
+Bağlantısı kopan araç (ns-3) & 10 / 34 & 26 / 34 & 1 / 22 & 1 / 22 \\\bottomrule
 \end{tabular}
 \end{center}
-ns-3 hızlı modeli doğruluyor. 130 kapanınca il yolunun 7~km'si daha servissiz kalıyor; en uzun kopukluk 1,35~km (90~km/s ile yaklaşık 1 dakika) ve 34 aracın 26'sının bağlantısı en az bir kez kopuyor. 482 kapanınca D240 neredeyse etkilenmiyor.
+130 kapanınca il yolunun 3,5--7~km'si daha servissiz kalıyor; en uzun kopukluk 1,35~km (90~km/s ile yaklaşık 1 dakika). 482 kapanınca D240 neredeyse etkilenmiyor. Devlet yolları her durumda büyük ölçüde sağlam.
 
-\subsection*{10. Edremit, düzeltmesiz}
-Edremit kıyısını da aynı yöntemle yeniden kurduk (aynı 48 saha). Şehir/kırsal kuralıyla 27 saha şehir, 21 saha kırsal; ana 8 sahanın 7'si şehir. Eskiden bütün bölge kırsal sayılmıştı (ölçüme daha iyi uyduğu için); artık sabit kural. Kule 25~m (şehir modeli gibi karışık bölge).
-
-\textbf{Ölçümle karşılaştırma} (10 anten çekilişi): ortanca sinyal gücü modelde $-107{,}1$~dBm, ölçümde $-97{,}9$~dBm; saha başına güç farkı 11,0~dB, kalite farkı 4,0~dB; normal günde \%11 servis yok. Sındırgı'daki gibi model ölçümden zayıf; 8 sahanın 6'sında model zayıf, en merkezdeki 370'te 23~dB güçlü.
-
-\textbf{Deprem anında kesinti} (27 Ekim: iç 24 sahada 655 kişi, hücreler ortalama \%18 dolu):
+\subsubsection*{E.8 Edremit, düzeltmesiz}
+Aynı 48 saha; kurala göre 27 şehir, 21 kırsal (ana 8 sahanın 7'si şehir); kule 25~m. Ölçümle: ortanca sinyal gücü modelde $-107{,}1$, ölçümde $-97{,}9$~dBm; saha başına güç farkı 11,0~dB, kalite farkı 4,0~dB; normal günde \%11 servis yok. Kesinti (27 Ekim, iç 24 sahada 655 kişi):
 \begin{center}\small
-\begin{tabular}{@{}llccc@{}}\toprule
-Kesinti & Hâl & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra & Devralan hücrelerin doluluğu \\\midrule
-529 & ana model & 55 & \%15 $\rightarrow$ \%26 & \%20 $\rightarrow$ \%27 \\
- & kayıpsız & 55 & \%1 $\rightarrow$ \%4 & \%20 $\rightarrow$ \%27 \\
-105 & ana model & 28 & \%23 $\rightarrow$ \%44 & \%18 $\rightarrow$ \%26 \\
- & kayıpsız & 28 & \%4 $\rightarrow$ \%5 & \%18 $\rightarrow$ \%27 \\\bottomrule
+\begin{tabular}{@{}llcc@{}}\toprule
+Kesinti & Hâl & Etkilenen kişi & Servis yok: önce $\rightarrow$ sonra \\\midrule
+529 & ana model & 55 & \%15 $\rightarrow$ \%26 \\
+ & kayıpsız & 55 & \%1 $\rightarrow$ \%4 \\
+105 & ana model & 28 & \%23 $\rightarrow$ \%44 \\
+ & kayıpsız & 28 & \%4 $\rightarrow$ \%5 \\\bottomrule
 \end{tabular}
 \end{center}
-Kayıpsız hâlde kesinti etkisi küçük (+1--3 puan): sık sahalı kıyıda komşular boşluğu dolduruyor. Ana modelde etki daha büyük (+11 ve +21 puan). Hiçbir hücre dolmuyor.
+Kayıpsız hâlde sık sahalı kıyıda komşular boşluğu dolduruyor (+1--3 puan); ana modelde etki daha büyük. Hiçbir hücre dolmuyor.
+\end{biz}
 
-\subsection*{11. Düzeltmeli ve düzeltmesiz model, kısaca}
+%=====================================================================
+\section{Denenen yolların özeti}
+\label{sec:denenenler}
+\begin{biz}
+Hepsi Sındırgı için, ``kontrol sahaları'' satırı ayarda kullanılmayan sahalar. Fark: model ile Experia arasındaki saha başına ortalama fark (dB). Yöntemler arasında karşılaştırma biçimi biraz değişti (A--C: 256 kullanıcı, 3 anten yönü; E: sahada 100 nokta, 10 çekiliş, hücre ortancası).
 \begin{center}\small
-\begin{tabular}{@{}p{0.38\linewidth}p{0.26\linewidth}p{0.28\linewidth}@{}}\toprule
-Sındırgı & Düzeltmeli (eski) & Düzeltmesiz (şimdi) \\\midrule
-Saha başına sinyal gücü farkı & 4,8~dB (test sahaları) & 9,9~dB \\
-Saha başına sinyal kalitesi farkı & 2,6~dB (test sahaları) & 6,4~dB \\
-Ortanca sinyal gücü (ölçüm $-104$~dBm) & $-104{,}2$~dBm & $-115{,}9$~dBm \\
-Sayılar ölçüme bakılarak mı seçildi & evet (düzeltme ve \%3) & hayır \\
-482 çökünce kullanıcılarında servis yok & \%0 $\rightarrow$ \%18 (ns-3) & \%2 $\rightarrow$ \%20 (ns-3); kayıpsız \%0 $\rightarrow$ \%1 \\
-130 kapanınca kullanıcılarında servis yok & \%0 $\rightarrow$ \%15 (ns-3) & \%65 $\rightarrow$ \%92; kayıpsız \%22 $\rightarrow$ \%62 \\
-130 kapanınca il yolunda servissiz & 0,1 $\rightarrow$ 6,6~km (ns-3) & 4,5 $\rightarrow$ 11,6~km (ns-3); kayıpsız 0,6 $\rightarrow$ 4,1~km \\
-Saha çökünce davranış & çöken sahanın dibindekilere ceza; uygulama biçimine göre sonuç \%1 ile \%28 arası & standart; sorun yok \\\bottomrule
+\begin{tabular}{@{}p{0.31\linewidth}ccp{0.20\linewidth}p{0.17\linewidth}@{}}\toprule
+Model & Kalite farkı & Güç farkı & Neden bıraktık & Bugün \\\midrule
+A. S0: ayarlar 49 denemeyle ölçüme bakarak seçildi & 2,2 & \textbf{1,7} & ayarların kaynağı yok & kullanmıyoruz \\
+B. Kaynaklı + RMa, düzeltmesiz (EVM yok) & 10,8 & 7,3 & kalite çok iyiydi; EVM sonra eklendi & kullanmıyoruz \\
+B. Kaynaklı + mesafe düzeltmesi + EVM & 2,6 & 4,8 & düzeltme ölçüme uydurulmuştu; kesintide yanlış çalışıyordu & kullanmıyoruz \\
+D. Düzeltme bağlanılan hücreye göre (S) & \textbf{1,2} & 2,3 & ölçüme uydurulmuş; kesinti sonucu seçime bağlı & kullanmıyoruz \\
+D. Düzeltme bağlantı başına (C) & 1,9 & 6,6 & güç testini geçmedi & kullanmıyoruz \\
+\textbf{E. Düzeltmesiz, standart kayıplarla} & 6,4 & 9,9 & --- & \textbf{ana model} \\
+E. Aynı, bina içi / araba kaybı olmadan & 4,4 & 12,5 & --- & \textbf{iyimser uç} \\\bottomrule
 \end{tabular}
 \end{center}
-Düzeltmeli model ölçüme daha yakındı. Ama bu yakınlık ölçüme göre seçilmiş sayılardan geliyordu ve saha çökünce yanlış çalışıyordu. Düzeltmesiz model ölçüme daha uzak ama her sayısının kaynağı belli. (İki karşılaştırmanın yöntemi biraz farklı: eskisinde 3 anten çekilişi ve yalnız test sahaları vardı.)
+Ölçüme en iyi uyanlar (A ve D'deki S) ölçüme bakılarak ayarlanmış modeller. Bugünkü model ölçüme daha uzak ama hiçbir sayısı ölçüme göre seçilmedi. Hocam, ölçüme uyumu daha önemli bulursanız A ya da S'ye dönebiliriz; o zaman kesinti sonuçlarının bu ayara bağlı olduğunu yazmamız gerekir.
 
-\subsection*{12. Elimizdeki kalıcı sınırlar}
-Bu bilgiler veride yok ve gelmeyecek:
-\begin{itemize}[nosep]
-\item hücrelerin frekans bandı ve gücü: tek frekanslı model kullanıyoruz.
-\item anten yönleri ve eğimleri: yönleri 10 kez rastgele çekiyoruz, eğim 6$^\circ$.
-\item TAAVG'nin birimi: bir birimi 4,88~m kabul ediyoruz; kullanıcı uzaklıkları bu varsayıma bağlı.
-\item Experia'daki SINR'nin tanımı: sinyal kalitesi karşılaştırmasını temkinli yorumluyoruz.
-\item Experia haziran 2026, KPI 2025: aynı anın ölçümü değiller.
-\item arazi düz kabul ediliyor.
-\end{itemize}
-
-\subsection*{13. Sırada}
-\begin{itemize}[nosep]
-\item İHA: önce havadan yere sinyal modelini kaynaklarıyla seçmek; sonra kırsalda tek saha ve şehirde birden çok saha için İHA'nın yeri, yüksekliği ve sayısı.
-\end{itemize}
-\end{son}
+\textbf{Kesinti sonuçları, bütün modellerde} (Sındırgı, kapanan sahanın kullanıcılarında servis yok, önce $\rightarrow$ sonra). Yalnız son iki satır bugünkü sonuç; diğerleri bilgi için:
+\begin{center}\small
+\begin{tabular}{@{}lccl@{}}\toprule
+Model & 482 & 130 & Bugün \\\midrule
+B. Düzeltmeli (ns-3) & \%0 $\rightarrow$ \%19 & \%0 $\rightarrow$ \%15 & geçersiz \\
+D. Düzeltme hücreye göre (S, hızlı model) & \%0 $\rightarrow$ \%0 & \%5 $\rightarrow$ \%3 & geçersiz \\
+D. Düzeltme bağlantı başına (C, hızlı model) & \%1 $\rightarrow$ \%3 & \%0 $\rightarrow$ \%0 & geçersiz \\
+\textbf{E. Düzeltmesiz, ana model (ns-3)} & \%2 $\rightarrow$ \%20 & \%65 $\rightarrow$ \%92 (hızlı model) & \textbf{güncel} \\
+\textbf{E. Düzeltmesiz, kayıpsız (hızlı model)} & \%0 $\rightarrow$ \%1 & \%22 $\rightarrow$ \%62 & \textbf{güncel} \\\bottomrule
+\end{tabular}
+\end{center}
+130 kapanınca il yolunda servissiz kısım: B'de 0,1 $\rightarrow$ 6,6~km, S'de 0,1~km, bugünkü modelde 4,5 $\rightarrow$ 11,6~km (kayıpsız 0,6 $\rightarrow$ 4,1~km).
+\end{biz}
 
 \section{Deliverables and staged milestones}
 \begin{enumerate}[nosep]
@@ -851,14 +588,11 @@ Bu bilgiler veride yok ve gelmeyecek:
 \section{Future extensions }
 \paragraph{Stress testing.} Increase offered load globally or in spatial hotspots; separately introduce site outages or backhaul limits. Define \emph{service failure} using throughput, delay, drop, or unmet-demand thresholds, not physical equipment failure inferred from congestion. Evaluate UE reassociation and spillover congestion.
 
-\begin{progress}
-stres testine henüz başlamadık. yoğun saat yükünden başlayıp iki şeyi ayrı ayrı adım adım artırabiliriz bi ağdaki trafik miktarı bi de deprem anını temsil etmek için aynı anda bağlı kullanıcı sayısı. her iki deneyi tek ve çok frekanslı senaryoda rnlayıp hizmetin nerede yetersiz kaldığını karşılaştırabiliriz.
-\end{progress}
-
-\begin{ek}
-stres testini yaptık: deprem yükü ağı tıkamıyor (Bölüm~\ref{sec:stres}). saha kesintilerinin güncel sonuçları Bölüm~\ref{sec:son}'da.
-\end{ek}
 \paragraph{UAV-assisted restoration.} Translate simulated unmet demand into geographical service targets with dynamic priorities and deadlines. Add UAV eNBs with explicit access capacity, backhaul and interference; evaluate actual UE reassociation and service restoration. Train priority-window RL in a faster surrogate environment and validate resulting deployments in ns-3. This is a separate later-stage research question.
+
+\begin{biz}
+Stres testi ve saha kesintileri yapıldı (Bölüm~\ref{sec:biz}, C ve E). \textbf{Sırada İHA:} önce ns-3'te İHA'yı havaya koyabildiğimizi kontrol etmek, sonra havadan yere sinyal modelini kaynaklarıyla seçmek, sonra kırsalda 482 ve 130 (özellikle 130'un il yolu) için İHA'nın yeri, yüksekliği ve sayısı. Hocam, şehirde mevcut gerçek kesintiler İHA için çok hafif (komşular dolduruyor); şehir İHA senaryosu için daha büyük, varsayıma dayanan bir çoklu kesinti (4--6 saha) deneyelim mi?
+\end{biz}
 
 
 \section{Open decisions before coding}
@@ -870,15 +604,17 @@ stres testini yaptık: deprem yükü ağı tıkamıyor (Bölüm~\ref{sec:stres})
 \item Which geographical cluster offers enough surrounding sites to limit edge effects?
 \end{enumerate}
 
-\begin{son}
-Bu soruların cevabı veride yok ve gelmeyecek; onları kalıcı sınır olarak yazıyoruz:
+\begin{biz}
+ns-3.44, klasik LTE modülü; 3D anten deseni ve 3GPP yayılım modelleri destekleniyor. Diğer soruların cevabı veride yok ve gelmeyecek; kalıcı sınır olarak yazıyoruz:
 \begin{itemize}[nosep]
-\item hücrelerin frekans bandı ve gücü bilinmiyor: tek frekanslı model kullanıyoruz.
-\item Experia'daki SINR'nin tanımı bilinmiyor: SINR karşılaştırmasını temkinli yorumluyoruz.
-\item TAAVG birimi bilinmiyor: bir birimi 4,88~m kabul ediyoruz; kullanıcı uzaklıkları bu varsayıma bağlı.
-\item anten yönleri ve eğimleri bilinmiyor: yönleri 10 kez rastgele çekiyoruz, eğim 6$^\circ$.
+\item hücrelerin frekans bandı ve gücü bilinmiyor: tek frekanslı model.
+\item anten yönleri ve eğimleri bilinmiyor: yönler 10 kez rastgele, eğim 6$^\circ$.
+\item TAAVG birimi bilinmiyor: bir birim 4,88~m varsayımı.
+\item Experia'daki SINR'nin tanımı bilinmiyor: kalite karşılaştırmasını temkinli yorumluyoruz.
+\item Experia Haziran 2026, KPI 2025: aynı anın ölçümü değiller.
+\item arazi düz kabul ediliyor.
 \end{itemize}
-\end{son}
+\end{biz}
 
 
 \paragraph{Implementation reference.} Consult the ns-3 LTE user documentation and the examples distributed with the \emph{installed version}: \url{https://www.nsnam.org/docs/models/html/lte-user.html}. API and model support may differ between releases.
