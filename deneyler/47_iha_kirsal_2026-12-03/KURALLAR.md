@@ -52,6 +52,13 @@ servis sınırı, 10 anten çekilişi, yerdeki sahalar için 38.901. Değişen t
   ns-3 ile hızlı model yan yana; kişi kişi aynı karar oranı.
 - Saat farkı (04/15/21) ns-3'te koşulmuyor; hızlı modelde saat fark etmediği için gerekmiyor.
 
+## ns-3 ek çekilişler (7 Aralık, sonuçlardan önce yazıldı)
+
+- Amaç: makale için güven aralığı. Çekiliş 7 ve 99 (anten yönleri, kullanıcı yerleri ve gölgelenme alanı çekilişe göre değişir;
+  ns-3'te gölgelenme tohumu çekilişle aynı). İHA yerleri aynı (hızlı modelin 10 çekilişe birlikte seçtiği yerler).
+- Koşular: 482 ve 130 kapalı; İHA yok ve 3 İHA. 8 koşu, 4 paralel. Ayarlar yukarıdaki ns-3 doğrulamasıyla aynı.
+- Rapor: üç çekilişin (42, 7, 99) ortalaması ve en küçük–en büyük değeri, ns-3 ile hızlı model yan yana.
+
 ## Yük (saat)
 
 - Deprem gecesi: 27 Ekim depremi sonrası (deney 44 ile aynı).

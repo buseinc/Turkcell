@@ -1,7 +1,7 @@
 """Windows: ns-3 inputs of experiment 47 (KURALLAR.md) for draw 42 of one variant: the case's site left out, the
 UAV placements chosen by hizli47.py (all draws together), and the same users, losses, packet intervals and per-user
 UAV LoS numbers (uav_u) as hizli47/kesinti44 (same random streams, rural spacing 120 m / 60 m).
-Usage: python hazirla47.py --variant ana_model --case K2
+Usage: python hazirla47.py --variant ana_model --case K2 [--seed 42]   (seed != 42: file names get _s<seed>)
 Outputs: inputs/sites_<case>.csv, inputs/ues_<variant>.csv, inputs/uav_<variant>_<case>_<n>.csv (n UAVs at the best
 height; also _1_h120 for one UAV at 120 m), inputs/fast_<variant>_<case>.csv (fast-model values per user and run),
 plan47_<variant>_<case>.json."""
@@ -20,14 +20,16 @@ sys.path.insert(0, str(HERE))
 import hizli47 as h47  # noqa: E402
 k44, h44, m40 = h47.k44, h47.h44, h47.m40
 
-SEED = 42
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--variant', default='ana_model')
     ap.add_argument('--case', default='K2')
+    ap.add_argument('--seed', type=int, default=42)
     a = ap.parse_args()
+    SEED = a.seed
+    sfx = '' if SEED == 42 else f'_s{SEED}'
     res = json.loads((HERE/'hizli47.json').read_text(encoding='utf-8'))[f'{a.variant}_{a.case}']
     (HERE/'inputs').mkdir(exist_ok=True)
     sites, _, _, _, _ = h44.inputs()
@@ -40,7 +42,7 @@ def main():
     rot = dict(zip(sorted(sites.site), np.random.default_rng(SEED).uniform(0, 120, len(sites))))
     s = sites[~sites.site.isin(k44.CASES[a.case])]
     pd.DataFrame({'site': s.site, 'role': s.role, 'x_m': s.x_m, 'y_m': s.y_m, 'rotation_deg': s.site.map(rot),
-                  'sector_count': 3, 'carriers': 'B3'}).to_csv(HERE/f'inputs/sites_{a.case}.csv', index=False,
+                  'sector_count': 3, 'carriers': 'B3'}).to_csv(HERE/f'inputs/sites_{a.case}{sfx}.csv', index=False,
                                                                 lineterminator='\n', float_format='%.9f')
     pd.DataFrame({'ue_id': np.arange(len(allu)), 'x_m': allu.x_m.map(lambda v: f'{v:.9f}'),
                   'y_m': allu.y_m.map(lambda v: f'{v:.9f}'), 'z_m': '1.500000000', 'kind': allu.kind,
@@ -48,7 +50,7 @@ def main():
                   'extra_loss_db': allu.extra_loss_db.map(lambda v: f'{v:.6f}'), 'dl_earfcn': 1651,
                   'packet_size_bytes': pk.astype(int), 'udp_interval_ms': [f'{v:.6f}' for v in iv],
                   'uav_u': [f'{v:.9f}' for v in data['u_los']]}
-                 ).to_csv(HERE/f'inputs/ues_{a.variant}.csv', index=False, lineterminator='\n')
+                 ).to_csv(HERE/f'inputs/ues_{a.variant}{sfx}.csv', index=False, lineterminator='\n')
     runs = {}
     chain = []
     for n in sorted(res['uav'], key=int):
@@ -72,11 +74,11 @@ def main():
         fast[f'{name}_site'], fast[f'{name}_rsrp'] = lab[st['srv']], st['rsrp'].round(3)
         fast[f'{name}_sinr'], fast[f'{name}_cqi'] = st['sinr'].round(3), st['cqi']
         print(name, uavs, h47.metrics(data, st, k), flush=True)
-    fast.to_csv(HERE/f'inputs/fast_{a.variant}_{a.case}.csv', index=False, lineterminator='\n')
+    fast.to_csv(HERE/f'inputs/fast_{a.variant}_{a.case}{sfx}.csv', index=False, lineterminator='\n')
     plan = {'seed': SEED, 'variant': a.variant, 'case': a.case, 'users': int(data['is_user'].sum()),
             'load_users': int((~data['is_user']).sum()), 'runs': runs,
             'input_hashes': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((HERE/'inputs').glob('*.csv'))}}
-    (HERE/f'plan47_{a.variant}_{a.case}.json').write_text(json.dumps(plan, indent=1, ensure_ascii=False, default=float), encoding='utf-8')
+    (HERE/f'plan47_{a.variant}_{a.case}{sfx}.json').write_text(json.dumps(plan, indent=1, ensure_ascii=False, default=float), encoding='utf-8')
 
 
 if __name__ == '__main__':

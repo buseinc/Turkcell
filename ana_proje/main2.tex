@@ -14,7 +14,7 @@
 \lstdefinestyle{cpp}{language=C++,basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible,showstringspaces=false}
 \title{Measurement-Constrained Generation of a Geographical LTE Network in ns-3\\\large Technical Methodology and Implementation Plan (Working Draft) --- current system}
 \author{Research working document}
-\date{30 November 2026}
+\date{7 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
 This document specifies a reproducible procedure to construct a \emph{representative}, geographically anchored LTE network in ns-3 using Turkcell cell identifiers, shared site coordinates, and non-contemporaneous cell-level radio and traffic measurements. The objective is not to replay the operator network exactly. Unknown radio configurations and user locations are represented by explicit assumptions and scenario ensembles. The resulting simulator will support later studies of coverage, load, service deficits, controlled outages, and aerial network restoration.
@@ -402,6 +402,100 @@ Kesinti & Nasıl hesaplandı & Etkilenen kişi & Servis yok: önce $\rightarrow$
 
 \textbf{Kısacası} sorun kapasite değil, sinyalin ulaşması. Seyrek kırsalda bir saha çökünce etkisi büyük oluyor. Sık sahalı şehirde ve kıyıda komşular boşluğu büyük ölçüde dolduruyor. İHA için en net hedef 130 kapandığında il yolu ve 482'nin kullanıcıları.
 
+\subsection*{İHA ile destek}
+Kapanan sahaların yerine havada duran bir İHA baz istasyonu koyuyoruz. Ayarların hepsi bir standarttan ya da yaygın bir kaynaktan:
+\begin{itemize}[nosep]
+\item havadan yere sinyal kaybı: Al-Hourani vd.\ (2014). Şehirde ``urban'', kırsalda ``suburban'' değerleri; görüş hattı İHA'yı görme açısına bağlı;
+\item verici gücü 38~dBm (3GPP TS 36.104, orta menzilli baz istasyonu), yönsüz anten (0~dBi, bu bir varsayım);
+\item yükseklik 30--120~m (SHGM'nin 400~ft sınırı); yerdeki ağla aynı frekans;
+\item İHA'lar birer birer ekleniyor. Her yeni İHA, öncekiler yerindeyken en çok kişiyi geri getiren yere konuyor (250~m / 150~m aralıklı ızgara, bütün yükseklikler). Yeni İHA bir şey kazandırmıyorsa durduruyoruz.
+\end{itemize}
+``Hedef kişiler'' kesinti olmadan önce kapanan sahadan servis alanlar.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/iha_egri.png}
+\end{center}
+
+\textbf{Kırsal (deprem gecesi).} Kapanan sahanın kullanıcılarından servissiz kalanlar (hızlı model, 10 çekiliş):
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Kesinti & İHA yok & 1 İHA & 2 İHA & 3 İHA \\\midrule
+482 & \%20 & \%12 & \%8 & \%5 \\
+130 & \%77 & \%50 & \%41 & \%32 \\\bottomrule
+\end{tabular}
+\end{center}
+En iyi yükseklik her durumda 120~m. Saat fark etmiyor (04:00, 15:00 ve 21:00 aynı sonucu veriyor): kırsalda sorun sinyalin ulaşması, kalabalık değil. 130'da hedef kişi az (çekiliş başına 11--15), yüzdeler oynak.
+
+Kırsal sonuçları ns-3'te de koştuk (aynı kullanıcılar, aynı İHA yerleri, çekiliş 42):
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & İHA yok & 1 İHA & 3 İHA \\\midrule
+482, ns-3 / hızlı model & \%16 / \%19 & \%10 / \%14 & \%3{,}5 / \%3{,}5 \\
+130, ns-3 / hızlı model & \%93 / \%93 & \%47 / \%53 & \%33 / \%33 \\\bottomrule
+\end{tabular}
+\end{center}
+İki model kişilerin \%98'inden fazlasında aynı kararı veriyor; aynı kişiler İHA'ya bağlanıyor. Fark olduğunda ns-3 biraz daha iyimser.
+
+\textbf{Şehir.} Balıkesir merkezde en kalabalık noktanın çevresindeki 4, 8 ve 16 sahayı biz kapatıyoruz (gerçek kesintiler şehirde çok küçüktü). Şehirde sorun kapasite: kullanıcılar komşulara geçiyor ama komşular doluyor. O yüzden servissiz oranının yanında kullanıcıların istedikleri verinin ne kadarını aldığına da bakıyoruz.
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}\toprule
+Saat & Kapanan saha & İHA yok: servissiz / veri & İHA ile \\\midrule
+15:30 & 8 & \%2{,}5 / \%77 & 3 İHA: \%1{,}4 / \%88 \\
+ & 16 & \%15 / \%57 & 9 İHA: \%4 / \%80 \\
+21:15 & 8 & \%3{,}9 / \%90 & 4 İHA: \%2{,}1 / \%98 \\
+ & 16 & \%14 / \%60 & 11 İHA: \%4{,}5 / \%90 \\\bottomrule
+\end{tabular}
+\end{center}
+4 saha kapanınca şehir bunu kendi kaldırıyor. Bir İHA bir hücre kadar kapasite getiriyor; 16 sahanın (48 hücre) yerini tutamıyor. Yükseklik az fark ediyor. İHA'lar ayrı bir frekansta çalışsa 16 sahada servissiz kalanlar üçte bir azalıyor (21:15'te \%4{,}5 yerine \%2{,}8).
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/iha_harita.png}
+\end{center}
+
+\textbf{Kesinti yokken kalabalık.} Gerçek KPI'da akşam en dolu saha SITE\_000269 (22 hücresinin 13'ü \%70'in üstünde). Bu sahanın kullanıcılarını 1,5, 2 ve 3 katına çıkardık; hiçbir saha kapalı değil. Kimse servissiz kalmıyor ama hız düşüyor.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & İHA yok & 3 İHA, aynı frekans & 3 İHA, ayrı frekans + yönlendirme \\\midrule
+Kalabalık 2 kat & \%74 & \%86 & \%98 \\
+Kalabalık 3 kat & \%49 & \%60 & \%73 \\\bottomrule
+\end{tabular}
+\end{center}
+Hücrelerde: kalabalığın istediği verinin aldığı kısmı. Aynı frekansta İHA az işe yarıyor, çünkü sahanın kendi anteni yakındaki herkese daha güçlü geliyor ve kullanıcılar İHA'ya geçmiyor. İHA kendi frekansında çalışır ve kullanıcılar İHA'ya 9~dB avantajla yönlendirilirse (3GPP'deki ``cell range expansion'') 2 katlık kalabalık 3 İHA ile neredeyse normale dönüyor. Aynı frekansta bu yönlendirme girişim yüzünden zarar veriyor.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/iha_kalabalik.png}
+\end{center}
+
+\textbf{İHA'nın yerini başka yollarla seçmek.} Aynı kesintilerde aynı sayıda İHA'yı farklı yöntemlerle yerleştirip sonucu aynı modelde ölçtük:
+\begin{center}\small
+\begin{tabular}{@{}llccc@{}}\toprule
+Yöntem & Ne biliyor & 482, 3 İHA & 130, 3 İHA & Şehir 16 saha, 11 İHA \\
+ & & servissiz & servissiz & veri / servissiz \\\midrule
+Rastgele yer & hiçbir şey & \%18 & \%54 & \%65 / \%12 \\
+Sahanın üstü / en kalabalık sahaların üstü & saha konumu, KPI & \%9 & \%63 & \%86 / \%8 \\
+Kopan kullanıcıları kümelemek & kullanıcıların yeri & \%6 & \%39 & \%77 / \%7 \\
+Yalnız operatör verisiyle arama & KPI, TA, anten yönü & \%7 & \%45 & \%80 / \%10 \\
+Bizim arama & her şey & \%5 & \%32 & \%90 / \%4{,}5 \\\bottomrule
+\end{tabular}
+\end{center}
+Kümeleme İHA yerleşiminde literatürde en sık kullanılan yöntem; bizim arama ondan iyi ya da onunla eşit. Gerçekte operatör kullanıcıların tam yerini bilmez; elinde hücre başına kullanıcı sayısı, kuleye uzaklık (TA) ve anten yönleri var. Yalnız bunlarla da iyi sonuç alınıyor, ama doğru kural bölgeye göre değişiyor: kırsalda kopacak kişilere sinyal ulaştıran arama (482'de bizim aramaya 2 puan yakın), şehirde İHA'ları en kalabalık sahaların üstüne koymak (4 puan yakın). Operatör verisinin en zayıf kaldığı yer dağınık kırsal (130): kopan kişilerin nerede olduğu bilinmeyince 3 İHA'da 13 puan geride.
+
+\textbf{Model gerçek bir kesintide doğru davranıyor mu?} 27 Ekim 2025 pazartesi 11:15--16:30 arasında SITE\_000200'ün 14 hücresinin hepsi kapalıydı (depremden önce, operatör kapatmış). Sahanın o saatlerde normalde 361 bağlı kullanıcısı var. KPI'da komşuların kullanıcısı aynı saatlerde, diğer iki pazartesiye göre arttı:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & 206 (1~km) & 204 (1,8~km) & 224 (5~km) \\\midrule
+Gerçek: 200'ün kullanıcılarından buraya geçen & \%23--29 & \%30 & \%9--11 \\
+Model & \%43 & \%23 & \%6{,}5 \\\bottomrule
+\end{tabular}
+\end{center}
+Komşulara geçen toplam pay gerçekte \%63--72 (sahada kalan 32 kişi düşülünce \%69--79), modelde \%82. Kullanıcıların hangi komşulara gittiği ve geçebilenlerin oranı tutuyor; model biraz iyimser. Aynı hesabı kesinti olmayan iki pazartesi arasında yapınca yalnız \%2'lik bir fark çıkıyor; yani bu artışlar gürültü değil. Tek bir olay, ama gerçek bir kesintide modelin doğru yönde ve yakın büyüklükte davrandığını gösteriyor.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/iha_yontemler.png}
+\end{center}
+
+\textbf{Kısacası} İHA kırsalda az sayıyla çok şey geri getiriyor; orada işi sinyali ulaştırmak. Şehirde ve kalabalıkta işi kapasite eklemek; ya çok İHA ya da ayrı frekans gerekiyor. Kaç İHA gerektiği bölgenin türüne ve saate bağlı.
+
 \subsection*{Bilmediğimiz ve bilemeyeceğimiz şeyler}
 \begin{itemize}[nosep]
 \item hangi hücrenin hangi bantta olduğunu ve gücünü bilmiyoruz, o yüzden tek frekans kullanıyoruz.
@@ -412,6 +506,8 @@ Kesinti & Nasıl hesaplandı & Etkilenen kişi & Servis yok: önce $\rightarrow$
 \item arazi düz kabul ediliyor, tepeler yok.
 \item model gerçekten biraz zayıf, bu yüzden sonuçları iki uçla veriyoruz.
 \item sadece kullanıcıya doğru giden trafiğe bakıyoruz. Saha çöktüğü an herkesin aynı anda yeniden bağlanmaya çalışması modelde yok.
+\item İHA'nın bataryası, rüzgârı ve hareketi yok; İHA ile merkez arasındaki bağlantı sorunsuz kabul ediliyor.
+\item şehir ve kalabalık sonuçları yalnız hızlı modelden; ns-3 o büyüklükte bu bilgisayarda çalışmıyor.
 \end{itemize}
 \end{biz}
 
@@ -431,7 +527,7 @@ Kesinti & Nasıl hesaplandı & Etkilenen kişi & Servis yok: önce $\rightarrow$
 \paragraph{UAV-assisted restoration.} Translate simulated unmet demand into geographical service targets with dynamic priorities and deadlines. Add UAV eNBs with explicit access capacity, backhaul and interference; evaluate actual UE reassociation and service restoration. Train priority-window RL in a faster surrogate environment and validate resulting deployments in ns-3. This is a separate later-stage research question.
 
 \begin{biz}
-Sıradaki iş İHA. Önce ns-3'te İHA'yı havaya koyabildiğimizi kontrol edeceğiz. Sonra havadan yere sinyalin nasıl hesaplanacağını kaynaklarıyla seçeceğiz. Sonra kırsalda 482 ve 130 için İHA'yı nereye, ne yüksekliğe ve kaç tane koyacağımıza bakacağız; en net hedef 130 kapanınca kopan il yolu. Hocam, şehirdeki gerçek kesintiler İHA için çok hafif kalıyor, komşular boşluğu zaten dolduruyor. Şehir için 4--6 sahanın birlikte çöktüğü daha büyük bir senaryo deneyelim mi?
+İHA ile destek ve yük artışı yapıldı; sonuçlar Bölüm~\ref{sec:sistem}'de (``İHA ile destek''). Önceliklere göre İHA zamanlaması ve pekiştirmeli öğrenme yapılmadı.
 \end{biz}
 
 

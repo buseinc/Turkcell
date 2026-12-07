@@ -1,7 +1,8 @@
 """WSL: ns-3 runs of experiment 47 (KURALLAR.md), Sındırgı main model, draw 42, quake load, inputs of hazirla47.py.
 Radio as experiment 44 (tower 35 m) with the rural shadow / LoS spacing 120 m / 60 m (hizli44.SPACING_M), as the
 fast model of experiments 44 and 47. 4 s, PRB counted after the first 1 s.
-Run names: N47_<case>_<n>: case K1 (482 left out) or K2 (130 left out), n UAVs from plan47 (0 = no UAV).
+Run names: N47_<case>_<n>[_s<seed>]: case K1 (482 left out) or K2 (130 left out), n UAVs from plan47 (0 = no UAV);
+without _s the draw is 42 (inputs of hazirla47.py --seed <seed>).
 Usage (WSL): python3 run47.py N47_K1_0 N47_K1_3 ...   Runs one after another; done runs are skipped."""
 from pathlib import Path
 import subprocess
@@ -24,11 +25,17 @@ def run(name):
     if (SIM/'results'/name/'result.json').exists():
         print('skip (done)', name, flush=True)
         return
-    _, case, n = name.split('_')
-    count = sum(1 for _ in UES.open(encoding='utf-8')) - 1
+    parts = name.split('_')
+    case, n = parts[1], parts[2]
+    seed = int(parts[3][1:]) if len(parts) > 3 else 42
+    sfx = '' if seed == 42 else f'_s{seed}'
+    ues = INP/f'ues_ana_model{sfx}.csv'
+    count = sum(1 for _ in ues.open(encoding='utf-8')) - 1
+    radio = list(RADIO)
+    radio[radio.index('--shadow-seed') + 1] = str(seed)
     cmd = [sys.executable, str(SIM/'run_baseline.py'), '--sites', '0', '--ues', str(count), '--duration', '4',
-           '--sites-file', str(INP/f'sites_{case}.csv'), '--ue-file', str(UES), '--name', name, '--traffic', '1',
-           *RADIO, '--skip-build']
+           '--sites-file', str(INP/f'sites_{case}{sfx}.csv'), '--ue-file', str(ues), '--name', name, '--traffic', '1',
+           *radio, '--skip-build']
     if n != '0':
         cmd += ['--uavs', str(INP/f'uav_ana_model_{case}_{n}.csv')]
     (HERE/'logs').mkdir(exist_ok=True)

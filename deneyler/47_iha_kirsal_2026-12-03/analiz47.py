@@ -43,9 +43,13 @@ def score(name, col, fast):
 def main():
     out = {}
     for case in ['K1', 'K2']:
-        fast = pd.read_csv(HERE/f'inputs/fast_ana_model_{case}.csv')
+      for seed in [42, 7, 99]:
+        sfx = '' if seed == 42 else f'_s{seed}'
+        if not (HERE/f'inputs/fast_ana_model_{case}{sfx}.csv').exists():
+            continue
+        fast = pd.read_csv(HERE/f'inputs/fast_ana_model_{case}{sfx}.csv')
         for n in ['0', '1', '3']:
-            name = f'N47_{case}_{n}'
+            name = f'N47_{case}_{n}{sfx}'
             if (RES/name/'result.json').exists():
                 out[name] = score(name, 'none' if n == '0' else n, fast)
                 print(name, out[name]['no_service_target'], 'agree', round(out[name]['agree_target'], 3), flush=True)
