@@ -63,8 +63,16 @@ diye yazıldı. Çalışma kuralları `CLAUDE.md`'de. Denenip bırakılan yollar
 
 - Ham KPI/Experia Excel'leri ve onlardan üretilen `*.csv.gz` dosyaları ile Deney 48 önbelleği (`cache/*.pkl`) **operatör
   verisi**. `.gitignore`'da; **GitHub'a ya da herkese açık hiçbir yere konmaz.**
-- Depodan indirilen kopyada bu dosyalar yok. Ayrı bir paketle (`turkcell_veri_*.tar`) taşınır ve depo klasörünün içine açılır.
-  Sunucuda yalnız kullanıcının okuyabileceği izinlerle durur (`chmod 700`).
+- Depodan indirilen kopyada bu dosyalar yok. Sunucuda yalnız kullanıcının okuyabileceği izinlerle durur (`chmod 700`).
+- Ham veri: `ana_proje/LTE Main KPI_*/*.xlsx` (10 gün: 0803, 0809, 0810, 0811, 0817, 1020, 1026, 1027, 1028, 1103) ve
+  `ana_proje/experia/experia.xlsx`. Bunlar elle kopyalanır. Doğruluk kontrolü: `experia.xlsx` SHA-256 `884843ed3786c970…`
+  (54.354.782 bayt), 1028 KPI dosyası `38cd55ac9f849b80…` (69.299.353 bayt).
+- Türetilen dosyalar ham veriden yeniden üretilir (her betiğin başındaki açıklamaya bak):
+  `35_bolge_secimi/secim.py` (experia_cells*, kpi_cells*), `39_trafik_trendleri/suz.py` (kpi_*.csv.gz; yuk_saatleri_* aynı klasördeki
+  betiklerden), `40_sehir_modeli/hazirla40.py` (experia_40) ve `model40.py` (users_ana_model), `41_kesinti_turu/suz41.py` (kpi41),
+  `44_sindirgi_duzeltmesiz/hizli44.py` (users44), `27_komsu_saha_kontrolu/prepare.py`, Deney 09/13/14'ün hazırlık betikleri.
+  Deney 48 önbelleği (`cache/*.pkl`) `hizli48.prepared` ile eksikse kendiliğinden kurulur (çekiliş başına ~10–35 dk).
+  `hazirla42.py` Deney 40'ın kullanıcılarını yeniden üretip kaydedilenle karşılaştırır; üretimin aynı çıktığı böyle kontrol edilir.
 
 ## 5. Ortamlar
 
