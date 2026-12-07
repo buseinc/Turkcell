@@ -2,7 +2,7 @@
 
 3 Aralık. Hızlı model, 10 anten çekilişi ortalaması, Al-Hourani banliyö, 38 dBm, 30–120 m.
 Dosyalar: `hizli47.json` (deprem gecesi), `hizli47_h04.json`, `hizli47_h15.json`, `hizli47_h21.json` (tipik pazartesi); kayıtlar `*.log`.
-ns-3 doğrulaması: aşağıda "ns-3 ile karşılaştırma" (5 Aralık). Kod `run47.py`, `analiz47.py`, sonuç `analiz47.json`.
+ns-3 doğrulaması: aşağıda "ns-3 ile karşılaştırma" (5 Aralık; ek çekilişler 7 Aralık). Kod `run47.py`, `analiz47.py`, sonuç `analiz47.json`.
 
 ## Hedef kullanıcılarda servissiz oranı
 
@@ -69,3 +69,23 @@ Hedef kullanıcılarda servissiz oranı:
 - Yani İHA'nın kazancı ns-3'te de aynı: 482'de servissiz %16 → 1 İHA %10 → 3 İHA %3,5; 130'da %93 → %47 → %33.
   Fark olduğunda ns-3 biraz daha iyimser (1 İHA'da 482'de 3 kişi, 130'da 1 kişi); hızlı model temkinli tarafta.
 - Her koşu yaklaşık 2,5–2,7 saat sürdü (iki koşu paralel).
+
+### Ek çekilişler: 7 ve 99 (7 Aralık)
+
+Kurallar `KURALLAR.md`'de ("ns-3 ek çekilişler", koşulardan önce yazıldı). Aynı İHA yerleri, İHA yok ve 3 İHA, 8 koşu.
+Hedef kullanıcılarda servissiz oranı, ns-3 / hızlı model:
+
+| Saha | İHA | Çekiliş 42 | Çekiliş 7 | Çekiliş 99 | **Ortalama (en az–en çok)** |
+|---|---|---|---|---|---|
+| 482 | yok | %16 / %19 | %11 / %15 | %17 / %20 | **%15 / %18** (ns-3 %11–17) |
+| 482 | 3 | %3,5 / %3,5 | %1,3 / %2,5 | %4,8 / %8,4 | **%3,2 / %4,8** (ns-3 %1–5) |
+| 130 | yok | %93 / %93 | %80 / %80 | %50 / %58 | **%74 / %77** (ns-3 %50–93) |
+| 130 | 3 | %33 / %33 | %40 / %40 | %25 / %33 | **%33 / %36** (ns-3 %25–40) |
+
+Hedef kişi sayısı: 482'de 86 / 80 / 83, 130'da 15 / 15 / 12.
+
+- Üç çekilişte de İHA'nın kazancı ns-3'te aynı yönde ve aynı büyüklükte: 482'de servissiz ortalama %15 → %3, 130'da %74 → %33.
+- Bütün kullanıcılarda kişi kişi aynı karar her koşuda %98,2–99,3. İHA'ya bağlanan hedef kişiler iki modelde her koşuda aynı
+  (482: 54, 44, 53; 130: 14, 13, 7).
+- Fark olduğunda yine ns-3 biraz daha iyimser (en çok 3 kişi); hızlı model temkinli tarafta.
+- 130'da hedef kişi az (12–15), bu yüzden çekilişler arasında oynaklık büyük (İHA'sız %50–93).

@@ -426,15 +426,15 @@ Kesinti & İHA yok & 1 İHA & 2 İHA & 3 İHA \\\midrule
 \end{center}
 En iyi yükseklik her durumda 120~m. Saat fark etmiyor (04:00, 15:00 ve 21:00 aynı sonucu veriyor): kırsalda sorun sinyalin ulaşması, kalabalık değil. 130'da hedef kişi az (çekiliş başına 11--15), yüzdeler oynak.
 
-Kırsal sonuçları ns-3'te de koştuk (aynı kullanıcılar, aynı İHA yerleri, çekiliş 42):
+Kırsal sonuçları ns-3'te de koştuk (aynı kullanıcılar, aynı İHA yerleri, üç çekiliş: 42, 7, 99). Tabloda üç çekilişin ortalaması, parantez içinde ns-3'ün en az ve en çok değeri:
 \begin{center}\small
-\begin{tabular}{@{}lccc@{}}\toprule
- & İHA yok & 1 İHA & 3 İHA \\\midrule
-482, ns-3 / hızlı model & \%16 / \%19 & \%10 / \%14 & \%3{,}5 / \%3{,}5 \\
-130, ns-3 / hızlı model & \%93 / \%93 & \%47 / \%53 & \%33 / \%33 \\\bottomrule
+\begin{tabular}{@{}lcc@{}}\toprule
+ & İHA yok & 3 İHA \\midrule
+482, ns-3 / hızlı model & \%15 / \%18 (11--17) & \%3{,}2 / \%4{,}8 (1--5) \
+130, ns-3 / hızlı model & \%74 / \%77 (50--93) & \%33 / \%36 (25--40) \\bottomrule
 \end{tabular}
 \end{center}
-İki model kişilerin \%98'inden fazlasında aynı kararı veriyor; aynı kişiler İHA'ya bağlanıyor. Fark olduğunda ns-3 biraz daha iyimser.
+İki model her koşuda kişilerin \%98'inden fazlasında aynı kararı veriyor; aynı kişiler İHA'ya bağlanıyor. Fark olduğunda ns-3 biraz daha iyimser. 130'da hedef kişi az (12--15), bu yüzden çekilişler arasında oynaklık büyük.
 
 \textbf{Şehir.} Balıkesir merkezde en kalabalık noktanın çevresindeki 4, 8 ve 16 sahayı biz kapatıyoruz (gerçek kesintiler şehirde çok küçüktü). Şehirde sorun kapasite: kullanıcılar komşulara geçiyor ama komşular doluyor. O yüzden servissiz oranının yanında kullanıcıların istedikleri verinin ne kadarını aldığına da bakıyoruz.
 \begin{center}\small

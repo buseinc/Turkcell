@@ -68,6 +68,98 @@
   "prb_mean_ns3": 0.1691577777777333,
   "wall_s": 9333.388637576
  },
+ "N47_K1_0_s7": {
+  "users": 1473,
+  "target_users": 80,
+  "not_connected": 120,
+  "no_service_target": {
+   "ns3": 0.1125,
+   "fast": 0.15
+  },
+  "no_service_all": {
+   "ns3": 0.24575695858791582,
+   "fast": 0.2593346911065852
+  },
+  "agree_all": 0.9864222674813307,
+  "agree_target": 0.9625,
+  "target_on_uav_ns3": 0,
+  "target_on_uav_fast": 0,
+  "sinr_median_target": {
+   "ns3": 1.1641704590314208,
+   "fast": 0.6485
+  },
+  "prb_mean_ns3": 0.18392579710145116,
+  "wall_s": 9831.295788349998
+ },
+ "N47_K1_3_s7": {
+  "users": 1473,
+  "target_users": 80,
+  "not_connected": 116,
+  "no_service_target": {
+   "ns3": 0.0125,
+   "fast": 0.025
+  },
+  "no_service_all": {
+   "ns3": 0.23761031907671418,
+   "fast": 0.25118805159538354
+  },
+  "agree_all": 0.9864222674813307,
+  "agree_target": 0.9875,
+  "target_on_uav_ns3": 44,
+  "target_on_uav_fast": 44,
+  "sinr_median_target": {
+   "ns3": 9.652919300812577,
+   "fast": 8.908
+  },
+  "prb_mean_ns3": 0.1785159259259107,
+  "wall_s": 8964.98117694
+ },
+ "N47_K1_0_s99": {
+  "users": 1473,
+  "target_users": 83,
+  "not_connected": 99,
+  "no_service_target": {
+   "ns3": 0.1686746987951807,
+   "fast": 0.20481927710843373
+  },
+  "no_service_all": {
+   "ns3": 0.24236252545824846,
+   "fast": 0.2505091649694501
+  },
+  "agree_all": 0.9918533604887984,
+  "agree_target": 0.963855421686747,
+  "target_on_uav_ns3": 0,
+  "target_on_uav_fast": 0,
+  "sinr_median_target": {
+   "ns3": 0.14924712448899172,
+   "fast": -1.043
+  },
+  "prb_mean_ns3": 0.18202318840587536,
+  "wall_s": 9893.187643940999
+ },
+ "N47_K1_3_s99": {
+  "users": 1473,
+  "target_users": 83,
+  "not_connected": 95,
+  "no_service_target": {
+   "ns3": 0.04819277108433735,
+   "fast": 0.08433734939759036
+  },
+  "no_service_all": {
+   "ns3": 0.23014256619144602,
+   "fast": 0.2396469789545146
+  },
+  "agree_all": 0.9904955872369314,
+  "agree_target": 0.963855421686747,
+  "target_on_uav_ns3": 53,
+  "target_on_uav_fast": 53,
+  "sinr_median_target": {
+   "ns3": 8.805154554567117,
+   "fast": 8.452
+  },
+  "prb_mean_ns3": 0.17108481481480695,
+  "wall_s": 8809.372832306
+ },
  "N47_K2_0": {
   "users": 1473,
   "target_users": 15,
@@ -136,5 +228,97 @@
   },
   "prb_mean_ns3": 0.16441629629627919,
   "wall_s": 9360.134268124
+ },
+ "N47_K2_0_s7": {
+  "users": 1473,
+  "target_users": 15,
+  "not_connected": 131,
+  "no_service_target": {
+   "ns3": 0.8,
+   "fast": 0.8
+  },
+  "no_service_all": {
+   "ns3": 0.24779361846571624,
+   "fast": 0.25797691785471827
+  },
+  "agree_all": 0.9898167006109979,
+  "agree_target": 1.0,
+  "target_on_uav_ns3": 0,
+  "target_on_uav_fast": 0,
+  "sinr_median_target": {
+   "ns3": -12.15213990080957,
+   "fast": -12.738
+  },
+  "prb_mean_ns3": 0.17687516908209755,
+  "wall_s": 9866.638555112999
+ },
+ "N47_K2_3_s7": {
+  "users": 1473,
+  "target_users": 15,
+  "not_connected": 104,
+  "no_service_target": {
+   "ns3": 0.4,
+   "fast": 0.4
+  },
+  "no_service_all": {
+   "ns3": 0.23421588594704684,
+   "fast": 0.24575695858791582
+  },
+  "agree_all": 0.988458927359131,
+  "agree_target": 1.0,
+  "target_on_uav_ns3": 13,
+  "target_on_uav_fast": 13,
+  "sinr_median_target": {
+   "ns3": -5.9819561241395744,
+   "fast": -6.118
+  },
+  "prb_mean_ns3": 0.17256981481483433,
+  "wall_s": 8873.941616734
+ },
+ "N47_K2_0_s99": {
+  "users": 1473,
+  "target_users": 12,
+  "not_connected": 112,
+  "no_service_target": {
+   "ns3": 0.5,
+   "fast": 0.5833333333333334
+  },
+  "no_service_all": {
+   "ns3": 0.23693143245078072,
+   "fast": 0.24439918533604887
+  },
+  "agree_all": 0.9925322471147319,
+  "agree_target": 0.9166666666666666,
+  "target_on_uav_ns3": 0,
+  "target_on_uav_fast": 0,
+  "sinr_median_target": {
+   "ns3": -5.019158706136862,
+   "fast": -6.602
+  },
+  "prb_mean_ns3": 0.179032077294671,
+  "wall_s": 9950.932903465999
+ },
+ "N47_K2_3_s99": {
+  "users": 1473,
+  "target_users": 12,
+  "not_connected": 90,
+  "no_service_target": {
+   "ns3": 0.25,
+   "fast": 0.3333333333333333
+  },
+  "no_service_all": {
+   "ns3": 0.22471147318397827,
+   "fast": 0.23625254582484725
+  },
+  "agree_all": 0.988458927359131,
+  "agree_target": 0.9166666666666666,
+  "target_on_uav_ns3": 7,
+  "target_on_uav_fast": 7,
+  "sinr_median_target": {
+   "ns3": -2.0610840530110206,
+   "fast": -2.2645
+  },
+  "prb_mean_ns3": 0.17114648148149725,
+  "wall_s": 8835.449483877
  }
 }

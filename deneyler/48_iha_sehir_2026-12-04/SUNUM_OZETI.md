@@ -1,6 +1,6 @@
 # Sunum özeti: İHA ile kesinti ve kalabalık desteği (Deney 47 kırsal, 48 şehir, 49 kalabalık)
 
-5 Aralık sabahı. Tek sayfa. Sayılar hızlı modelden; kırsal İHA sonuçları ns-3 ile de doğrulandı (aşağıda "Zayıf yanlar").
+5 Aralık sabahı. Tek sayfa. Sayılar hızlı modelden; kırsal İHA sonuçları ns-3 ile de doğrulandı (3 çekiliş) (aşağıda "Zayıf yanlar").
 
 ## Ne gösteriyoruz
 
@@ -61,8 +61,9 @@ Kimse servissiz kalmıyor ama hız düşüyor: kalabalık istediği verinin ×2'
 
 ## Zayıf yanlar (sorulursa)
 
-- Sayılar hızlı modelden. Kırsal İHA sonuçlarını ns-3 ile kontrol ettik (Deney 47, 6 koşu): 482'de servissiz %16 → 1 İHA %10 →
-  3 İHA %3,5 (hızlı model %19 / %14 / %3,5); 130'da %93 → %47 → %33 (hızlı %93 / %53 / %33). Kullanıcıların %98'inde karar aynı.
+- Sayılar hızlı modelden. Kırsal İHA sonuçlarını ns-3 ile kontrol ettik (Deney 47, 14 koşu, 3 çekiliş): 482'de servissiz
+  ortalama %15 → 3 İHA %3,2 (hızlı model %18 / %4,8); 130'da %74 → %33 (hızlı %77 / %36). Her koşuda kullanıcıların %98'inden
+  fazlasında karar aynı.
   Şehirde ve kalabalıkta ns-3 bu bilgisayarda çalışmıyor (bellek yetmiyor); oralar yalnız hızlı model.
 - İHA anteninin yönsüz (0 dBi) olduğunu ve İHA ile merkez arasındaki bağlantının sorunsuz olduğunu varsaydık.
 - Şehirdeki kesinti ve kalabalığın büyüklüğü gerçek değil, bizim kurduğumuz senaryolar (başlangıç noktaları gerçek veri). Balıkesir'de gerçek kesintiler çok küçük çaplıydı.
