@@ -80,3 +80,7 @@ Yan denemeler (hepsi bırakıldı, ana modelin yerine geçmedi): bina kaybı yok
 | Yollarda hareketli araçlar | 34 | 130 kapanınca il yolunun 6,6 km'si servissiz (mesafe düzeltmesiyle) | Düzeltmesiz yeniden yapılacak |
 | Gerçek 200 kesintisiyle karşılaştırma | 38 | Kullanıcıların ~%67'si en yakın 6 sahada; model ~%88 | Bilgi |
 | Kesinti türü (otomatik / elle) | 41 | 482 gerçek arıza, 130 yarım saatlik elle kapatma, 200 elle (depremden önce) | Bilgi |
+| İHA yer aramasında hedef: kapanan sahanın en güçlü sinyal verdiği bütün kullanıcılar (normalde servissiz olanlar dahil) | 47 | 130'da İHA'yı 5,8 km uzaktaki, zaten servissiz kullanıcılara götürdü (sonuç: `hizli47_eski_hedef.json`) | Bırakıldı: hedef artık normalde servis alanlar |
+| Şehir İHA aramasında yalnız servissizlere bakmak | 48 | Şehirde kesintide neredeyse herkes komşuya bağlanıyor; bütün noktalar eşit puan aldı, İHA rastgele yere gitti | Bırakıldı: artık veri ve dolu hücre de sayılıyor |
+| Şehir İHA aramasında en iyi 5 nokta, sonraki İHA'lar için 2 yükseklik | 48 | 15:30 / 8 sahada 2. İHA için iyi yeri kaçırdı (sonuç: `hizli48_ilk.json`) | Bırakıldı: 10 nokta, her İHA için 4 yükseklik |
+| Şehirde operatör verisiyle İHA araması, ölçü "İHA'ya geçen kişi sayısı" | 50 | 11 İHA'da veri %80; en kalabalık sahaların üstüne koymak %86 (kapasite sorununda kişi saymak yanlış ölçü) | Bilgi: şehirde operatör için en iyi kural kalabalık sahaların üstü |

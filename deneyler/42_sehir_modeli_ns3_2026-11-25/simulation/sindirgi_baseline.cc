@@ -7,6 +7,7 @@
 #include "spatial-field.h"
 #include "handover-support.h"
 #include "env-select-loss.h"
+#include "uav-support.h"
 #include "ns3/lte-chunk-processor.h"
 #include "ns3/spectrum-value.h"
 #include "ns3/spectrum-propagation-loss-model.h"
@@ -149,6 +150,7 @@ static void VoiceRx(uint32_t u, Ptr<const Packet> p, const Address&)
 static std::vector<uint32_t> gUeDlEarfcn; // experiment 14: optional per-UE camping carrier
 static std::vector<double> gEnbOrientation; // experiment 23: orientation (deg ccw from east) per eNB node
 static std::vector<double> gUeExtraLoss; // experiment 22: optional per-UE loss (dB) on all its links
+static std::vector<double> gUeUavU;      // experiment 47: optional per-UE uniform number for the UAV LoS state
 static std::vector<int> gUeUrban;        // experiment 42: optional per-UE environment, 1 = city (UMa), 0 = rural (RMa)
 static bool gUdpJitter = false;            // experiment 14: random UDP start offset within one interval
 
@@ -390,6 +392,8 @@ main(int argc, char* argv[])
     double shadowSpacing=120.0, losSpacing=60.0, handoverHysteresis=3.0, corrK0=0.0, corrK1=0.0;
     uint32_t handoverTttMs=256;
     std::string waypointFile, corrSitesFile;
+    std::string uavFile;                     // experiment 47: CSV x_m,y_m,z_m of UAV eNBs
+    double uavPower = 38.0, uavGain = 0.0;
     CommandLine cmd(__FILE__);
     cmd.AddValue("sites", "Prepared sites_local.csv", sitesFile);
     cmd.AddValue("output", "Output directory", output);
@@ -442,6 +446,9 @@ main(int argc, char* argv[])
     cmd.AddValue("udpJitter", "Start each UDP client at a random offset within its interval", gUdpJitter);
     double enbHeight=30.0; // experiment 42: tower height (old runs 30 m)
     cmd.AddValue("enbHeight", "Experiment 42: eNB antenna height, m", enbHeight);
+    cmd.AddValue("uavs", "Experiment 47: CSV x_m,y_m,z_m of UAV eNBs (isotropic, air-to-ground loss; needs pathloss env)", uavFile);
+    cmd.AddValue("uavPower", "Experiment 47: UAV eNB Tx power, dBm", uavPower);
+    cmd.AddValue("uavGain", "Experiment 47: UAV eNB isotropic antenna gain, dBi", uavGain);
     double sigmaUmaLos=7.0, sigmaUmaNlos=7.0, sigmaRmaLos=4.0, sigmaRmaNlos=8.0; // experiment 42, TR 38.901
     cmd.AddValue("sigmaUmaLos", "Experiment 42: city shadow std, LOS, dB", sigmaUmaLos);
     cmd.AddValue("sigmaUmaNlos", "Experiment 42: city shadow std, NLOS, dB", sigmaUmaNlos);
@@ -558,7 +565,20 @@ main(int argc, char* argv[])
         sectorTotal+=site.sectorCount*site.carriers.size();
         for (const auto& c : site.carriers) multiCarrier |= (c != "B3");
     }
-    enbNodes.Create(sectorTotal);
+    std::vector<Vector> uavPos;              // experiment 47
+    if (!uavFile.empty())
+    {
+        if (pathloss != "env") throw std::runtime_error("uavs needs pathloss env");
+        std::ifstream input(uavFile);
+        if (!input) throw std::runtime_error("Cannot open uavs");
+        std::string line; std::getline(input,line);
+        auto columns=Split(line);
+        std::unordered_map<std::string,size_t> ix;
+        for(size_t i=0;i<columns.size();++i) ix[columns[i]]=i;
+        while(std::getline(input,line))
+            if(!line.empty()) { auto r=Split(line); uavPos.emplace_back(std::stod(r.at(ix.at("x_m"))),std::stod(r.at(ix.at("y_m"))),std::stod(r.at(ix.at("z_m")))); }
+    }
+    enbNodes.Create(sectorTotal + uavPos.size());
     MobilityHelper mobility;
     mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
     mobility.Install(enbNodes);
@@ -599,6 +619,38 @@ main(int argc, char* argv[])
             }
         }
     }
+    for (size_t k = 0; k < uavPos.size(); ++k)  // experiment 47
+    {
+        lte->SetEnbDeviceAttribute("DlEarfcn", UintegerValue(dlEarfcn));
+        lte->SetEnbDeviceAttribute("UlEarfcn", UintegerValue(ulEarfcn));
+        lte->SetEnbDeviceAttribute("DlBandwidth", UintegerValue(100));
+        lte->SetEnbDeviceAttribute("UlBandwidth", UintegerValue(100));
+        lte->SetEnbAntennaModelType("ns3::IsotropicAntennaModel");
+        lte->SetEnbAntennaModelAttribute("Gain", DoubleValue(uavGain));
+        auto node = enbNodes.Get(enbIndex++);
+        node->GetObject<MobilityModel>()->SetPosition(uavPos[k]);
+        e47::Uavs().insert(PeekPointer(node->GetObject<MobilityModel>()));
+        gEnbOrientation.push_back(0.0);
+        auto devices = lte->InstallEnbDevice(NodeContainer(node));
+        enbDevices.Add(devices);
+        auto dev = devices.Get(0)->GetObject<LteEnbNetDevice>();
+        dev->GetPhy()->SetTxPower(uavPower);
+        const auto cell = dev->GetCellId();
+        gCellRb[cell] = 100;
+        sectors << cell << ",UAV_" << k << ",uav,0," << uavPos[k].x << ',' << uavPos[k].y << ',' << uavPos[k].z << ",0";
+        if (multiCarrier) sectors << ",B3," << dlEarfcn << ",100";
+        sectors << '\n';
+        if (antenna3gpp) lte->SetEnbAntennaModelAttribute("Gain", DoubleValue(15.0));
+        else
+        {
+            lte->SetEnbAntennaModelType("ns3::CosineAntennaModel");
+            lte->SetEnbAntennaModelAttribute("HorizontalBeamwidth", DoubleValue(beamwidth));
+            lte->SetEnbAntennaModelAttribute("VerticalBeamwidth", DoubleValue(360.0));
+            lte->SetEnbAntennaModelAttribute("MaxGain", DoubleValue(15.0));
+        }
+    }
+    if (!uavPos.empty())
+        std::cout << "UAV eNBs: " << uavPos.size() << ", " << uavPower << " dBm, " << uavGain << " dBi" << std::endl;
     sectors.close();
     lte->SetEnbDeviceAttribute("DlEarfcn", UintegerValue(dlEarfcn));
     lte->SetEnbDeviceAttribute("UlEarfcn", UintegerValue(ulEarfcn));
@@ -653,6 +705,8 @@ main(int argc, char* argv[])
                 std::stod(row.at(ix.at("y_m"))),std::stod(row.at(ix.at("z_m"))));
             if (ix.count("extra_loss_db"))
                 gUeExtraLoss.push_back(std::stod(row.at(ix.at("extra_loss_db"))));
+            if (ix.count("uav_u"))
+                gUeUavU.push_back(std::stod(row.at(ix.at("uav_u"))));
             if (ix.count("env"))
             {
                 const auto& v = row.at(ix.at("env"));
@@ -761,6 +815,12 @@ main(int argc, char* argv[])
         if (!spatialShadow || !spatialLos) throw std::runtime_error("pathloss env needs spatialShadow and spatialLos");
         for (uint32_t u = 0; u < ueCount; ++u)
             e34::UeUrban()[PeekPointer(ueNodes.Get(u)->GetObject<MobilityModel>())] = gUeUrban[u] != 0;
+    }
+    if (!gUeUavU.empty())                    // experiment 47
+    {
+        if (gUeUavU.size() != ueCount) throw std::runtime_error("uav_u count mismatch");
+        for (uint32_t u = 0; u < ueCount; ++u)
+            e47::UeU()[PeekPointer(ueNodes.Get(u)->GetObject<MobilityModel>())] = gUeUavU[u];
     }
     if (antenna3gpp && (maxAttenuation <= 0 || gEnbOrientation.size() != enbNodes.GetN()))
         throw std::runtime_error("Invalid 3GPP antenna parameters");

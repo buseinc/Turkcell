@@ -7,6 +7,7 @@
 #define EXPERIMENT42_ENV_SELECT_LOSS_H
 
 #include "spatial-field.h"
+#include "uav-support.h"
 
 #include "ns3/boolean.h"
 #include "ns3/double.h"
@@ -62,6 +63,13 @@ class EnvSelectLoss : public ns3::PropagationLossModel
     double DoCalcRxPower(double txPowerDbm, ns3::Ptr<ns3::MobilityModel> a,
                          ns3::Ptr<ns3::MobilityModel> b) const override
     {
+        if (e47::IsUav(ns3::PeekPointer(a)) || e47::IsUav(ns3::PeekPointer(b)))      // experiment 47
+        {
+            auto uav = e47::IsUav(ns3::PeekPointer(a)) ? a : b;
+            auto other = uav == a ? b : a;
+            return txPowerDbm - e47::AirToGroundLoss(m_frequency, uav->GetPosition(), other->GetPosition(),
+                                                     ns3::PeekPointer(other));
+        }
         const auto& env = e34::UeUrban();
         auto ue = a->GetPosition().z < b->GetPosition().z ? a : b;
         auto it = env.find(ns3::PeekPointer(ue));

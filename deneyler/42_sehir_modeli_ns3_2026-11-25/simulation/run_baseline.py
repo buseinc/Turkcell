@@ -66,6 +66,9 @@ def main():
     parser.add_argument('--shadow-spacing',type=float,default=120.0)  # experiment 34/42
     parser.add_argument('--los-spacing',type=float,default=60.0)
     parser.add_argument('--enb-height',type=float,default=30.0)  # experiment 42
+    parser.add_argument('--uavs',type=Path)  # experiment 47
+    parser.add_argument('--uav-power',type=float,default=38.0)
+    parser.add_argument('--uav-gain',type=float,default=0.0)
     parser.add_argument('--skip-build',action='store_true')
     args=parser.parse_args()
     if Path(args.name).is_absolute() or '..' in Path(args.name).parts:
@@ -75,7 +78,7 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     build=HERE/'build'
     build.mkdir(exist_ok=True)
-    source_hash=hashlib.sha256(b''.join(p.read_bytes() for p in [HERE/'sindirgi_baseline.cc', HERE/'building-vertical-model.h', HERE/'static-shadow-model.h', HERE/'build_private_lte.py', HERE/'spatial-field.h', HERE/'handover-support.h', HERE/'env-select-loss.h'])).hexdigest()
+    source_hash=hashlib.sha256(b''.join(p.read_bytes() for p in [HERE/'sindirgi_baseline.cc', HERE/'building-vertical-model.h', HERE/'static-shadow-model.h', HERE/'build_private_lte.py', HERE/'spatial-field.h', HERE/'handover-support.h', HERE/'env-select-loss.h', HERE/'uav-support.h'])).hexdigest()
     binary=build/'sindirgi_baseline'
     build_manifest=build/'source_manifest.json'
     if args.skip_build:
@@ -134,6 +137,7 @@ def main():
     if args.spatial_shadow:run.append('--spatialShadow=1')
     if args.spatial_los:run.append('--spatialLos=1')
     run += ['--shadowSpacing='+repr(args.shadow_spacing),'--losSpacing='+repr(args.los_spacing),'--enbHeight='+repr(args.enb_height)]
+    if args.uavs:run += ['--uavs='+str(args.uavs.resolve()),'--uavPower='+repr(args.uav_power),'--uavGain='+repr(args.uav_gain)]  # experiment 47
     if args.handover:run.append('--handover=1')
     if args.waypoints:run.append('--waypoints='+str(args.waypoints.resolve()))
     if args.corr_sites:run += ['--corrSites='+str(args.corr_sites.resolve()),'--corrK0='+repr(args.corr_k0),'--corrK1='+repr(args.corr_k1)]

@@ -1,0 +1,1011 @@
+{
+ "source": "hizli48.json",
+ "en_kalabalik_K4": {
+  "0": {
+   "ayni": {
+    "no_service_users": 0.058,
+    "no_service_affected": 0.0077,
+    "data_all": 0.9935,
+    "data_affected": 0.9425,
+    "full_cells": 2.0,
+    "affected_users": 523.6667
+   },
+   "ayri": {
+    "no_service_users": 0.058,
+    "no_service_affected": 0.0077,
+    "data_all": 0.9935,
+    "data_affected": 0.9425,
+    "full_cells": 2.0,
+    "affected_users": 523.6667
+   }
+  },
+  "1": {
+   "ayni": {
+    "no_service_users": 0.0577,
+    "no_service_affected": 0.0077,
+    "data_all": 0.9969,
+    "data_affected": 0.9719,
+    "full_cells": 1.3333,
+    "affected_users": 523.6667,
+    "users_on_uav": 123.3333,
+    "uav_prb_max": 0.9177,
+    "uav_demand_max": 0.9397
+   },
+   "ayri": {
+    "no_service_users": 0.0572,
+    "no_service_affected": 0.0077,
+    "data_all": 0.998,
+    "data_affected": 0.9779,
+    "full_cells": 0.3333,
+    "affected_users": 523.6667,
+    "users_on_uav": 123.3333,
+    "uav_prb_max": 0.3626,
+    "uav_demand_max": 0.3626
+   }
+  },
+  "2": {
+   "ayni": {
+    "no_service_users": 0.058,
+    "no_service_affected": 0.0076,
+    "data_all": 0.9979,
+    "data_affected": 0.9808,
+    "full_cells": 0.3333,
+    "affected_users": 523.6667,
+    "users_on_uav": 194.0,
+    "uav_prb_max": 0.8549,
+    "uav_demand_max": 0.8609
+   },
+   "ayri": {
+    "no_service_users": 0.0571,
+    "no_service_affected": 0.0076,
+    "data_all": 0.9985,
+    "data_affected": 0.9808,
+    "full_cells": 0.0,
+    "affected_users": 523.6667,
+    "users_on_uav": 194.0,
+    "uav_prb_max": 0.4699,
+    "uav_demand_max": 0.4699
+   }
+  },
+  "3": {
+   "ayni": {
+    "no_service_users": 0.0582,
+    "no_service_affected": 0.0063,
+    "data_all": 0.9981,
+    "data_affected": 0.9852,
+    "full_cells": 0.0,
+    "affected_users": 523.6667,
+    "users_on_uav": 205.0,
+    "uav_prb_max": 0.8429,
+    "uav_demand_max": 0.8605
+   },
+   "ayri": {
+    "no_service_users": 0.0567,
+    "no_service_affected": 0.0051,
+    "data_all": 0.9989,
+    "data_affected": 0.986,
+    "full_cells": 0.0,
+    "affected_users": 523.6667,
+    "users_on_uav": 205.0,
+    "uav_prb_max": 0.4547,
+    "uav_demand_max": 0.4547
+   }
+  },
+  "4": {
+   "ayni": {
+    "no_service_users": 0.0579,
+    "no_service_affected": 0.0051,
+    "data_all": 0.998,
+    "data_affected": 0.9868,
+    "full_cells": 0.0,
+    "affected_users": 523.6667,
+    "users_on_uav": 219.6667,
+    "uav_prb_max": 0.8331,
+    "uav_demand_max": 0.8405
+   },
+   "ayri": {
+    "no_service_users": 0.0561,
+    "no_service_affected": 0.0044,
+    "data_all": 0.999,
+    "data_affected": 0.9874,
+    "full_cells": 0.0,
+    "affected_users": 523.6667,
+    "users_on_uav": 219.6667,
+    "uav_prb_max": 0.4464,
+    "uav_demand_max": 0.4464
+   }
+  },
+  "5": {
+   "ayni": {
+    "no_service_users": 0.0581,
+    "no_service_affected": 0.0044,
+    "data_all": 0.9976,
+    "data_affected": 0.9874,
+    "full_cells": 0.0,
+    "affected_users": 523.6667,
+    "users_on_uav": 231.6667,
+    "uav_prb_max": 0.8299,
+    "uav_demand_max": 0.837
+   },
+   "ayri": {
+    "no_service_users": 0.0559,
+    "no_service_affected": 0.005,
+    "data_all": 0.999,
+    "data_affected": 0.9871,
+    "full_cells": 0.0,
+    "affected_users": 523.6667,
+    "users_on_uav": 231.6667,
+    "uav_prb_max": 0.4436,
+    "uav_demand_max": 0.4436
+   }
+  }
+ },
+ "en_kalabalik_K8": {
+  "0": {
+   "ayni": {
+    "no_service_users": 0.0601,
+    "no_service_affected": 0.0245,
+    "data_all": 0.9606,
+    "data_affected": 0.7664,
+    "full_cells": 5.3333,
+    "affected_users": 924.0
+   },
+   "ayri": {
+    "no_service_users": 0.0601,
+    "no_service_affected": 0.0245,
+    "data_all": 0.9606,
+    "data_affected": 0.7664,
+    "full_cells": 5.3333,
+    "affected_users": 924.0
+   }
+  },
+  "1": {
+   "ayni": {
+    "no_service_users": 0.0585,
+    "no_service_affected": 0.0155,
+    "data_all": 0.9655,
+    "data_affected": 0.7885,
+    "full_cells": 4.0,
+    "affected_users": 924.0,
+    "users_on_uav": 239.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.8533
+   },
+   "ayri": {
+    "no_service_users": 0.0576,
+    "no_service_affected": 0.0141,
+    "data_all": 0.9859,
+    "data_affected": 0.9152,
+    "full_cells": 3.3333,
+    "affected_users": 924.0,
+    "users_on_uav": 239.6667,
+    "uav_prb_max": 0.9106,
+    "uav_demand_max": 0.9127
+   }
+  },
+  "2": {
+   "ayni": {
+    "no_service_users": 0.0588,
+    "no_service_affected": 0.0148,
+    "data_all": 0.9744,
+    "data_affected": 0.8409,
+    "full_cells": 4.6667,
+    "affected_users": 924.0,
+    "users_on_uav": 329.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.5532
+   },
+   "ayri": {
+    "no_service_users": 0.0573,
+    "no_service_affected": 0.0116,
+    "data_all": 0.9959,
+    "data_affected": 0.9727,
+    "full_cells": 2.0,
+    "affected_users": 924.0,
+    "users_on_uav": 329.6667,
+    "uav_prb_max": 0.9153,
+    "uav_demand_max": 0.9409
+   }
+  },
+  "3": {
+   "ayni": {
+    "no_service_users": 0.059,
+    "no_service_affected": 0.0141,
+    "data_all": 0.9804,
+    "data_affected": 0.8782,
+    "full_cells": 4.3333,
+    "affected_users": 924.0,
+    "users_on_uav": 358.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.3696
+   },
+   "ayri": {
+    "no_service_users": 0.0575,
+    "no_service_affected": 0.0112,
+    "data_all": 0.997,
+    "data_affected": 0.9797,
+    "full_cells": 1.3333,
+    "affected_users": 924.0,
+    "users_on_uav": 358.6667,
+    "uav_prb_max": 0.8836,
+    "uav_demand_max": 0.8836
+   }
+  }
+ },
+ "en_kalabalik_K16": {
+  "0": {
+   "ayni": {
+    "no_service_users": 0.0914,
+    "no_service_affected": 0.1517,
+    "data_all": 0.8947,
+    "data_affected": 0.567,
+    "full_cells": 10.3333,
+    "affected_users": 1486.0
+   },
+   "ayri": {
+    "no_service_users": 0.0914,
+    "no_service_affected": 0.1517,
+    "data_all": 0.8947,
+    "data_affected": 0.567,
+    "full_cells": 10.3333,
+    "affected_users": 1486.0
+   }
+  },
+  "1": {
+   "ayni": {
+    "no_service_users": 0.0757,
+    "no_service_affected": 0.0862,
+    "data_all": 0.9053,
+    "data_affected": 0.5945,
+    "full_cells": 8.3333,
+    "affected_users": 1486.0,
+    "users_on_uav": 471.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 4.1224
+   },
+   "ayri": {
+    "no_service_users": 0.0724,
+    "no_service_affected": 0.0743,
+    "data_all": 0.9177,
+    "data_affected": 0.6457,
+    "full_cells": 8.6667,
+    "affected_users": 1486.0,
+    "users_on_uav": 471.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.878
+   }
+  },
+  "2": {
+   "ayni": {
+    "no_service_users": 0.0722,
+    "no_service_affected": 0.0703,
+    "data_all": 0.9095,
+    "data_affected": 0.608,
+    "full_cells": 7.6667,
+    "affected_users": 1486.0,
+    "users_on_uav": 573.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 3.4714
+   },
+   "ayri": {
+    "no_service_users": 0.0683,
+    "no_service_affected": 0.0568,
+    "data_all": 0.9254,
+    "data_affected": 0.6729,
+    "full_cells": 7.0,
+    "affected_users": 1486.0,
+    "users_on_uav": 573.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.6138
+   }
+  },
+  "3": {
+   "ayni": {
+    "no_service_users": 0.0697,
+    "no_service_affected": 0.0601,
+    "data_all": 0.9183,
+    "data_affected": 0.6415,
+    "full_cells": 8.3333,
+    "affected_users": 1486.0,
+    "users_on_uav": 640.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.9629
+   },
+   "ayri": {
+    "no_service_users": 0.0655,
+    "no_service_affected": 0.0447,
+    "data_all": 0.9332,
+    "data_affected": 0.7019,
+    "full_cells": 7.0,
+    "affected_users": 1486.0,
+    "users_on_uav": 640.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.4841
+   }
+  },
+  "4": {
+   "ayni": {
+    "no_service_users": 0.0695,
+    "no_service_affected": 0.0563,
+    "data_all": 0.9203,
+    "data_affected": 0.6502,
+    "full_cells": 9.0,
+    "affected_users": 1486.0,
+    "users_on_uav": 699.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.7955
+   },
+   "ayri": {
+    "no_service_users": 0.0647,
+    "no_service_affected": 0.0409,
+    "data_all": 0.9347,
+    "data_affected": 0.7082,
+    "full_cells": 6.6667,
+    "affected_users": 1486.0,
+    "users_on_uav": 699.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.4284
+   }
+  },
+  "5": {
+   "ayni": {
+    "no_service_users": 0.0687,
+    "no_service_affected": 0.0507,
+    "data_all": 0.9256,
+    "data_affected": 0.6731,
+    "full_cells": 9.3333,
+    "affected_users": 1486.0,
+    "users_on_uav": 738.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.7308
+   },
+   "ayri": {
+    "no_service_users": 0.064,
+    "no_service_affected": 0.037,
+    "data_all": 0.9407,
+    "data_affected": 0.734,
+    "full_cells": 6.3333,
+    "affected_users": 1486.0,
+    "users_on_uav": 738.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.3192
+   }
+  },
+  "6": {
+   "ayni": {
+    "no_service_users": 0.0687,
+    "no_service_affected": 0.0469,
+    "data_all": 0.935,
+    "data_affected": 0.7157,
+    "full_cells": 10.3333,
+    "affected_users": 1486.0,
+    "users_on_uav": 758.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.7493
+   },
+   "ayri": {
+    "no_service_users": 0.0636,
+    "no_service_affected": 0.033,
+    "data_all": 0.9503,
+    "data_affected": 0.7771,
+    "full_cells": 6.6667,
+    "affected_users": 1486.0,
+    "users_on_uav": 758.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.3373
+   }
+  },
+  "7": {
+   "ayni": {
+    "no_service_users": 0.0691,
+    "no_service_affected": 0.046,
+    "data_all": 0.9422,
+    "data_affected": 0.7501,
+    "full_cells": 10.0,
+    "affected_users": 1486.0,
+    "users_on_uav": 782.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.6939
+   },
+   "ayri": {
+    "no_service_users": 0.0636,
+    "no_service_affected": 0.0308,
+    "data_all": 0.9577,
+    "data_affected": 0.8122,
+    "full_cells": 6.3333,
+    "affected_users": 1486.0,
+    "users_on_uav": 782.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.2934
+   }
+  },
+  "8": {
+   "ayni": {
+    "no_service_users": 0.0689,
+    "no_service_affected": 0.0431,
+    "data_all": 0.9449,
+    "data_affected": 0.7641,
+    "full_cells": 9.6667,
+    "affected_users": 1486.0,
+    "users_on_uav": 811.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.6107
+   },
+   "ayri": {
+    "no_service_users": 0.0627,
+    "no_service_affected": 0.0272,
+    "data_all": 0.9602,
+    "data_affected": 0.8232,
+    "full_cells": 6.0,
+    "affected_users": 1486.0,
+    "users_on_uav": 811.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.2997
+   }
+  },
+  "9": {
+   "ayni": {
+    "no_service_users": 0.0687,
+    "no_service_affected": 0.0408,
+    "data_all": 0.9519,
+    "data_affected": 0.7972,
+    "full_cells": 9.0,
+    "affected_users": 1486.0,
+    "users_on_uav": 838.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.4176
+   },
+   "ayri": {
+    "no_service_users": 0.0625,
+    "no_service_affected": 0.0265,
+    "data_all": 0.9661,
+    "data_affected": 0.8501,
+    "full_cells": 6.0,
+    "affected_users": 1486.0,
+    "users_on_uav": 838.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.1958
+   }
+  }
+ },
+ "kapasite_zirvesi_K4": {
+  "0": {
+   "ayni": {
+    "no_service_users": 0.0628,
+    "no_service_affected": 0.0261,
+    "data_all": 0.9954,
+    "data_affected": 0.9781,
+    "full_cells": 0.3333,
+    "affected_users": 208.0
+   },
+   "ayri": {
+    "no_service_users": 0.0628,
+    "no_service_affected": 0.0261,
+    "data_all": 0.9954,
+    "data_affected": 0.9781,
+    "full_cells": 0.3333,
+    "affected_users": 208.0
+   }
+  },
+  "1": {
+   "ayni": {
+    "no_service_users": 0.0621,
+    "no_service_affected": 0.0194,
+    "data_all": 0.9953,
+    "data_affected": 0.9828,
+    "full_cells": 0.3333,
+    "affected_users": 208.0,
+    "users_on_uav": 48.3333,
+    "uav_prb_max": 0.5745,
+    "uav_demand_max": 0.5747
+   },
+   "ayri": {
+    "no_service_users": 0.0614,
+    "no_service_affected": 0.0194,
+    "data_all": 0.9957,
+    "data_affected": 0.9828,
+    "full_cells": 0.3333,
+    "affected_users": 208.0,
+    "users_on_uav": 48.3333,
+    "uav_prb_max": 0.2633,
+    "uav_demand_max": 0.2633
+   }
+  },
+  "2": {
+   "ayni": {
+    "no_service_users": 0.0624,
+    "no_service_affected": 0.0161,
+    "data_all": 0.9947,
+    "data_affected": 0.9873,
+    "full_cells": 0.3333,
+    "affected_users": 208.0,
+    "users_on_uav": 58.0,
+    "uav_prb_max": 0.5004,
+    "uav_demand_max": 0.4894
+   },
+   "ayri": {
+    "no_service_users": 0.061,
+    "no_service_affected": 0.0161,
+    "data_all": 0.9959,
+    "data_affected": 0.9873,
+    "full_cells": 0.3333,
+    "affected_users": 208.0,
+    "users_on_uav": 58.0,
+    "uav_prb_max": 0.2429,
+    "uav_demand_max": 0.2429
+   }
+  },
+  "3": {
+   "ayni": {
+    "no_service_users": 0.0619,
+    "no_service_affected": 0.0146,
+    "data_all": 0.9984,
+    "data_affected": 0.9875,
+    "full_cells": 0.0,
+    "affected_users": 208.0,
+    "users_on_uav": 106.3333,
+    "uav_prb_max": 0.5111,
+    "uav_demand_max": 0.5142
+   },
+   "ayri": {
+    "no_service_users": 0.06,
+    "no_service_affected": 0.0146,
+    "data_all": 0.9961,
+    "data_affected": 0.9875,
+    "full_cells": 0.3333,
+    "affected_users": 208.0,
+    "users_on_uav": 106.3333,
+    "uav_prb_max": 0.2457,
+    "uav_demand_max": 0.2457
+   }
+  },
+  "4": {
+   "ayni": {
+    "no_service_users": 0.0613,
+    "no_service_affected": 0.013,
+    "data_all": 0.9984,
+    "data_affected": 0.9877,
+    "full_cells": 0.0,
+    "affected_users": 208.0,
+    "users_on_uav": 123.6667,
+    "uav_prb_max": 0.5208,
+    "uav_demand_max": 0.52
+   },
+   "ayri": {
+    "no_service_users": 0.059,
+    "no_service_affected": 0.013,
+    "data_all": 0.9962,
+    "data_affected": 0.9877,
+    "full_cells": 0.3333,
+    "affected_users": 208.0,
+    "users_on_uav": 123.6667,
+    "uav_prb_max": 0.2376,
+    "uav_demand_max": 0.2373
+   }
+  },
+  "5": {
+   "ayni": {
+    "no_service_users": 0.0617,
+    "no_service_affected": 0.0114,
+    "data_all": 0.9981,
+    "data_affected": 0.9879,
+    "full_cells": 0.0,
+    "affected_users": 208.0,
+    "users_on_uav": 129.0,
+    "uav_prb_max": 0.5158,
+    "uav_demand_max": 0.5196
+   },
+   "ayri": {
+    "no_service_users": 0.059,
+    "no_service_affected": 0.0114,
+    "data_all": 0.9962,
+    "data_affected": 0.9879,
+    "full_cells": 0.3333,
+    "affected_users": 208.0,
+    "users_on_uav": 129.0,
+    "uav_prb_max": 0.238,
+    "uav_demand_max": 0.238
+   }
+  }
+ },
+ "kapasite_zirvesi_K8": {
+  "0": {
+   "ayni": {
+    "no_service_users": 0.0642,
+    "no_service_affected": 0.0393,
+    "data_all": 0.9866,
+    "data_affected": 0.9015,
+    "full_cells": 4.0,
+    "affected_users": 425.0
+   },
+   "ayri": {
+    "no_service_users": 0.0642,
+    "no_service_affected": 0.0393,
+    "data_all": 0.9866,
+    "data_affected": 0.9015,
+    "full_cells": 4.0,
+    "affected_users": 425.0
+   }
+  },
+  "1": {
+   "ayni": {
+    "no_service_users": 0.0629,
+    "no_service_affected": 0.0291,
+    "data_all": 0.9914,
+    "data_affected": 0.9442,
+    "full_cells": 2.6667,
+    "affected_users": 425.0,
+    "users_on_uav": 95.6667,
+    "uav_prb_max": 0.9722,
+    "uav_demand_max": 1.1063
+   },
+   "ayri": {
+    "no_service_users": 0.0621,
+    "no_service_affected": 0.0268,
+    "data_all": 0.9951,
+    "data_affected": 0.9791,
+    "full_cells": 1.0,
+    "affected_users": 425.0,
+    "users_on_uav": 95.6667,
+    "uav_prb_max": 0.5613,
+    "uav_demand_max": 0.5613
+   }
+  },
+  "2": {
+   "ayni": {
+    "no_service_users": 0.0634,
+    "no_service_affected": 0.0268,
+    "data_all": 0.9929,
+    "data_affected": 0.9624,
+    "full_cells": 2.3333,
+    "affected_users": 425.0,
+    "users_on_uav": 117.6667,
+    "uav_prb_max": 0.9389,
+    "uav_demand_max": 0.9979
+   },
+   "ayri": {
+    "no_service_users": 0.0619,
+    "no_service_affected": 0.0237,
+    "data_all": 0.9953,
+    "data_affected": 0.9812,
+    "full_cells": 0.6667,
+    "affected_users": 425.0,
+    "users_on_uav": 117.6667,
+    "uav_prb_max": 0.5648,
+    "uav_demand_max": 0.5648
+   }
+  },
+  "3": {
+   "ayni": {
+    "no_service_users": 0.0632,
+    "no_service_affected": 0.0213,
+    "data_all": 0.9934,
+    "data_affected": 0.9726,
+    "full_cells": 1.3333,
+    "affected_users": 425.0,
+    "users_on_uav": 127.6667,
+    "uav_prb_max": 0.9073,
+    "uav_demand_max": 0.9574
+   },
+   "ayri": {
+    "no_service_users": 0.0616,
+    "no_service_affected": 0.0198,
+    "data_all": 0.9956,
+    "data_affected": 0.9846,
+    "full_cells": 0.3333,
+    "affected_users": 425.0,
+    "users_on_uav": 127.6667,
+    "uav_prb_max": 0.5557,
+    "uav_demand_max": 0.5557
+   }
+  },
+  "4": {
+   "ayni": {
+    "no_service_users": 0.0638,
+    "no_service_affected": 0.0213,
+    "data_all": 0.994,
+    "data_affected": 0.983,
+    "full_cells": 1.3333,
+    "affected_users": 425.0,
+    "users_on_uav": 155.3333,
+    "uav_prb_max": 0.8672,
+    "uav_demand_max": 0.8758
+   },
+   "ayri": {
+    "no_service_users": 0.0617,
+    "no_service_affected": 0.019,
+    "data_all": 0.9954,
+    "data_affected": 0.9851,
+    "full_cells": 0.3333,
+    "affected_users": 425.0,
+    "users_on_uav": 155.3333,
+    "uav_prb_max": 0.5625,
+    "uav_demand_max": 0.5644
+   }
+  }
+ },
+ "kapasite_zirvesi_K16": {
+  "0": {
+   "ayni": {
+    "no_service_users": 0.0854,
+    "no_service_affected": 0.1426,
+    "data_all": 0.9166,
+    "data_affected": 0.604,
+    "full_cells": 11.0,
+    "affected_users": 896.6667
+   },
+   "ayri": {
+    "no_service_users": 0.0854,
+    "no_service_affected": 0.1426,
+    "data_all": 0.9166,
+    "data_affected": 0.604,
+    "full_cells": 11.0,
+    "affected_users": 896.6667
+   }
+  },
+  "1": {
+   "ayni": {
+    "no_service_users": 0.0771,
+    "no_service_affected": 0.0999,
+    "data_all": 0.9257,
+    "data_affected": 0.6343,
+    "full_cells": 11.0,
+    "affected_users": 896.6667,
+    "users_on_uav": 193.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.9045
+   },
+   "ayri": {
+    "no_service_users": 0.0742,
+    "no_service_affected": 0.0884,
+    "data_all": 0.9382,
+    "data_affected": 0.6991,
+    "full_cells": 11.0,
+    "affected_users": 896.6667,
+    "users_on_uav": 193.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.765
+   }
+  },
+  "2": {
+   "ayni": {
+    "no_service_users": 0.0749,
+    "no_service_affected": 0.0872,
+    "data_all": 0.9341,
+    "data_affected": 0.6686,
+    "full_cells": 10.3333,
+    "affected_users": 896.6667,
+    "users_on_uav": 273.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.7336
+   },
+   "ayri": {
+    "no_service_users": 0.0708,
+    "no_service_affected": 0.0698,
+    "data_all": 0.9452,
+    "data_affected": 0.7276,
+    "full_cells": 8.6667,
+    "affected_users": 896.6667,
+    "users_on_uav": 273.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.0326
+   }
+  },
+  "3": {
+   "ayni": {
+    "no_service_users": 0.0732,
+    "no_service_affected": 0.0758,
+    "data_all": 0.9383,
+    "data_affected": 0.6925,
+    "full_cells": 9.6667,
+    "affected_users": 896.6667,
+    "users_on_uav": 335.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.4259
+   },
+   "ayri": {
+    "no_service_users": 0.0684,
+    "no_service_affected": 0.0576,
+    "data_all": 0.9509,
+    "data_affected": 0.7566,
+    "full_cells": 8.3333,
+    "affected_users": 896.6667,
+    "users_on_uav": 335.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 2.0373
+   }
+  },
+  "4": {
+   "ayni": {
+    "no_service_users": 0.0717,
+    "no_service_affected": 0.0647,
+    "data_all": 0.943,
+    "data_affected": 0.7163,
+    "full_cells": 10.0,
+    "affected_users": 896.6667,
+    "users_on_uav": 377.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.991
+   },
+   "ayri": {
+    "no_service_users": 0.0662,
+    "no_service_affected": 0.0453,
+    "data_all": 0.959,
+    "data_affected": 0.7943,
+    "full_cells": 8.3333,
+    "affected_users": 896.6667,
+    "users_on_uav": 377.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.8243
+   }
+  },
+  "5": {
+   "ayni": {
+    "no_service_users": 0.0721,
+    "no_service_affected": 0.062,
+    "data_all": 0.9499,
+    "data_affected": 0.7497,
+    "full_cells": 10.3333,
+    "affected_users": 896.6667,
+    "users_on_uav": 409.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.9369
+   },
+   "ayri": {
+    "no_service_users": 0.0657,
+    "no_service_affected": 0.0402,
+    "data_all": 0.9649,
+    "data_affected": 0.8232,
+    "full_cells": 8.3333,
+    "affected_users": 896.6667,
+    "users_on_uav": 409.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.7395
+   }
+  },
+  "6": {
+   "ayni": {
+    "no_service_users": 0.0721,
+    "no_service_affected": 0.0583,
+    "data_all": 0.9591,
+    "data_affected": 0.782,
+    "full_cells": 10.0,
+    "affected_users": 896.6667,
+    "users_on_uav": 433.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.7769
+   },
+   "ayri": {
+    "no_service_users": 0.0652,
+    "no_service_affected": 0.0365,
+    "data_all": 0.9718,
+    "data_affected": 0.8625,
+    "full_cells": 7.6667,
+    "affected_users": 896.6667,
+    "users_on_uav": 433.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.5095
+   }
+  },
+  "7": {
+   "ayni": {
+    "no_service_users": 0.0719,
+    "no_service_affected": 0.0535,
+    "data_all": 0.965,
+    "data_affected": 0.8162,
+    "full_cells": 9.6667,
+    "affected_users": 896.6667,
+    "users_on_uav": 448.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.6054
+   },
+   "ayri": {
+    "no_service_users": 0.0644,
+    "no_service_affected": 0.0316,
+    "data_all": 0.9773,
+    "data_affected": 0.8939,
+    "full_cells": 7.3333,
+    "affected_users": 896.6667,
+    "users_on_uav": 448.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.3554
+   }
+  },
+  "8": {
+   "ayni": {
+    "no_service_users": 0.0717,
+    "no_service_affected": 0.0498,
+    "data_all": 0.9711,
+    "data_affected": 0.8453,
+    "full_cells": 10.0,
+    "affected_users": 896.6667,
+    "users_on_uav": 507.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.5678
+   },
+   "ayri": {
+    "no_service_users": 0.0643,
+    "no_service_affected": 0.029,
+    "data_all": 0.9832,
+    "data_affected": 0.9202,
+    "full_cells": 5.3333,
+    "affected_users": 896.6667,
+    "users_on_uav": 507.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.358
+   }
+  },
+  "9": {
+   "ayni": {
+    "no_service_users": 0.0714,
+    "no_service_affected": 0.0461,
+    "data_all": 0.9761,
+    "data_affected": 0.8757,
+    "full_cells": 9.6667,
+    "affected_users": 896.6667,
+    "users_on_uav": 514.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.5508
+   },
+   "ayri": {
+    "no_service_users": 0.0643,
+    "no_service_affected": 0.0287,
+    "data_all": 0.9861,
+    "data_affected": 0.9375,
+    "full_cells": 4.3333,
+    "affected_users": 896.6667,
+    "users_on_uav": 514.3333,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.3475
+   }
+  },
+  "10": {
+   "ayni": {
+    "no_service_users": 0.0721,
+    "no_service_affected": 0.0457,
+    "data_all": 0.9747,
+    "data_affected": 0.8724,
+    "full_cells": 9.6667,
+    "affected_users": 896.6667,
+    "users_on_uav": 520.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.477
+   },
+   "ayri": {
+    "no_service_users": 0.0647,
+    "no_service_affected": 0.0287,
+    "data_all": 0.9864,
+    "data_affected": 0.9388,
+    "full_cells": 5.0,
+    "affected_users": 896.6667,
+    "users_on_uav": 520.6667,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.3699
+   }
+  },
+  "11": {
+   "ayni": {
+    "no_service_users": 0.0726,
+    "no_service_affected": 0.0446,
+    "data_all": 0.9784,
+    "data_affected": 0.8997,
+    "full_cells": 8.0,
+    "affected_users": 896.6667,
+    "users_on_uav": 528.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.4557
+   },
+   "ayri": {
+    "no_service_users": 0.0647,
+    "no_service_affected": 0.0283,
+    "data_all": 0.9893,
+    "data_affected": 0.9569,
+    "full_cells": 4.0,
+    "affected_users": 896.6667,
+    "users_on_uav": 528.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.2558
+   }
+  }
+ }
+}

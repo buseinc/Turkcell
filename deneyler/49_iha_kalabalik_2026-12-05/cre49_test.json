@@ -1,0 +1,236 @@
+{
+ "source": "hizli49_test.json",
+ "biases_db": [
+  0,
+  6,
+  9
+ ],
+ "F15": {
+  "1": {
+   "ayni_0": {
+    "no_service_users": 0.06,
+    "no_service_affected": 0.0,
+    "data_all": 0.9983,
+    "data_affected": 0.9762,
+    "full_cells": 1.0,
+    "affected_users": 165.0,
+    "site_demand_max": 1.0696,
+    "users_on_uav": 19.0,
+    "uav_prb_max": 0.278,
+    "uav_demand_max": 0.278
+   },
+   "ayni_6": {
+    "no_service_users": 0.0606,
+    "no_service_affected": 0.0,
+    "data_all": 0.9974,
+    "data_affected": 0.9785,
+    "full_cells": 1.0,
+    "affected_users": 165.0,
+    "site_demand_max": 1.0626,
+    "users_on_uav": 41.0,
+    "uav_prb_max": 0.5171,
+    "uav_demand_max": 0.5171
+   },
+   "ayni_9": {
+    "no_service_users": 0.062,
+    "no_service_affected": 0.0303,
+    "data_all": 0.9952,
+    "data_affected": 0.9519,
+    "full_cells": 1.0,
+    "affected_users": 165.0,
+    "site_demand_max": 1.0591,
+    "users_on_uav": 74.0,
+    "uav_prb_max": 0.5918,
+    "uav_demand_max": 0.5918
+   },
+   "ayri_0": {
+    "no_service_users": 0.0593,
+    "no_service_affected": 0.0,
+    "data_all": 0.9987,
+    "data_affected": 0.9785,
+    "full_cells": 1.0,
+    "affected_users": 165.0,
+    "site_demand_max": 1.0626,
+    "users_on_uav": 19.0,
+    "uav_prb_max": 0.0771,
+    "uav_demand_max": 0.0771
+   },
+   "ayri_6": {
+    "no_service_users": 0.0595,
+    "no_service_affected": 0.0,
+    "data_all": 0.9981,
+    "data_affected": 0.9785,
+    "full_cells": 1.0,
+    "affected_users": 165.0,
+    "site_demand_max": 1.0626,
+    "users_on_uav": 41.0,
+    "uav_prb_max": 0.2671,
+    "uav_demand_max": 0.2671
+   },
+   "ayri_9": {
+    "no_service_users": 0.0597,
+    "no_service_affected": 0.0,
+    "data_all": 0.9977,
+    "data_affected": 0.9796,
+    "full_cells": 1.0,
+    "affected_users": 165.0,
+    "site_demand_max": 1.0591,
+    "users_on_uav": 74.0,
+    "uav_prb_max": 0.4866,
+    "uav_demand_max": 0.4866
+   }
+  }
+ },
+ "F2": {
+  "1": {
+   "ayni_0": {
+    "no_service_users": 0.0597,
+    "no_service_affected": 0.0,
+    "data_all": 0.9837,
+    "data_affected": 0.7739,
+    "full_cells": 3.0,
+    "affected_users": 220.0,
+    "site_demand_max": 1.4168,
+    "users_on_uav": 23.0,
+    "uav_prb_max": 0.3645,
+    "uav_demand_max": 0.3645
+   },
+   "ayni_6": {
+    "no_service_users": 0.0607,
+    "no_service_affected": 0.0,
+    "data_all": 0.9828,
+    "data_affected": 0.7739,
+    "full_cells": 3.0,
+    "affected_users": 220.0,
+    "site_demand_max": 1.4168,
+    "users_on_uav": 54.0,
+    "uav_prb_max": 0.4906,
+    "uav_demand_max": 0.5011
+   },
+   "ayni_9": {
+    "no_service_users": 0.0621,
+    "no_service_affected": 0.0,
+    "data_all": 0.981,
+    "data_affected": 0.7776,
+    "full_cells": 3.0,
+    "affected_users": 220.0,
+    "site_demand_max": 1.3957,
+    "users_on_uav": 83.0,
+    "uav_prb_max": 0.4866,
+    "uav_demand_max": 0.4958
+   },
+   "ayri_0": {
+    "no_service_users": 0.0588,
+    "no_service_affected": 0.0,
+    "data_all": 0.9842,
+    "data_affected": 0.7739,
+    "full_cells": 3.0,
+    "affected_users": 220.0,
+    "site_demand_max": 1.4168,
+    "users_on_uav": 23.0,
+    "uav_prb_max": 0.1399,
+    "uav_demand_max": 0.1399
+   },
+   "ayri_6": {
+    "no_service_users": 0.0584,
+    "no_service_affected": 0.0,
+    "data_all": 0.9844,
+    "data_affected": 0.7765,
+    "full_cells": 3.0,
+    "affected_users": 220.0,
+    "site_demand_max": 1.4097,
+    "users_on_uav": 54.0,
+    "uav_prb_max": 0.4427,
+    "uav_demand_max": 0.4427
+   },
+   "ayri_9": {
+    "no_service_users": 0.059,
+    "no_service_affected": 0.0,
+    "data_all": 0.9834,
+    "data_affected": 0.779,
+    "full_cells": 3.0,
+    "affected_users": 220.0,
+    "site_demand_max": 1.3957,
+    "users_on_uav": 83.0,
+    "uav_prb_max": 0.557,
+    "uav_demand_max": 0.557
+   }
+  }
+ },
+ "F3": {
+  "1": {
+   "ayni_0": {
+    "no_service_users": 0.0593,
+    "no_service_affected": 0.0,
+    "data_all": 0.9525,
+    "data_affected": 0.5367,
+    "full_cells": 3.0,
+    "affected_users": 330.0,
+    "site_demand_max": 2.1251,
+    "users_on_uav": 35.0,
+    "uav_prb_max": 0.7239,
+    "uav_demand_max": 0.7239
+   },
+   "ayni_6": {
+    "no_service_users": 0.0595,
+    "no_service_affected": 0.0,
+    "data_all": 0.951,
+    "data_affected": 0.5268,
+    "full_cells": 4.0,
+    "affected_users": 330.0,
+    "site_demand_max": 2.1251,
+    "users_on_uav": 63.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.3
+   },
+   "ayni_9": {
+    "no_service_users": 0.0611,
+    "no_service_affected": 0.0091,
+    "data_all": 0.9491,
+    "data_affected": 0.5275,
+    "full_cells": 4.0,
+    "affected_users": 330.0,
+    "site_demand_max": 2.1251,
+    "users_on_uav": 99.0,
+    "uav_prb_max": 1.0,
+    "uav_demand_max": 1.444
+   },
+   "ayri_0": {
+    "no_service_users": 0.0579,
+    "no_service_affected": 0.0,
+    "data_all": 0.954,
+    "data_affected": 0.5419,
+    "full_cells": 3.0,
+    "affected_users": 330.0,
+    "site_demand_max": 2.1251,
+    "users_on_uav": 35.0,
+    "uav_prb_max": 0.1961,
+    "uav_demand_max": 0.1961
+   },
+   "ayri_6": {
+    "no_service_users": 0.0577,
+    "no_service_affected": 0.0,
+    "data_all": 0.955,
+    "data_affected": 0.5524,
+    "full_cells": 3.0,
+    "affected_users": 330.0,
+    "site_demand_max": 2.1251,
+    "users_on_uav": 63.0,
+    "uav_prb_max": 0.3806,
+    "uav_demand_max": 0.3806
+   },
+   "ayri_9": {
+    "no_service_users": 0.0585,
+    "no_service_affected": 0.0,
+    "data_all": 0.9546,
+    "data_affected": 0.5618,
+    "full_cells": 3.0,
+    "affected_users": 330.0,
+    "site_demand_max": 2.1041,
+    "users_on_uav": 99.0,
+    "uav_prb_max": 0.5529,
+    "uav_demand_max": 0.5529
+   }
+  }
+ }
+}

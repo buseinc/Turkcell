@@ -1,0 +1,107 @@
+{
+ "site_normal_users": 361.40730952380954,
+ "site_outage_users": 32.31633333333333,
+ "site_availability": 0.052297891156462585,
+ "carried_share": 0.7206675596924118,
+ "carried_share_did": 0.626555168067529,
+ "noise_sum_did_ref_mondays": 0.02391332210781593,
+ "by_site": {
+  "SITE_000200": {
+   "km": 0.0,
+   "normal": 361.407,
+   "outage_day": 32.316,
+   "change": -329.091,
+   "change_did": -337.537
+  },
+  "SITE_000206": {
+   "km": 0.998,
+   "normal": 334.51,
+   "outage_day": 439.464,
+   "change": 104.954,
+   "change_did": 82.775
+  },
+  "SITE_000204": {
+   "km": 1.818,
+   "normal": 612.159,
+   "outage_day": 720.615,
+   "change": 108.456,
+   "change_did": 109.438
+  },
+  "SITE_000198": {
+   "km": 4.776,
+   "normal": 112.383,
+   "outage_day": 122.143,
+   "change": 9.76,
+   "change_did": 2.203
+  },
+  "SITE_000224": {
+   "km": 4.985,
+   "normal": 193.456,
+   "outage_day": 232.708,
+   "change": 39.252,
+   "change_did": 32.934
+  },
+  "SITE_000554": {
+   "km": 6.385,
+   "normal": 9.218,
+   "outage_day": 9.13,
+   "change": -0.088,
+   "change_did": -0.448
+  },
+  "SITE_000461": {
+   "km": 10.949,
+   "normal": 80.338,
+   "outage_day": 78.459,
+   "change": -1.879,
+   "change_did": -0.46
+  },
+  "SITE_000205": {
+   "km": 12.152,
+   "normal": 152.678,
+   "outage_day": 146.035,
+   "change": -6.643,
+   "change_did": -10.014
+  },
+  "SITE_000475": {
+   "km": 12.271,
+   "normal": 14.061,
+   "outage_day": 13.105,
+   "change": -0.955,
+   "change_did": 2.326
+  },
+  "SITE_000197": {
+   "km": 12.883,
+   "normal": 69.857,
+   "outage_day": 70.54,
+   "change": 0.683,
+   "change_did": 0.245
+  },
+  "SITE_000482": {
+   "km": 14.904,
+   "normal": 43.42,
+   "outage_day": 42.264,
+   "change": -1.157,
+   "change_did": -2.492
+  },
+  "SITE_000220": {
+   "km": 15.038,
+   "normal": 111.677,
+   "outage_day": 115.39,
+   "change": 3.713,
+   "change_did": 4.152
+  }
+ }
+}
+{
+ "affected_users_mean": 54.3,
+ "no_service_share": 0.17805548361308046,
+ "carried_share": 0.8219445163869196,
+ "to_site": {
+  "SITE_000206": 0.428,
+  "SITE_000204": 0.229,
+  "SITE_000224": 0.065,
+  "SITE_000554": 0.046,
+  "SITE_000198": 0.034,
+  "SITE_000475": 0.013
+ }
+}

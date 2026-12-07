@@ -1,0 +1,60 @@
+{
+ "seed": 42,
+ "variant": "ana_model",
+ "case": "K2",
+ "users": 1473,
+ "load_users": 1,
+ "runs": {
+  "1": [
+   [
+    -6249.541787406,
+    4880.98832794,
+    120
+   ]
+  ],
+  "2": [
+   [
+    -6249.541787406,
+    4880.98832794,
+    120
+   ],
+   [
+    -9749.541787406,
+    8630.98832794,
+    120
+   ]
+  ],
+  "3": [
+   [
+    -6249.541787406,
+    4880.98832794,
+    120
+   ],
+   [
+    -9749.541787406,
+    8630.98832794,
+    120
+   ],
+   [
+    -3999.5417874060004,
+    6880.98832794,
+    120
+   ]
+  ]
+ },
+ "input_hashes": {
+  "fast_ana_model_K1.csv": "9c0f61bf815ac93e9602c37c82d2376c1d5e63d50033a7de547d5fa30b546f87",
+  "fast_ana_model_K2.csv": "056f3c470821cfe0a861bbc50091d6839ff4d26b2bfafa7559633793d9df935a",
+  "sites_K1.csv": "c0e132a10d611811fd44e94db79e1a1ebb8264b34f913912a4f08fefb22a6e0c",
+  "sites_K2.csv": "80d841b660e87dc5e249f6e1119955c6085f9128216366b22cea4b5715ed3d83",
+  "test_uav.csv": "5eb776095f828d5b254077aaeb37bb32becdc01dd3d41fa5947d597979ed34ac",
+  "test_ues.csv": "05cf9fbffe412b1f4759417849a999985467ba6bd01eecc1331930e17c351056",
+  "uav_ana_model_K1_1.csv": "ffb7306c2624a44f7ede2b5e87faaf5ef0c55bfcda5770a61d86e3f723533992",
+  "uav_ana_model_K1_2.csv": "2392e2bd479c8c7a1361d5c7ca9777174fd8ee7d78e0745760b50a1067de96d7",
+  "uav_ana_model_K1_3.csv": "ecbf1c1bbafb580f77f117eb63f3582e96845f7b41aa58a360eb92297342f56e",
+  "uav_ana_model_K2_1.csv": "bd798826897f0bff1d3bd17e6020fd5a2d7f7ae1d16408cbcaae9cd166c70732",
+  "uav_ana_model_K2_2.csv": "9bdc2ce2f9f91e1b5b944ea4f72f2dff7cde0dafd5ef16481e3640d8ac4ca36e",
+  "uav_ana_model_K2_3.csv": "8fa7dec19337a7997b01e783516889b2b62469ab7e3b578559e842b730b5637b",
+  "ues_ana_model.csv": "bd1eda6bed73f3197f0171ae9cce72ac3f22dc13cd2555260e3f4f56c5d55f91"
+ }
+}

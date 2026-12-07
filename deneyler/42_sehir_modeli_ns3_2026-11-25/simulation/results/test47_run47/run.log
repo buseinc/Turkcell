@@ -1,0 +1,15 @@
+UAV eNBs: 3, 38 dBm, 0 dBi
+{
+  "ns3_version": "3.44",
+  "seed": 42,
+  "run": 1,
+  "physical_sites": 23,
+  "synthetic_sectors": 72,
+  "ues": 2,
+  "connected_ues": 2,
+  "ues_receiving_dl": 2,
+  "total_dl_bytes": 87040,
+  "radio_samples": 20,
+  "duration_s": 1.2,
+  "placement": "near-sites"
+}

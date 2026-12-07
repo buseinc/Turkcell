@@ -1,6 +1,7 @@
 #ifndef BUILDING_VERTICAL_MODEL_H
 #define BUILDING_VERTICAL_MODEL_H
 #include "spatial-field.h"
+#include "uav-support.h"
 #include "ns3/spectrum-propagation-loss-model.h"
 #include "ns3/spectrum-signal-parameters.h"
 #include "ns3/spectrum-value.h"
@@ -114,6 +115,13 @@ private:
         {
             auto extra = m_ueExtra.find(ns3::PeekPointer(ue));
             if (extra != m_ueExtra.end()) loss += extra->second;
+        }
+        if (e47::IsUav(ns3::PeekPointer(enb)))
+        {
+            // Experiment 47: UAV eNB, isotropic antenna, air-to-ground loss in EnvSelectLoss; no pattern, no shadow.
+            const double factor = std::pow(10.0,-loss/10.0);
+            for (auto it=out->ValuesBegin(); it!=out->ValuesEnd(); ++it) *it *= factor;
+            return out;
         }
         if (m_antenna)
             loss += PatternLoss(ns3::PeekPointer(enb), enb->GetPosition(), ue->GetPosition());

@@ -1,0 +1,3 @@
+ue_id,x_m,y_m,z_m,udp_interval_ms,packet_size_bytes,extra_loss_db,env,uav_u
+0,12000,3000,1.5,10,512,0,RMa,0.0
+1,12000,3600,1.5,10,512,0,RMa,0.999

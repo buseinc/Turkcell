@@ -1,0 +1,19 @@
+mean indoor/car loss 11.19
+  prepared ana_model draw 42: 1473 users, 71 s
+  prepared ana_model draw 7: 1473 users, 37 s
+  prepared ana_model draw 99: 1473 users, 15 s
+  prepared ana_model draw 1: 1473 users, 69 s
+  prepared ana_model draw 2: 1473 users, 69 s
+  prepared ana_model draw 3: 1473 users, 69 s
+  prepared ana_model draw 4: 1473 users, 69 s
+  prepared ana_model draw 5: 1473 users, 70 s
+  prepared ana_model draw 6: 1473 users, 70 s
+  prepared ana_model draw 8: 1473 users, 27 s
+   operator n=1: (12030.491793055, 2013.967094412, 120) score 80.2 (648)
+   operator n=2: (13530.491793055, 1013.967094412, 120) score 80.8 (764)
+   operator n=3: (12030.491793055, 3763.967094412, 120) score 81.3 (885)
+K1 {"operator": {"1": 0.1432, "2": 0.104, "3": 0.0659}, "site": {"1": 0.1432, "2": 0.1206, "3": 0.0916}, "kmeans": {"1": 0.1158, "2": 0.0666, "3": 0.0429}, "random": {"1": 0.1882, "2": 0.1764, "3": 0.1831}} 0.2014 9.0 min
+   operator n=1: (-7499.541787406, 5380.98832794, 120) score 9.5 (-408)
+   operator n=2: (-5249.541787406, 8130.98832794, 120) score 12.5 (-364)
+   operator n=3: (-10249.541787406, 8880.98832794, 120) score 14.7 (-318)
+K2 {"operator": {"1": 0.537, "2": 0.4744, "3": 0.4471}, "site": {"1": 0.5428, "2": 0.6785, "3": 0.6306}, "kmeans": {"1": 0.5167, "2": 0.3523, "3": 0.2328}, "random": {"1": 0.6516, "2": 0.5503, "3": 0.5377}} 0.7736 9.1 min

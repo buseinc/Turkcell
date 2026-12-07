@@ -1,0 +1,994 @@
+{
+ "settings": {
+  "draws": [
+   42
+  ],
+  "heights": [
+   60,
+   120
+  ],
+  "nmax": 12,
+  "grid_margin_m": 2000.0,
+  "grid_step_m": 150.0,
+  "top": 5,
+  "p_uav_dbm": 38.0,
+  "g_uav_dbi": 0.0,
+  "alhourani": {
+   "urban": [
+    9.61,
+    0.16,
+    1.0,
+    20.0
+   ],
+   "suburban": [
+    4.88,
+    0.43,
+    0.1,
+    21.0
+   ],
+   "dense": [
+    12.08,
+    0.11,
+    1.6,
+    23.0
+   ]
+  },
+  "center": "SITE_000120",
+  "closed": {
+   "K4": [
+    "SITE_000120",
+    "SITE_000485",
+    "SITE_000134",
+    "SITE_000148"
+   ],
+   "K8": [
+    "SITE_000120",
+    "SITE_000485",
+    "SITE_000134",
+    "SITE_000148",
+    "SITE_000209",
+    "SITE_000087",
+    "SITE_000247",
+    "SITE_000126"
+   ],
+   "K16": [
+    "SITE_000120",
+    "SITE_000485",
+    "SITE_000134",
+    "SITE_000148",
+    "SITE_000209",
+    "SITE_000087",
+    "SITE_000247",
+    "SITE_000126",
+    "SITE_000190",
+    "SITE_000216",
+    "SITE_000244",
+    "SITE_000217",
+    "SITE_000116",
+    "SITE_000192",
+    "SITE_000139",
+    "SITE_000248"
+   ]
+  }
+ },
+ "en_kalabalik_K4": {
+  "closed": [
+   "SITE_000120",
+   "SITE_000485",
+   "SITE_000134",
+   "SITE_000148"
+  ],
+  "grid_points": 683,
+  "grid_r_m": 2220.1438916449865,
+  "no_uav": {
+   "no_service_users": 0.0548,
+   "no_service_affected": 0.0118,
+   "data_all": 0.9905,
+   "data_affected": 0.9133,
+   "full_cells": 2.0,
+   "affected_users": 510.0
+  },
+  "uav": {
+   "1": {
+    "by_height": {
+     "60": {
+      "x_m": -432.2294863648092,
+      "y_m": 1220.4702876930087,
+      "from_center_m": 254.0,
+      "screen_score": 108.0,
+      "no_service_users": 0.0548,
+      "no_service_affected": 0.0118,
+      "data_all": 0.9958,
+      "data_affected": 0.9561,
+      "full_cells": 1.0,
+      "affected_users": 510.0,
+      "users_on_uav": 95.0,
+      "uav_prb_max": 0.8403,
+      "uav_demand_max": 0.8389
+     },
+     "120": {
+      "x_m": -432.2294863648092,
+      "y_m": 1220.4702876930087,
+      "from_center_m": 254.0,
+      "screen_score": 123.0,
+      "no_service_users": 0.0546,
+      "no_service_affected": 0.0118,
+      "data_all": 0.9925,
+      "data_affected": 0.9189,
+      "full_cells": 2.0,
+      "affected_users": 510.0,
+      "users_on_uav": 153.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 1.2919
+     }
+    },
+    "best_height": 60,
+    "best": {
+     "x_m": -432.2294863648092,
+     "y_m": 1220.4702876930087,
+     "from_center_m": 254.0,
+     "screen_score": 108.0,
+     "no_service_users": 0.0548,
+     "no_service_affected": 0.0118,
+     "data_all": 0.9958,
+     "data_affected": 0.9561,
+     "full_cells": 1.0,
+     "affected_users": 510.0,
+     "users_on_uav": 95.0,
+     "uav_prb_max": 0.8403,
+     "uav_demand_max": 0.8389
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0548,
+     "no_service_affected": 0.0118,
+     "data_all": 0.995,
+     "data_affected": 0.9485,
+     "full_cells": 2.0,
+     "affected_users": 510.0,
+     "users_on_uav": 50.0,
+     "uav_prb_max": 0.6457,
+     "uav_demand_max": 0.6457
+    }
+   },
+   "2": {
+    "by_height": {
+     "60": {
+      "x_m": -282.2294863648092,
+      "y_m": 1070.4702876930087,
+      "from_center_m": 331.0,
+      "screen_score": 34.0,
+      "no_service_users": 0.0549,
+      "no_service_affected": 0.0118,
+      "data_all": 0.9968,
+      "data_affected": 0.9634,
+      "full_cells": 0.0,
+      "affected_users": 510.0,
+      "users_on_uav": 150.0,
+      "uav_prb_max": 0.7056,
+      "uav_demand_max": 0.7056
+     },
+     "120": {
+      "x_m": -282.2294863648092,
+      "y_m": 920.4702876930087,
+      "from_center_m": 351.0,
+      "screen_score": 42.0,
+      "no_service_users": 0.0551,
+      "no_service_affected": 0.0118,
+      "data_all": 0.9968,
+      "data_affected": 0.9656,
+      "full_cells": 0.0,
+      "affected_users": 510.0,
+      "users_on_uav": 207.0,
+      "uav_prb_max": 0.9507,
+      "uav_demand_max": 0.9481
+     }
+    },
+    "best_height": 60,
+    "best": {
+     "x_m": -282.2294863648092,
+     "y_m": 1070.4702876930087,
+     "from_center_m": 331.0,
+     "screen_score": 34.0,
+     "no_service_users": 0.0549,
+     "no_service_affected": 0.0118,
+     "data_all": 0.9968,
+     "data_affected": 0.9634,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 150.0,
+     "uav_prb_max": 0.7056,
+     "uav_demand_max": 0.7056
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0549,
+     "no_service_affected": 0.0118,
+     "data_all": 0.9968,
+     "data_affected": 0.9634,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 124.0,
+     "uav_prb_max": 0.6957,
+     "uav_demand_max": 0.6703
+    }
+   },
+   "3": {
+    "by_height": {
+     "60": {
+      "x_m": -1782.2294863648092,
+      "y_m": 1220.4702876930087,
+      "from_center_m": 1184.0,
+      "screen_score": 2.0,
+      "no_service_users": 0.0551,
+      "no_service_affected": 0.0078,
+      "data_all": 0.9969,
+      "data_affected": 0.9723,
+      "full_cells": 0.0,
+      "affected_users": 510.0,
+      "users_on_uav": 173.0,
+      "uav_prb_max": 0.6881,
+      "uav_demand_max": 0.6881
+     },
+     "120": {
+      "x_m": -1782.2294863648092,
+      "y_m": 1220.4702876930087,
+      "from_center_m": 1184.0,
+      "screen_score": 2.0,
+      "no_service_users": 0.0549,
+      "no_service_affected": 0.0078,
+      "data_all": 0.9969,
+      "data_affected": 0.9723,
+      "full_cells": 0.0,
+      "affected_users": 510.0,
+      "users_on_uav": 186.0,
+      "uav_prb_max": 0.7034,
+      "uav_demand_max": 0.7034
+     }
+    },
+    "best_height": 60,
+    "best": {
+     "x_m": -1782.2294863648092,
+     "y_m": 1220.4702876930087,
+     "from_center_m": 1184.0,
+     "screen_score": 2.0,
+     "no_service_users": 0.0551,
+     "no_service_affected": 0.0078,
+     "data_all": 0.9969,
+     "data_affected": 0.9723,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 173.0,
+     "uav_prb_max": 0.6881,
+     "uav_demand_max": 0.6881
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0548,
+     "no_service_affected": 0.0098,
+     "data_all": 0.9967,
+     "data_affected": 0.9672,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 164.0,
+     "uav_prb_max": 0.7056,
+     "uav_demand_max": 0.7056
+    }
+   },
+   "4": {
+    "by_height": {
+     "60": {
+      "x_m": -1332.2294863648092,
+      "y_m": -1029.5297123069913,
+      "from_center_m": 2192.0,
+      "screen_score": 1.0,
+      "no_service_users": 0.0554,
+      "no_service_affected": 0.0059,
+      "data_all": 0.9969,
+      "data_affected": 0.9763,
+      "full_cells": 0.0,
+      "affected_users": 510.0,
+      "users_on_uav": 191.0,
+      "uav_prb_max": 0.6881,
+      "uav_demand_max": 0.6881
+     },
+     "120": {
+      "x_m": -1332.2294863648092,
+      "y_m": -1029.5297123069913,
+      "from_center_m": 2192.0,
+      "screen_score": 1.0,
+      "no_service_users": 0.0551,
+      "no_service_affected": 0.0059,
+      "data_all": 0.9969,
+      "data_affected": 0.9763,
+      "full_cells": 0.0,
+      "affected_users": 510.0,
+      "users_on_uav": 201.0,
+      "uav_prb_max": 0.6881,
+      "uav_demand_max": 0.6881
+     }
+    },
+    "best_height": 60,
+    "best": {
+     "x_m": -1332.2294863648092,
+     "y_m": -1029.5297123069913,
+     "from_center_m": 2192.0,
+     "screen_score": 1.0,
+     "no_service_users": 0.0554,
+     "no_service_affected": 0.0059,
+     "data_all": 0.9969,
+     "data_affected": 0.9763,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 191.0,
+     "uav_prb_max": 0.6881,
+     "uav_demand_max": 0.6881
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0554,
+     "no_service_affected": 0.0078,
+     "data_all": 0.9968,
+     "data_affected": 0.9723,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 182.0,
+     "uav_prb_max": 0.6888,
+     "uav_demand_max": 0.6897
+    }
+   },
+   "5": {
+    "by_height": {
+     "60": {
+      "x_m": -432.2294863648092,
+      "y_m": 770.4702876930087,
+      "from_center_m": 325.0,
+      "screen_score": 1.0,
+      "no_service_users": 0.0562,
+      "no_service_affected": 0.0039,
+      "data_all": 0.9965,
+      "data_affected": 0.98,
+      "full_cells": 0.0,
+      "affected_users": 510.0,
+      "users_on_uav": 244.0,
+      "uav_prb_max": 0.6856,
+      "uav_demand_max": 0.6834
+     },
+     "120": {
+      "x_m": -282.2294863648092,
+      "y_m": 770.4702876930087,
+      "from_center_m": 426.0,
+      "screen_score": 1.0,
+      "no_service_users": 0.0557,
+      "no_service_affected": 0.0039,
+      "data_all": 0.9966,
+      "data_affected": 0.98,
+      "full_cells": 0.0,
+      "affected_users": 510.0,
+      "users_on_uav": 262.0,
+      "uav_prb_max": 0.7588,
+      "uav_demand_max": 0.7483
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -282.2294863648092,
+     "y_m": 770.4702876930087,
+     "from_center_m": 426.0,
+     "screen_score": 1.0,
+     "no_service_users": 0.0557,
+     "no_service_affected": 0.0039,
+     "data_all": 0.9966,
+     "data_affected": 0.98,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 262.0,
+     "uav_prb_max": 0.7588,
+     "uav_demand_max": 0.7483
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0559,
+     "no_service_affected": 0.0039,
+     "data_all": 0.9967,
+     "data_affected": 0.98,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 235.0,
+     "uav_prb_max": 0.6568,
+     "uav_demand_max": 0.6568
+    }
+   }
+  },
+  "stopped": {
+   "at": 6,
+   "tried": {
+    "120": {
+     "x_m": -132.2294863648092,
+     "y_m": 3020.4702876930087,
+     "from_center_m": 2037.0,
+     "screen_score": 0.0,
+     "no_service_users": 0.0562,
+     "no_service_affected": 0.0039,
+     "data_all": 0.994,
+     "data_affected": 0.98,
+     "full_cells": 0.0,
+     "affected_users": 510.0,
+     "users_on_uav": 290.0,
+     "uav_prb_max": 0.7588,
+     "uav_demand_max": 0.7496
+    }
+   }
+  },
+  "minutes": 3.7
+ },
+ "en_kalabalik_K16": {
+  "closed": [
+   "SITE_000120",
+   "SITE_000485",
+   "SITE_000134",
+   "SITE_000148",
+   "SITE_000209",
+   "SITE_000087",
+   "SITE_000247",
+   "SITE_000126",
+   "SITE_000190",
+   "SITE_000216",
+   "SITE_000244",
+   "SITE_000217",
+   "SITE_000116",
+   "SITE_000192",
+   "SITE_000139",
+   "SITE_000248"
+  ],
+  "grid_points": 1180,
+  "grid_r_m": 2916.738500183626,
+  "no_uav": {
+   "no_service_users": 0.095,
+   "no_service_affected": 0.18,
+   "data_all": 0.8882,
+   "data_affected": 0.5385,
+   "full_cells": 8.0,
+   "affected_users": 1478.0
+  },
+  "uav": {
+   "1": {
+    "by_height": {
+     "60": {
+      "x_m": -528.8240949034487,
+      "y_m": 1123.8756791543692,
+      "from_center_m": 118.0,
+      "screen_score": 284.0,
+      "no_service_users": 0.0796,
+      "no_service_affected": 0.115,
+      "data_all": 0.8905,
+      "data_affected": 0.5425,
+      "full_cells": 6.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 377.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 4.6402
+     },
+     "120": {
+      "x_m": -528.8240949034487,
+      "y_m": 1123.8756791543692,
+      "from_center_m": 118.0,
+      "screen_score": 358.0,
+      "no_service_users": 0.0767,
+      "no_service_affected": 0.1035,
+      "data_all": 0.8936,
+      "data_affected": 0.5532,
+      "full_cells": 6.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 464.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 3.7698
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -528.8240949034487,
+     "y_m": 1123.8756791543692,
+     "from_center_m": 118.0,
+     "screen_score": 358.0,
+     "no_service_users": 0.0767,
+     "no_service_affected": 0.1035,
+     "data_all": 0.8936,
+     "data_affected": 0.5532,
+     "full_cells": 6.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 464.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 3.7698
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0834,
+     "no_service_affected": 0.1313,
+     "data_all": 0.9004,
+     "data_affected": 0.5836,
+     "full_cells": 7.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 313.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.1486
+    }
+   },
+   "2": {
+    "by_height": {
+     "120": {
+      "x_m": -828.8240949034487,
+      "y_m": 1123.8756791543692,
+      "from_center_m": 232.0,
+      "screen_score": 225.0,
+      "no_service_users": 0.0745,
+      "no_service_affected": 0.0934,
+      "data_all": 0.9017,
+      "data_affected": 0.5789,
+      "full_cells": 6.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 561.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 3.3761
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -828.8240949034487,
+     "y_m": 1123.8756791543692,
+     "from_center_m": 232.0,
+     "screen_score": 225.0,
+     "no_service_users": 0.0745,
+     "no_service_affected": 0.0934,
+     "data_all": 0.9017,
+     "data_affected": 0.5789,
+     "full_cells": 6.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 561.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 3.3761
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0764,
+     "no_service_affected": 0.1015,
+     "data_all": 0.9048,
+     "data_affected": 0.5986,
+     "full_cells": 6.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 511.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 3.2497
+    }
+   },
+   "3": {
+    "by_height": {
+     "120": {
+      "x_m": -228.82409490344867,
+      "y_m": 973.8756791543692,
+      "from_center_m": 389.0,
+      "screen_score": 200.0,
+      "no_service_users": 0.0717,
+      "no_service_affected": 0.0819,
+      "data_all": 0.9025,
+      "data_affected": 0.5813,
+      "full_cells": 7.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 667.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 3.0447
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -228.82409490344867,
+     "y_m": 973.8756791543692,
+     "from_center_m": 389.0,
+     "screen_score": 200.0,
+     "no_service_users": 0.0717,
+     "no_service_affected": 0.0819,
+     "data_all": 0.9025,
+     "data_affected": 0.5813,
+     "full_cells": 7.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 667.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 3.0447
+    },
+    "best_under_dense": {
+     "no_service_users": 0.074,
+     "no_service_affected": 0.0907,
+     "data_all": 0.9064,
+     "data_affected": 0.5999,
+     "full_cells": 7.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 610.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.7765
+    }
+   },
+   "4": {
+    "by_height": {
+     "120": {
+      "x_m": -678.8240949034487,
+      "y_m": 1423.8756791543692,
+      "from_center_m": 389.0,
+      "screen_score": 193.0,
+      "no_service_users": 0.0721,
+      "no_service_affected": 0.0805,
+      "data_all": 0.913,
+      "data_affected": 0.6274,
+      "full_cells": 8.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 732.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 2.9753
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -678.8240949034487,
+     "y_m": 1423.8756791543692,
+     "from_center_m": 389.0,
+     "screen_score": 193.0,
+     "no_service_users": 0.0721,
+     "no_service_affected": 0.0805,
+     "data_all": 0.913,
+     "data_affected": 0.6274,
+     "full_cells": 8.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 732.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.9753
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0716,
+     "no_service_affected": 0.0805,
+     "data_all": 0.9114,
+     "data_affected": 0.6215,
+     "full_cells": 8.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 689.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.9687
+    }
+   },
+   "5": {
+    "by_height": {
+     "120": {
+      "x_m": -528.8240949034487,
+      "y_m": 673.8756791543692,
+      "from_center_m": 376.0,
+      "screen_score": 138.0,
+      "no_service_users": 0.0681,
+      "no_service_affected": 0.0622,
+      "data_all": 0.9224,
+      "data_affected": 0.6645,
+      "full_cells": 9.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 793.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 2.4108
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -528.8240949034487,
+     "y_m": 673.8756791543692,
+     "from_center_m": 376.0,
+     "screen_score": 138.0,
+     "no_service_users": 0.0681,
+     "no_service_affected": 0.0622,
+     "data_all": 0.9224,
+     "data_affected": 0.6645,
+     "full_cells": 9.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 793.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.4108
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0717,
+     "no_service_affected": 0.0785,
+     "data_all": 0.9229,
+     "data_affected": 0.6716,
+     "full_cells": 9.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 757.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.0005
+    }
+   },
+   "6": {
+    "by_height": {
+     "120": {
+      "x_m": -228.82409490344867,
+      "y_m": 1423.8756791543692,
+      "from_center_m": 542.0,
+      "screen_score": 137.0,
+      "no_service_users": 0.0682,
+      "no_service_affected": 0.0602,
+      "data_all": 0.9246,
+      "data_affected": 0.6831,
+      "full_cells": 8.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 849.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 2.4123
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -228.82409490344867,
+     "y_m": 1423.8756791543692,
+     "from_center_m": 542.0,
+     "screen_score": 137.0,
+     "no_service_users": 0.0682,
+     "no_service_affected": 0.0602,
+     "data_all": 0.9246,
+     "data_affected": 0.6831,
+     "full_cells": 8.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 849.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.4123
+    },
+    "best_under_dense": {
+     "no_service_users": 0.069,
+     "no_service_affected": 0.0643,
+     "data_all": 0.9306,
+     "data_affected": 0.7001,
+     "full_cells": 10.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 815.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.3883
+    }
+   },
+   "7": {
+    "by_height": {
+     "120": {
+      "x_m": -978.8240949034487,
+      "y_m": 973.8756791543692,
+      "from_center_m": 373.0,
+      "screen_score": 120.0,
+      "no_service_users": 0.0674,
+      "no_service_affected": 0.0535,
+      "data_all": 0.9283,
+      "data_affected": 0.7019,
+      "full_cells": 8.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 882.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 2.2405
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -978.8240949034487,
+     "y_m": 973.8756791543692,
+     "from_center_m": 373.0,
+     "screen_score": 120.0,
+     "no_service_users": 0.0674,
+     "no_service_affected": 0.0535,
+     "data_all": 0.9283,
+     "data_affected": 0.7019,
+     "full_cells": 8.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 882.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.2405
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0687,
+     "no_service_affected": 0.0616,
+     "data_all": 0.9293,
+     "data_affected": 0.7028,
+     "full_cells": 8.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 858.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.3192
+    }
+   },
+   "8": {
+    "by_height": {
+     "120": {
+      "x_m": 71.17590509655133,
+      "y_m": 1273.8756791543692,
+      "from_center_m": 722.0,
+      "screen_score": 120.0,
+      "no_service_users": 0.065,
+      "no_service_affected": 0.0413,
+      "data_all": 0.9387,
+      "data_affected": 0.7496,
+      "full_cells": 9.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 925.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 2.2519
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": 71.17590509655133,
+     "y_m": 1273.8756791543692,
+     "from_center_m": 722.0,
+     "screen_score": 120.0,
+     "no_service_users": 0.065,
+     "no_service_affected": 0.0413,
+     "data_all": 0.9387,
+     "data_affected": 0.7496,
+     "full_cells": 9.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 925.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.2519
+    },
+    "best_under_dense": {
+     "no_service_users": 0.065,
+     "no_service_affected": 0.0433,
+     "data_all": 0.938,
+     "data_affected": 0.7449,
+     "full_cells": 8.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 901.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 2.2519
+    }
+   },
+   "9": {
+    "by_height": {
+     "120": {
+      "x_m": -828.8240949034487,
+      "y_m": 673.8756791543692,
+      "from_center_m": 426.0,
+      "screen_score": 120.0,
+      "no_service_users": 0.0653,
+      "no_service_affected": 0.0392,
+      "data_all": 0.9469,
+      "data_affected": 0.7882,
+      "full_cells": 10.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 943.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 1.8135
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -828.8240949034487,
+     "y_m": 673.8756791543692,
+     "from_center_m": 426.0,
+     "screen_score": 120.0,
+     "no_service_users": 0.0653,
+     "no_service_affected": 0.0392,
+     "data_all": 0.9469,
+     "data_affected": 0.7882,
+     "full_cells": 10.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 943.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 1.8135
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0657,
+     "no_service_affected": 0.0419,
+     "data_all": 0.9482,
+     "data_affected": 0.7927,
+     "full_cells": 9.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 931.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 1.8113
+    }
+   },
+   "10": {
+    "by_height": {
+     "120": {
+      "x_m": -978.8240949034487,
+      "y_m": 1123.8756791543692,
+      "from_center_m": 376.0,
+      "screen_score": 120.0,
+      "no_service_users": 0.0663,
+      "no_service_affected": 0.0392,
+      "data_all": 0.9507,
+      "data_affected": 0.808,
+      "full_cells": 10.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 952.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 1.8143
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -978.8240949034487,
+     "y_m": 1123.8756791543692,
+     "from_center_m": 376.0,
+     "screen_score": 120.0,
+     "no_service_users": 0.0663,
+     "no_service_affected": 0.0392,
+     "data_all": 0.9507,
+     "data_affected": 0.808,
+     "full_cells": 10.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 952.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 1.8143
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0669,
+     "no_service_affected": 0.0419,
+     "data_all": 0.9495,
+     "data_affected": 0.8023,
+     "full_cells": 9.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 945.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 1.8143
+    }
+   },
+   "11": {
+    "by_height": {
+     "120": {
+      "x_m": -378.82409490344867,
+      "y_m": 673.8756791543692,
+      "from_center_m": 435.0,
+      "screen_score": 120.0,
+      "no_service_users": 0.0666,
+      "no_service_affected": 0.0379,
+      "data_all": 0.9539,
+      "data_affected": 0.8229,
+      "full_cells": 11.0,
+      "affected_users": 1478.0,
+      "users_on_uav": 963.0,
+      "uav_prb_max": 1.0,
+      "uav_demand_max": 1.8238
+     }
+    },
+    "best_height": 120,
+    "best": {
+     "x_m": -378.82409490344867,
+     "y_m": 673.8756791543692,
+     "from_center_m": 435.0,
+     "screen_score": 120.0,
+     "no_service_users": 0.0666,
+     "no_service_affected": 0.0379,
+     "data_all": 0.9539,
+     "data_affected": 0.8229,
+     "full_cells": 11.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 963.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 1.8238
+    },
+    "best_under_dense": {
+     "no_service_users": 0.0673,
+     "no_service_affected": 0.0419,
+     "data_all": 0.9539,
+     "data_affected": 0.8231,
+     "full_cells": 11.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 954.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 1.8143
+    }
+   }
+  },
+  "stopped": {
+   "at": 12,
+   "tried": {
+    "120": {
+     "x_m": -378.82409490344867,
+     "y_m": 823.8756791543692,
+     "from_center_m": 318.0,
+     "screen_score": 120.0,
+     "no_service_users": 0.0676,
+     "no_service_affected": 0.0413,
+     "data_all": 0.9579,
+     "data_affected": 0.8407,
+     "full_cells": 12.0,
+     "affected_users": 1478.0,
+     "users_on_uav": 965.0,
+     "uav_prb_max": 1.0,
+     "uav_demand_max": 1.6469
+    }
+   }
+  },
+  "minutes": 4.8
+ }
+}

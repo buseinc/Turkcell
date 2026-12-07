@@ -1,0 +1,140 @@
+{
+ "N47_K1_0": {
+  "users": 1473,
+  "target_users": 86,
+  "not_connected": 86,
+  "no_service_target": {
+   "ns3": 0.16279069767441862,
+   "fast": 0.18604651162790697
+  },
+  "no_service_all": {
+   "ns3": 0.22539035980991173,
+   "fast": 0.2396469789545146
+  },
+  "agree_all": 0.9857433808553971,
+  "agree_target": 0.9767441860465116,
+  "target_on_uav_ns3": 0,
+  "target_on_uav_fast": 0,
+  "sinr_median_target": {
+   "ns3": 1.3007880949982442,
+   "fast": 0.9655
+  },
+  "prb_mean_ns3": 0.17884676328498403,
+  "wall_s": 9729.635423205
+ },
+ "N47_K1_1": {
+  "users": 1473,
+  "target_users": 86,
+  "not_connected": 83,
+  "no_service_target": {
+   "ns3": 0.10465116279069768,
+   "fast": 0.13953488372093023
+  },
+  "no_service_all": {
+   "ns3": 0.21656483367277665,
+   "fast": 0.23217922606924643
+  },
+  "agree_all": 0.9843856076035302,
+  "agree_target": 0.9651162790697675,
+  "target_on_uav_ns3": 39,
+  "target_on_uav_fast": 39,
+  "sinr_median_target": {
+   "ns3": 4.860474092859363,
+   "fast": 4.4975000000000005
+  },
+  "prb_mean_ns3": 0.17511123809523857,
+  "wall_s": 9094.069643132
+ },
+ "N47_K1_3": {
+  "users": 1473,
+  "target_users": 86,
+  "not_connected": 83,
+  "no_service_target": {
+   "ns3": 0.03488372093023256,
+   "fast": 0.03488372093023256
+  },
+  "no_service_all": {
+   "ns3": 0.21181262729124237,
+   "fast": 0.22946367956551256
+  },
+  "agree_all": 0.9823489477257298,
+  "agree_target": 1.0,
+  "target_on_uav_ns3": 54,
+  "target_on_uav_fast": 54,
+  "sinr_median_target": {
+   "ns3": 11.387205421644936,
+   "fast": 10.765
+  },
+  "prb_mean_ns3": 0.1691577777777333,
+  "wall_s": 9333.388637576
+ },
+ "N47_K2_0": {
+  "users": 1473,
+  "target_users": 15,
+  "not_connected": 102,
+  "no_service_target": {
+   "ns3": 0.9333333333333333,
+   "fast": 0.9333333333333333
+  },
+  "no_service_all": {
+   "ns3": 0.22606924643584522,
+   "fast": 0.2396469789545146
+  },
+  "agree_all": 0.9864222674813307,
+  "agree_target": 1.0,
+  "target_on_uav_ns3": 0,
+  "target_on_uav_fast": 0,
+  "sinr_median_target": {
+   "ns3": -12.880655432249023,
+   "fast": -14.729
+  },
+  "prb_mean_ns3": 0.16924231884054491,
+  "wall_s": 9797.685985351
+ },
+ "N47_K2_1": {
+  "users": 1473,
+  "target_users": 15,
+  "not_connected": 86,
+  "no_service_target": {
+   "ns3": 0.4666666666666667,
+   "fast": 0.5333333333333333
+  },
+  "no_service_all": {
+   "ns3": 0.21452817379497624,
+   "fast": 0.2287847929395791
+  },
+  "agree_all": 0.9857433808553971,
+  "agree_target": 0.9333333333333333,
+  "target_on_uav_ns3": 13,
+  "target_on_uav_fast": 13,
+  "sinr_median_target": {
+   "ns3": -5.886505025521256,
+   "fast": -6.184
+  },
+  "prb_mean_ns3": 0.16915999999996,
+  "wall_s": 9099.257114499
+ },
+ "N47_K2_3": {
+  "users": 1473,
+  "target_users": 15,
+  "not_connected": 82,
+  "no_service_target": {
+   "ns3": 0.3333333333333333,
+   "fast": 0.3333333333333333
+  },
+  "no_service_all": {
+   "ns3": 0.20977596741344195,
+   "fast": 0.22606924643584522
+  },
+  "agree_all": 0.9837067209775967,
+  "agree_target": 1.0,
+  "target_on_uav_ns3": 14,
+  "target_on_uav_fast": 14,
+  "sinr_median_target": {
+   "ns3": -2.83289809212034,
+   "fast": -3.218
+  },
+  "prb_mean_ns3": 0.16441629629627919,
+  "wall_s": 9360.134268124
+ }
+}
