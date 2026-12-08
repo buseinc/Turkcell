@@ -1,7 +1,7 @@
 # Devam notu: projeyi başka bir bilgisayarda ya da başka bir yapay zekâyla sürdürmek için
 
 Son güncelleme: 7 Aralık 2026. Projeye hiç bakmamış biri (insan ya da yapay zekâ) kaldığımız yerden devam edebilsin
-diye yazıldı. Çalışma kuralları `CLAUDE.md`'de. Denenip bırakılan yollar `DENENENLER.md`'de.
+diye yazıldı. Çalışma kuralları `CLAUDE.md`, geniş anlatım `PROJE_REHBERI.md`, sunucu kurulumu `SUNUCU_KURULUM.md`. Denenip bırakılan yollar `DENENENLER.md`'de.
 
 ## 1. Proje ne
 

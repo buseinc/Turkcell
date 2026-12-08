@@ -1,6 +1,6 @@
 # Turkcell LTE + İHA projesi: çalışma kuralları
 
-Önce `DEVAM_NOTU.md`'yi oku (proje, nerede kaldık, sıradaki iş). Denenip bırakılanlar `DENENENLER.md`'de.
+Önce `DEVAM_NOTU.md` (kısa durum), sonra `PROJE_REHBERI.md` (projenin geniş anlatımı). Sunucuda kurulum: `SUNUCU_KURULUM.md`. Denenip bırakılanlar `DENENENLER.md`'de.
 
 ## İletişim
 - Kullanıcıyla sade, gündelik Türkçe konuş. Uydurma etiketler kullanma; terimi düz kelimelerle ve örnekle anlat.
